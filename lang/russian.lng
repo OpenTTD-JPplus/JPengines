@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ Локомотивы и вагоны {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Локомотивы и вагоны{BLACK}: Часть серии {WHITE}JP{RED}+{BLACK}, посвящённой локомотивам, пассажирским и грузовым вагонам JGR, JNR, JR и различных частных перевозчиков. Включает много новых машин и вариантов окраски. {}{}{TINYFONT}Графика: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth и команда JapanSet{}{BLACK}Программирование: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Локомотивы и вагоны{BLACK}: Часть серии {WHITE}JP{RED}+{BLACK}, посвящённой локомотивам, пассажирским и грузовым вагонам JGR, JNR, JR и различных частных перевозчиков. Включает много новых машин и вариантов окраски. {}{}{TINYFONT}Графика: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth и команда JapanSet{}{BLACK}Программирование: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:Стоимость покупки
 STR_PARAM_DESC_BASECOSTMODBUY	:Настроить стоимость покупки транспорта в соответствии с Japan Set

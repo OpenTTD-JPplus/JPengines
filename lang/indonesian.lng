@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ Lokomotif dan gerbong {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Lokomotif dan gerbong{BLACK}: Bagian dari seri {WHITE}JP{RED}+{BLACK}, yang berfokus pada lokomotif, kereta penumpang, dan gerbong barang milik JGR, JNR, JR serta berbagai operator swasta. Mencakup banyak kendaraan baru dan pilihan corak. {}{}{TINYFONT}Grafis: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth dan tim JapanSet{}{BLACK}Pemrograman: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Lokomotif dan gerbong{BLACK}: Bagian dari seri {WHITE}JP{RED}+{BLACK}, yang berfokus pada lokomotif, kereta penumpang, dan gerbong barang milik JGR, JNR, JR serta berbagai operator swasta. Mencakup banyak kendaraan baru dan pilihan corak. {}{}{TINYFONT}Grafis: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth dan tim JapanSet{}{BLACK}Pemrograman: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:Biaya pembelian
 STR_PARAM_DESC_BASECOSTMODBUY	:Sesuaikan biaya pembelian kendaraan agar cocok dengan Japan Set

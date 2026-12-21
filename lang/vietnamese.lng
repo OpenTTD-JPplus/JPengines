@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ Đầu máy và toa xe {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Đầu máy và toa xe{BLACK}: Một phần của bộ {WHITE}JP{RED}+{BLACK}, tập trung vào đầu máy, toa khách và toa hàng của JGR, JNR, JR và các hãng tư nhân. Có nhiều phương tiện mới và tùy chọn màu sơn. {}{}{TINYFONT}Đồ họa: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth và nhóm JapanSet{}{BLACK}Lập trình: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Đầu máy và toa xe{BLACK}: Một phần của bộ {WHITE}JP{RED}+{BLACK}, tập trung vào đầu máy, toa khách và toa hàng của JGR, JNR, JR và các hãng tư nhân. Có nhiều phương tiện mới và tùy chọn màu sơn. {}{}{TINYFONT}Đồ họa: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth và nhóm JapanSet{}{BLACK}Lập trình: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:Chi phí mua
 STR_PARAM_DESC_BASECOSTMODBUY	:Điều chỉnh chi phí mua phương tiện cho phù hợp với Japan Set

@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ Lokomotivy a vozy {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Lokomotivy a vozy{BLACK}: Součást série {WHITE}JP{RED}+{BLACK}, zaměřené na lokomotivy, osobní a nákladní vozy JGR, JNR, JR a různých soukromých dopravců. Obsahuje mnoho nových vozidel a variant nátěrů. {}{}{TINYFONT}Grafika: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth a tým JapanSet{}{BLACK}Programování: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Lokomotivy a vozy{BLACK}: Součást série {WHITE}JP{RED}+{BLACK}, zaměřené na lokomotivy, osobní a nákladní vozy JGR, JNR, JR a různých soukromých dopravců. Obsahuje mnoho nových vozidel a variant nátěrů. {}{}{TINYFONT}Grafika: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth a tým JapanSet{}{BLACK}Programování: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:Pořizovací náklady
 STR_PARAM_DESC_BASECOSTMODBUY	:Upravte pořizovací náklady vozidel podle Japan Set

@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ Mozdonyok és kocsik {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Mozdonyok és kocsik{BLACK}: A {WHITE}JP{RED}+{BLACK} sorozat tagja, amely a JGR, JNR, JR és különböző magánvasutak mozdonyaira, személykocsijaira és teherkocsijaira összpontosít. Számos új járművet és választható festést tartalmaz. {}{}{TINYFONT}Grafika: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth és a JapanSet csapata{}{BLACK}Programozás: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Mozdonyok és kocsik{BLACK}: A {WHITE}JP{RED}+{BLACK} sorozat tagja, amely a JGR, JNR, JR és különböző magánvasutak mozdonyaira, személykocsijaira és teherkocsijaira összpontosít. Számos új járművet és választható festést tartalmaz. {}{}{TINYFONT}Grafika: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth és a JapanSet csapata{}{BLACK}Programozás: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:Beszerzési költségek
 STR_PARAM_DESC_BASECOSTMODBUY	:A járművek beszerzési költségeinek igazítása a Japan Sethez

@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ Engines & Wagons {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Engines & Wagons{BLACK}は、{WHITE}JP{RED}+{BLACK}シリーズの一つで、鉄道省・国鉄・JR各社および私鉄各社の機関車、客車、貨車を収録しています。多くの新型車両と塗装のバリエーションを追加します。{}{}{TINYFONT}作画：{SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth, JapanSetチーム{}{BLACK}コード：{SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Engines & Wagons{BLACK}は、{WHITE}JP{RED}+{BLACK}シリーズの一つで、鉄道省・国鉄・JR各社および私鉄各社の機関車、客車、貨車を収録しています。多くの新型車両と塗装のバリエーションを追加します。{}{}{TINYFONT}作画：{SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth, JapanSetチーム{}{BLACK}コード：{SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:購入費
 STR_PARAM_DESC_BASECOSTMODBUY	:Japan Setに合わせて車両の購入費を調整

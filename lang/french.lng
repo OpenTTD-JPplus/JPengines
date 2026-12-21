@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ Locomotives et wagons {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Locomotives et wagons{BLACK}: Fait partie de la série {WHITE}JP{RED}+{BLACK}, consacrée aux locomotives, voitures voyageurs et wagons de marchandises de JGR, JNR, JR et de divers exploitants privés. Comprend de nombreux véhicules et variantes de livrée. {}{}{TINYFONT}Graphismes : {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth et l’équipe JapanSet{}{BLACK}Programmation : {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Locomotives et wagons{BLACK}: Fait partie de la série {WHITE}JP{RED}+{BLACK}, consacrée aux locomotives, voitures voyageurs et wagons de marchandises de JGR, JNR, JR et de divers exploitants privés. Comprend de nombreux véhicules et variantes de livrée. {}{}{TINYFONT}Graphismes : {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth et l’équipe JapanSet{}{BLACK}Programmation : {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:Coûts d’achat
 STR_PARAM_DESC_BASECOSTMODBUY	:Ajuster les coûts d’achat des véhicules pour correspondre à Japan Set

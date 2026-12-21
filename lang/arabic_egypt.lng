@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ القاطرات والعربات {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}القاطرات والعربات{BLACK}: جزء من سلسلة {WHITE}JP{RED}+{BLACK}، المتخصصة في قاطرات وعربات الركاب والبضائع التابعة لـ JGR وJNR وJR ومشغلين خاصين مختلفين. تضم مركبات جديدة كثيرة وخيارات طلاء متعددة. {}{}{TINYFONT}الرسومات: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth وفريق JapanSet{}{BLACK}البرمجة: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}القاطرات والعربات{BLACK}: جزء من سلسلة {WHITE}JP{RED}+{BLACK}، المتخصصة في قاطرات وعربات الركاب والبضائع التابعة لـ JGR وJNR وJR ومشغلين خاصين مختلفين. تضم مركبات جديدة كثيرة وخيارات طلاء متعددة. {}{}{TINYFONT}الرسومات: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth وفريق JapanSet{}{BLACK}البرمجة: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:تكاليف الشراء
 STR_PARAM_DESC_BASECOSTMODBUY	:ضبط تكاليف شراء المركبات بما يتوافق مع Japan Set

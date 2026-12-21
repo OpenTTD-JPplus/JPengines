@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ 기관차 & 객·화차 {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}기관차 & 객·화차{BLACK}: {WHITE}JP{RED}+{BLACK} 시리즈 중 하나로, 일본 철도성, 국유철도, JR 각사 및 여러 사철의 기관차, 객차, 화차를 다룹니다. 다양한 신규 차량과 도색 변경 기능이 포함되어 있습니다. {}{}{TINYFONT}그래픽: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth 및 JapanSet 팀{}{BLACK}코드: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}기관차 & 객·화차{BLACK}: {WHITE}JP{RED}+{BLACK} 시리즈 중 하나로, 일본 철도성, 국유철도, JR 각사 및 여러 사철의 기관차, 객차, 화차를 다룹니다. 다양한 신규 차량과 도색 변경 기능이 포함되어 있습니다. {}{}{TINYFONT}그래픽: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth 및 JapanSet 팀{}{BLACK}코드: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:구매 비용
 STR_PARAM_DESC_BASECOSTMODBUY	:Japan Set에 맞게 구매 비용을 조절합니다.

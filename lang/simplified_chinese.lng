@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ 机车与车厢 {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}机车与车厢{BLACK}：{WHITE}JP{RED}+{BLACK}系列的一部分，收录日本铁道省、日本国有铁道、JR集团及各私铁的机车、客车与货车，包含许多新车辆和可选涂装。{}{}{TINYFONT}绘图：{SILVER}Emperor Jake、Voyager One、Davo H.、wicket-303、SaYa、Azusa、Erato、andythenorth 与 JapanSet 团队{}{BLACK}编制：{SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}机车与车厢{BLACK}：{WHITE}JP{RED}+{BLACK}系列的一部分，收录日本铁道省、日本国有铁道、JR集团及各私铁的机车、客车与货车，包含许多新车辆和可选涂装。{}{}{TINYFONT}绘图：{SILVER}Emperor Jake、Voyager One、Davo H.、wicket-303、SaYa、Azusa、Erato、andythenorth 与 JapanSet 团队{}{BLACK}编制：{SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:购买费用
 STR_PARAM_DESC_BASECOSTMODBUY	:调整机车与车厢购买费用以与 Japan Set 相匹配

@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ इंजिने आणि डबे {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}इंजिने आणि डबे{BLACK}: {WHITE}JP{RED}+{BLACK} मालिकेचा भाग. यामध्ये JGR, JNR, JR आणि विविध खासगी कंपन्यांची इंजिने, प्रवासी डबे व मालडबे आहेत. अनेक नवीन वाहने आणि रंगसंगतीचे पर्याय दिले आहेत. {}{}{TINYFONT}चित्रांकन: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth आणि JapanSet टीम{}{BLACK}प्रोग्रामिंग: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}इंजिने आणि डबे{BLACK}: {WHITE}JP{RED}+{BLACK} मालिकेचा भाग. यामध्ये JGR, JNR, JR आणि विविध खासगी कंपन्यांची इंजिने, प्रवासी डबे व मालडबे आहेत. अनेक नवीन वाहने आणि रंगसंगतीचे पर्याय दिले आहेत. {}{}{TINYFONT}चित्रांकन: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth आणि JapanSet टीम{}{BLACK}प्रोग्रामिंग: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:खरेदी खर्च
 STR_PARAM_DESC_BASECOSTMODBUY	:वाहनांचा खरेदी खर्च Japan Set प्रमाणे समायोजित करा

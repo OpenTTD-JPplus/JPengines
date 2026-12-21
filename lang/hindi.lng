@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ इंजन और डिब्बे {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}इंजन और डिब्बे{BLACK}: {WHITE}JP{RED}+{BLACK} श्रृंखला का हिस्सा, जिसमें JGR, JNR, JR और विभिन्न निजी संचालकों के इंजन, यात्री डिब्बे और माल डिब्बे शामिल हैं। इसमें कई नए वाहन और रंग-रूप के विकल्प हैं। {}{}{TINYFONT}चित्रांकन: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth और JapanSet टीम{}{BLACK}प्रोग्रामिंग: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}इंजन और डिब्बे{BLACK}: {WHITE}JP{RED}+{BLACK} श्रृंखला का हिस्सा, जिसमें JGR, JNR, JR और विभिन्न निजी संचालकों के इंजन, यात्री डिब्बे और माल डिब्बे शामिल हैं। इसमें कई नए वाहन और रंग-रूप के विकल्प हैं। {}{}{TINYFONT}चित्रांकन: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth और JapanSet टीम{}{BLACK}प्रोग्रामिंग: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:खरीद लागत
 STR_PARAM_DESC_BASECOSTMODBUY	:वाहनों की खरीद लागत Japan Set के अनुरूप समायोजित करें

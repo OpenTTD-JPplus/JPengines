@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ انجن اور ڈبے {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}انجن اور ڈبے{BLACK}: {WHITE}JP{RED}+{BLACK} سیریز کا حصہ، جس میں JGR، JNR، JR اور مختلف نجی آپریٹرز کے انجن، مسافر ڈبے اور مال گاڑیاں شامل ہیں۔ اس میں بہت سی نئی گاڑیاں اور رنگ بدلنے کے اختیارات ہیں۔ {}{}{TINYFONT}گرافکس: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth اور JapanSet ٹیم{}{BLACK}پروگرامنگ: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}انجن اور ڈبے{BLACK}: {WHITE}JP{RED}+{BLACK} سیریز کا حصہ، جس میں JGR، JNR، JR اور مختلف نجی آپریٹرز کے انجن، مسافر ڈبے اور مال گاڑیاں شامل ہیں۔ اس میں بہت سی نئی گاڑیاں اور رنگ بدلنے کے اختیارات ہیں۔ {}{}{TINYFONT}گرافکس: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth اور JapanSet ٹیم{}{BLACK}پروگرامنگ: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:خریداری کی لاگت
 STR_PARAM_DESC_BASECOSTMODBUY	:گاڑیوں کی خریداری کی لاگت Japan Set کے مطابق مقرر کریں

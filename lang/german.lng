@@ -3,7 +3,7 @@
 lang: 7F
 
 STR_GRF_NAME :JP+ Lokomotiven & Wagen {VERSION}
-STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Lokomotiven & Wagen{BLACK}: Teil der {WHITE}JP{RED}+{BLACK}-Serie mit Lokomotiven, Personenwagen und Güterwagen von JGR, JNR, JR und verschiedenen Privatbahnen. Enthält viele neue Fahrzeuge und wählbare Farbgebungen. {}{}{TINYFONT}Gezeichnet von {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth und dem JapanSet-Team{}{BLACK}Programmiert von {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Lokomotiven & Wagen{BLACK}: Teil der {WHITE}JP{RED}+{BLACK}-Serie mit Lokomotiven, Personenwagen und Güterwagen von JGR, JNR, JR und verschiedenen Privatbahnen. Enthält viele neue Fahrzeuge und wählbare Farbgebungen. {}{}{TINYFONT}Gezeichnet von {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth und dem JapanSet-Team{}{BLACK}Programmiert von {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2026 GPLv2+.
 
 STR_PARAM_NAME_BASECOSTMODBUY	:Anschaffungskosten
 STR_PARAM_DESC_BASECOSTMODBUY	:Anschaffungskosten der Fahrzeuge an das Japan Set anpassen
