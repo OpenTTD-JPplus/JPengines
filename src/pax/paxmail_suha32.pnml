@@ -377,8 +377,7 @@ item (FEAT_TRAINS, pax_suha_32, 1539) {
 		refit_cost: 0;
 		default_cargo_type: PASS;
 		loading_speed: 40;
-		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_PASSENGERS()
 		weight: 28;
 		cost_factor: 76;
 		running_cost_factor: 10;
@@ -477,10 +476,9 @@ item (FEAT_TRAINS, mani_31, 1667) {
 		dual_headed: 0;
 		cargo_capacity: 90; 
 		refit_cost: 0;
-		default_cargo_type: PASS;
+		default_cargo_type: MAIL;
 		loading_speed: 40;
-		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_MAIL()
 		weight: 28;
 		cost_factor: 45;
 		running_cost_factor: 8;

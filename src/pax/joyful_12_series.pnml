@@ -159,8 +159,7 @@ item (FEAT_TRAINS, joyful_12_series, 1321) {
 		refit_cost: 0;
 		default_cargo_type: PASS;
 		loading_speed: 50;
-		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_PASSENGERS()
 		weight: 26;
 		cost_factor: 77;
 		running_cost_factor: 9;

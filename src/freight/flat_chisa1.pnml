@@ -468,9 +468,7 @@ property {
 		running_cost_factor: 3;
 		running_cost_base: RUNNING_COST_STEAM;
 	length: 5;
-	refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_NON_POURABLE, CC_OVERSIZED);
-	non_refittable_cargo_classes: 0; 
-	cargo_disallow_refit: [LVST, BEER, BOOM, FRUT, EOIL, RCYC, FERT, SCMT, CBLK, SOAP, COAT, PLAS, WSTE, SCPR, CIGR, TBCO, JAVA];
+	REFIT_FLATBED()
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {
@@ -548,9 +546,7 @@ property {
 	cost_factor: 6;
 	running_cost_factor: 5;
 	length: 5;
-	refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_NON_POURABLE, CC_OVERSIZED);
-	non_refittable_cargo_classes: bitmask(CC_LIQUID, CC_POWDERIZED, CC_BULK); 
-	cargo_disallow_refit: [LVST, BEER, BOOM, FRUT, EOIL, RCYC, FERT, SCMT, CBLK, SOAP, COAT, PLAS, WSTE, SCPR];
+	REFIT_FLATBED()
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {

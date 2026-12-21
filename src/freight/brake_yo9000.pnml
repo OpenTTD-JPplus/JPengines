@@ -82,7 +82,7 @@ item (FEAT_TRAINS, yo_9000, 1604) {
 		dual_headed: 0;
 		cargo_capacity: 1; 
 		refit_cost: 0;
-		cargo_allow_refit: [PASS];
+		REFIT_BRAKE_VAN()
 		loading_speed: 1;
 		weight: 10;
 		cost_factor: 40;

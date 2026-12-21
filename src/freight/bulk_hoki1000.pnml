@@ -43,10 +43,7 @@ item (FEAT_TRAINS, hoki_1000, 1410) {
 		cargo_capacity: 72; 
 		refit_cost: 0;
 		loading_speed: 40;
-		refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-		non_refittable_cargo_classes: 0;
-		cargo_disallow_refit: [SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, GRVL, LIME, RCYC, SCMT, SLAG, SULP, SGCN, TBCO];
-		cargo_allow_refit: [GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, POTA, LYE_];
+		REFIT_POWDER_HOPPER()
 		weight: 15;
 		cost_factor: 50;
 	running_cost_factor: 8;

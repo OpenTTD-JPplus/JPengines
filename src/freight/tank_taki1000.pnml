@@ -176,7 +176,7 @@ item (FEAT_TRAINS, taki_1000, 1490) {
 		dual_headed: 0;
 		cargo_capacity: 55; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID);
+		REFIT_OIL_TANK()
 		loading_speed: 50;
 		weight: 20;
 		cost_factor: 50;
@@ -263,7 +263,7 @@ item (FEAT_TRAINS, taki_43000, 1496) {
 		dual_headed: 0;
 		cargo_capacity: 50; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID);
+		REFIT_OIL_TANK()
 		loading_speed: 30;
 		weight: 20;
 		cost_factor: 40;

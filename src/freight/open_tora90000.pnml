@@ -32,9 +32,8 @@ spritegroup spritegroup_tora_90000_covered {
 
 
 
-switch(FEAT_TRAINS, SELF, switch_tora_90000_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): spritegroup_tora_90000_bulk;
-	bitmask(CC_COVERED): spritegroup_tora_90000_covered;
+switch(FEAT_TRAINS, SELF, switch_tora_90000_cargo_class, hasbit(cargo_classes, CC_OPEN_BULK)) {
+	1: spritegroup_tora_90000_bulk;
 	spritegroup_tora_90000_covered;
 }
 
@@ -55,10 +54,7 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 10;
-//	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: 0;
-	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-	cargo_disallow_refit: [COAL, IORE, CORE, PORE, CMNT];
+	REFIT_LIGHT_BULK()
 	weight: 11;
 	cost_factor: 22;
 	running_cost_factor: 4;

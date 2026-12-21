@@ -108,7 +108,7 @@ property {
 		default_cargo_type: FOOD;
 		cargo_age_period: 720;
 		loading_speed: 20;
-		refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
+		REFIT_REFRIGERATED()
 		weight: 8;
 		cost_factor: 14;
 		running_cost_factor: 2;

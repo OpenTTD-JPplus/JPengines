@@ -805,10 +805,7 @@ property {
 		refit_cost: 0;
 		default_cargo_type: VEHI;
 		loading_speed: 20;
-		refittable_cargo_classes: 0; 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [VEHI, GOOD]; 
-//		cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR];
+		REFIT_CAR_TRANSPORTER()
 		weight: 12;
 		cost_factor: 30;
 		running_cost_factor: 5;

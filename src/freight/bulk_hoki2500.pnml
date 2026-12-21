@@ -46,8 +46,8 @@ random_switch(FEAT_TRAINS, SELF, random_hoki_2500_cover) {
 	}
 
 
-switch(FEAT_TRAINS, SELF, switch_hoki_2500_lid_cargoclass, cargo_classes) {
-	bitmask(CC_BULK): spritegroup_hoki_2500_red_bulk;
+switch(FEAT_TRAINS, SELF, switch_hoki_2500_lid_cargoclass, hasbit(cargo_classes, CC_OPEN_BULK)) {
+	1: spritegroup_hoki_2500_red_bulk;
 	spritegroup_hoki_2500_red_cover;
 }
 
@@ -102,9 +102,7 @@ property {
 	loading_speed: 40;
 	cargo_capacity: 65;
 	weight: 15;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, SGBT, WDPR, FICR, WOOL, POWR, BAKE, FURN, GLAS, MPTS, PAPR, TEXT, SGCN, TBCO, SUGR];
+	REFIT_LIDDED_HOPPER()
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT);
 	cost_factor: 40;
 	running_cost_factor: 6;

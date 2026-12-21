@@ -123,8 +123,7 @@ item (FEAT_TRAINS, mail_mani34, 1357) {
 		refit_cost: 0;
 		default_cargo_type: VALU;
 		loading_speed: 50;
-		refittable_cargo_classes: bitmask(CC_MAIL, CC_ARMOURED); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_MAIL_ARMOURED()
 		weight: 29;
 		cost_factor: 45;
 		running_cost_factor: 8;

@@ -226,11 +226,8 @@ property {
 	cargo_capacity: 50; 
 	refit_cost: 0;
 	default_cargo_type: GOOD;
-	refittable_cargo_classes: bitmask(CC_COVERED, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); 
+	REFIT_BOX_VAN()
 	loading_speed: 20;
-	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-	cargo_disallow_refit: [PASS, COAL, WOOD, IORE, CORE, AORE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SGBT, SGCN, TOUR, VEHI, KAOL];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -314,11 +311,8 @@ property {
 	cargo_capacity: 50; 
 	refit_cost: 0;
 //	default_cargo_type: COAL;
-//	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
+	REFIT_LIGHT_BULK()
 	loading_speed: 20;
-	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-	cargo_disallow_refit: [COAL, IORE, CORE, PORE, CMNT];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -370,12 +364,9 @@ property {
 	cargo_capacity: 50; 
 	refit_cost: 0;
 	default_cargo_type: FOOD;
-	refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
+	REFIT_REFRIGERATED()
 	loading_speed: 20;
 	cargo_age_period: 1200;
-//	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-//	cargo_disallow_refit: [COAL, IORE, CORE, PORE, CMNT];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 22;
 	running_cost_factor: 4;

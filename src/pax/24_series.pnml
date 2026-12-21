@@ -262,8 +262,7 @@ item (FEAT_TRAINS, pax_24_series, 1540) {
 		refit_cost: 0;
 		default_cargo_type: PASS;
 		loading_speed: 40;
-		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_PASSENGERS()
 		cost_factor: 82;
 		running_cost_factor: 10;
 		running_cost_base: RUNNING_COST_STEAM;

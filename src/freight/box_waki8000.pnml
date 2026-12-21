@@ -74,8 +74,7 @@ item (FEAT_TRAINS, waki_8000, 1452) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 50;
-		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_EXPRESS_VAN()
 		weight: 21;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -151,8 +150,7 @@ item (FEAT_TRAINS, wasafu_8000, 1453) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 50;
-		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_EXPRESS_VAN()
 		weight: 21;
 		cost_factor: 52;
 		running_cost_factor: 12;

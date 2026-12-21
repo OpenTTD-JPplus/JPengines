@@ -76,7 +76,7 @@ item (FEAT_TRAINS, ta_1, 1480) {
 		dual_headed: 0;
 		cargo_capacity: 15; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID);
+		REFIT_LIQUID_TANK()
 		loading_speed: 30;
 		weight: 8;
 		cost_factor: 14;

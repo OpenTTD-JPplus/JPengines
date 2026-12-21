@@ -137,8 +137,13 @@ class reader:
 		
 		#The main loop that loops through each line of code
 		self.line_counter = 0
-		for line in lines:
-			self.line_counter += 1
+		line_iterator = iter(enumerate(lines, 1))
+		for self.line_counter, line in line_iterator:
+			# A custom definition can span lines using a trailing backslash.
+			if line.lower().startswith("#define"):
+				while line.rstrip().endswith("\\"):
+					_, continuation = next(line_iterator)
+					line = line.rstrip()[:-1] + "\n" + continuation
 			do_write = True
 			
 			#If the line starts with the "#include" command, then it create another instance that reads and writes that file first

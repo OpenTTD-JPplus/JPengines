@@ -278,11 +278,9 @@ random_switch (FEAT_TRAINS, SELF, random_tora_5000_covered) {
 
 
 
-switch(FEAT_TRAINS, SELF, switch_tora_5000_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): random_tora_5000_bulk;
-	bitmask(CC_BULK, CC_COVERED): random_tora_5000_covered;
-	bitmask(CC_COVERED): random_tora_5000_covered;
-	bitmask(CC_PIECE_GOODS): random_tora_5000_piece;
+switch(FEAT_TRAINS, SELF, switch_tora_5000_cargo_class, cargo_classes & bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_POWDER_BULK)) {
+	bitmask(CC_OPEN_BULK): random_tora_5000_bulk;
+	0: random_tora_5000_piece;
 	random_tora_5000_covered;
 }
 
@@ -364,9 +362,7 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 10;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	REFIT_OPEN_WAGON()
 	weight: 10;
 	cost_factor: 22;
 	running_cost_factor: 4;

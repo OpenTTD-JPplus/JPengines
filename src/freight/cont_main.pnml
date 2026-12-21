@@ -443,14 +443,32 @@ switch(FEAT_TRAINS, SELF, switch_conts_mixed_vented_flip, vehicle_is_flipped) {
 
 //final cargo select
 
-switch(FEAT_TRAINS, SELF, switch_conts_cargo_class, cargo_classes) {
-	bitmask(CC_LIQUID): switch_conts_liquid_flip;
-	bitmask(CC_REFRIGERATED): switch_conts_food_flip;
-	bitmask(CC_EXPRESS): switch_conts_general_flip;
-	bitmask(CC_BULK): switch_conts_bulk_flip;
-	bitmask(CC_POWDERIZED): switch_conts_bulk_flip;
-	bitmask(CC_PIECE_GOODS): switch_conts_mixed_open_flip;
-	switch_conts_mixed_flip;
+// Class-based fallback for cargos without a dedicated label switch.
+// Test individual class groups so that multi-class FRAX cargos use the
+// appropriate container type, with tanks and refrigeration taking priority.
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class_piece, cargo_classes & bitmask(CC_PIECE_GOODS, CC_FLATBED)) {
+	0: switch_conts_mixed_flip;
+	switch_conts_mixed_open_flip;
+}
+
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class_bulk, cargo_classes & bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_POWDER_BULK)) {
+	0: switch_conts_cargo_class_piece;
+	switch_conts_bulk_flip;
+}
+
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class_express, hasbit(cargo_classes, CC_EXPRESS)) {
+	0: switch_conts_cargo_class_bulk;
+	switch_conts_general_flip;
+}
+
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class_reefer, hasbit(cargo_classes, CC_REFRIGERATED)) {
+	0: switch_conts_cargo_class_express;
+	switch_conts_food_flip;
+}
+
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class, cargo_classes & bitmask(CC_LIQUID_BULK, CC_GAS_BULK)) {
+	0: switch_conts_cargo_class_reefer;
+	switch_conts_liquid_flip;
 }
 
 switch(FEAT_TRAINS, SELF, switch_conts_cargo_selection, cargo_type_in_veh) {

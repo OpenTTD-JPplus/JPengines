@@ -70,11 +70,8 @@ property {
 	cargo_capacity: 60; 
 	refit_cost: 0;
 	default_cargo_type: GOOD;
-	refittable_cargo_classes: bitmask(CC_COVERED, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); 
+	REFIT_BOX_VAN_MAIL()
 	loading_speed: 20;
-	cargo_allow_refit: [BEER];
-	cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 50;
 	running_cost_factor: 8;

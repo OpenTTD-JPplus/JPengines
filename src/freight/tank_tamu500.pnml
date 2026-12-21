@@ -152,7 +152,7 @@ property {
 	dual_headed: 0;
 	cargo_capacity: 30; 
 	refit_cost: 0;
-	refittable_cargo_classes: bitmask (CC_LIQUID);
+	REFIT_LIQUID_TANK()
 	loading_speed: 30;
 	weight: 10;
 	cost_factor: 22;

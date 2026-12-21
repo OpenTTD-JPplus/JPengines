@@ -105,9 +105,7 @@ item (FEAT_TRAINS, wamu_90000, 1437) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 20;
-		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS);
-		cargo_allow_refit: [BEER, POWR, PAPR, VPTS, PPAR];
-		cargo_disallow_refit: [WOOL];
+		REFIT_EXPRESS_VAN()
 		weight: 10;
 		cost_factor: 18;
 		running_cost_factor: 3;

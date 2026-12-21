@@ -80,10 +80,7 @@ property {
 	refit_cost: 0;
 	default_cargo_type: COAL;
 	loading_speed: 35;
-	refittable_cargo_classes: bitmask(CC_BULK); 
-	non_refittable_cargo_classes: bitmask(CC_COVERED); 
-//	cargo_allow_refit: [COAL, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, SULP, FRUT]; 
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, WDPR, SGCN, TBCO];
+	REFIT_OPEN_HOPPER()
 	weight: 18;
 	cost_factor: 30;
 	running_cost_factor: 5;

@@ -237,20 +237,20 @@ switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_piecegoods, hasbit(cargo_classes,
 	0: switch_toki_25000_tarp_yeardep;
         random_toki_25000_supplies;}
 
-switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_covered, hasbit(cargo_classes, CC_COVERED)) {
+switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_covered, cargo_classes & bitmask(CC_COVERED_BULK, CC_POWDER_BULK)) {
 	0: switch_toki_25000_cc_piecegoods;
         random_toki_25000_bulk_tarp;}
 
-switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_bulk, hasbit(cargo_classes, CC_BULK)) {
+switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_bulk, hasbit(cargo_classes, CC_OPEN_BULK)) {
 	0: switch_toki_25000_cc_covered;
         spritegroup_toki_25000_bulk;}
 
 /*
 
 switch(FEAT_TRAINS, SELF, switch_toki_25000_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): spritegroup_toki_25000_bulk;
-	bitmask(CC_BULK, CC_COVERED): switch_toki_25000_tarp_yeardep;
-	bitmask(CC_COVERED): switch_toki_25000_tarp_yeardep;
+	bitmask(CC_OPEN_BULK): spritegroup_toki_25000_bulk;
+	bitmask(CC_OPEN_BULK, CC_COVERED_BULK): switch_toki_25000_tarp_yeardep;
+	bitmask(CC_COVERED_BULK): switch_toki_25000_tarp_yeardep;
 	bitmask(CC_PIECE_GOODS): random_toki_25000_conts;
 	random_toki_25000_rods_covered;
 }
@@ -419,9 +419,7 @@ property {
 	cost_factor: 40;
 	running_cost_factor: 6;
 	running_cost_base: RUNNING_COST_STEAM;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: bitmask(CC_LIQUID);
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	REFIT_OPEN_WAGON()
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {
@@ -479,9 +477,7 @@ property {
 	cost_factor: 30;
 	running_cost_factor: 5;
 	running_cost_base: RUNNING_COST_STEAM;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: bitmask(CC_LIQUID);
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	REFIT_OPEN_WAGON()
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {

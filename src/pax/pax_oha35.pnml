@@ -310,8 +310,7 @@ item (FEAT_TRAINS, pax_oha35, 1316) {
 		default_cargo_type: PASS;
 		cargo_age_period: 400;
 		loading_speed: 50;
-		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_PASSENGERS()
 		weight: 23;
 		cost_factor: 70;
 		running_cost_factor: 8;

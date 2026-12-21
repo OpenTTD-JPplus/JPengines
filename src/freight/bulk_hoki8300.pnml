@@ -43,11 +43,8 @@ property {
 	cargo_capacity: 65;
 	weight: 17;
 	length: 7;
-//	refittable_cargo_classes: bitmask(CC_COVERED); 
+	REFIT_GRAIN_HOPPER()
 	default_cargo_type: FOOD;
-	non_refittable_cargo_classes: 0;
-	cargo_allow_refit: [FOOD, GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, SUGR, SALT, SASH, POTA];
-	cargo_disallow_refit: [WOOL, WOOD, SGCN, TBCO];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT);
 	cost_factor: 50;
 	running_cost_factor: 8;
@@ -108,11 +105,8 @@ property {
 	cargo_capacity: 65;
 	weight: 17;
 	length: 7;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-	default_cargo_type: FOOD;
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, GRVL, LIME, RCYC, SCMT, SLAG, SULP, SGCN, TBCO];
-	cargo_allow_refit: [GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, POTA, LYE_];
+	REFIT_LIDDED_HOPPER()
+	default_cargo_type: COKE;
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT);
 	cost_factor: 50;
 	running_cost_factor: 8;

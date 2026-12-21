@@ -169,7 +169,7 @@ item (FEAT_TRAINS, shiki_800_rear, 1651) {
 		introduction_date: date(1920,1,1);
 		cargo_capacity: 1; 
 		default_cargo_type: GOOD;
-		cargo_allow_refit: [GOOD, POWR, ENSP, VPTS, MPTS, SESP, URAN, NUKF, NUKW, NWST];
+		REFIT_HEAVY_CARRIER()
 		length: 4;
 		visual_effect_and_powered: (VISUAL_EFFECT_DISABLE);
 	}
@@ -196,10 +196,7 @@ item (FEAT_TRAINS, shiki_800, 1950) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 10;
-//		refittable_cargo_classes: bitmask(CC_COVERED, CC_BULK); 
-//		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [GOOD, POWR, ENSP, VPTS, MPTS, SESP, URAN, NUKF, NUKW, NWST]; 
-//		cargo_disallow_refit: [WDPR, WOOL];
+		REFIT_HEAVY_CARRIER()
 		weight: 100;
 		cost_factor: 100;
 	running_cost_factor: 15;

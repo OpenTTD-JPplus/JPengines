@@ -836,12 +836,19 @@ random_switch(FEAT_TRAINS, SELF, switch_koki_cargo_general_refrigerated) {
 
 
 
-switch(FEAT_TRAINS, SELF, switch_koki_cargo_class, cargo_classes) {
-	bitmask(CC_LIQUID): switch_koki_cargo_general_fluid;
-	bitmask(CC_REFRIGERATED): switch_koki_cargo_general_refrigerated;
-	bitmask(CC_EXPRESS): switch_koki_cargo_goods;
-	
-	switch_koki_cargo_general_dry;
+switch(FEAT_TRAINS, SELF, switch_koki_cargo_class_express, hasbit(cargo_classes, CC_EXPRESS)) {
+	0: switch_koki_cargo_general_dry;
+	switch_koki_cargo_goods;
+}
+
+switch(FEAT_TRAINS, SELF, switch_koki_cargo_class_reefer, hasbit(cargo_classes, CC_REFRIGERATED)) {
+	0: switch_koki_cargo_class_express;
+	switch_koki_cargo_general_refrigerated;
+}
+
+switch(FEAT_TRAINS, SELF, switch_koki_cargo_class, cargo_classes & bitmask(CC_LIQUID_BULK, CC_GAS_BULK)) {
+	0: switch_koki_cargo_class_reefer;
+	switch_koki_cargo_general_fluid;
 }
 
 switch(FEAT_TRAINS, SELF, switch_koki_cargo_selection, cargo_type_in_veh) {
@@ -882,10 +889,7 @@ item (FEAT_TRAINS, koki_100, 1400) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 50;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, BRCK, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		REFIT_INTERMODAL()
 		weight: 20;
 		cost_factor: 50;
 		running_cost_factor: 8;

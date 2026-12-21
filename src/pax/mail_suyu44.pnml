@@ -79,8 +79,7 @@ item (FEAT_TRAINS, suyu_44, 1395) {
 		refit_cost: 0;
 		default_cargo_type: MAIL;
 		loading_speed: 50;
-		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_MAIL()
 		weight: 21;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -152,8 +151,7 @@ item (FEAT_TRAINS, suni_41, 1396) {
 		refit_cost: 0;
 		default_cargo_type: MAIL;
 		loading_speed: 50;
-		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+		REFIT_MAIL()
 		weight: 21;
 		cost_factor: 52;
 		running_cost_factor: 8;

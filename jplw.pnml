@@ -1,6 +1,7 @@
 #include "src/header.pnml"
 #include "src/basecost.pnml"
 #include "src/cargotable.pnml"
+#include "src/cargo_refits.pnml"
 #include "src/checks.pnml"
 #include "src/railtypetable.pnml"
 #include "src/sort.pnml"

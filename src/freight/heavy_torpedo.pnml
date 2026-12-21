@@ -84,9 +84,7 @@ item (FEAT_TRAINS, torpedo_car_middle, 1422) {
 		default_cargo_type: IRON;
 		loading_speed: 40;
 		cargo_age_period: 320;
-//		refittable_cargo_classes: bitmask(CC_COVERED, CC_BULK); 
-//		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [IRON, METL, CSTI]; 
+		REFIT_TORPEDO()
 		introduction_date: date(1920,1,1);
 		length: 6;
 		visual_effect_and_powered: (VISUAL_EFFECT_DISABLE);
@@ -129,10 +127,7 @@ item (FEAT_TRAINS, torpedo_car, 1421) {
 		refit_cost: 0;
 		default_cargo_type: IRON;
 		loading_speed: 20;
-//		refittable_cargo_classes: bitmask(CC_COVERED, CC_BULK); 
-//		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [IRON, METL]; 
-//		cargo_disallow_refit: [WDPR, WOOL];
+		REFIT_TORPEDO()
 		weight: 90;
 		cost_factor: 100;
 	running_cost_factor: 10;
