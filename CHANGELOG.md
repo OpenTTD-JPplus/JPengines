@@ -22,6 +22,7 @@
 - Corrected livery refits for the EB10, EF10 and EF70.
 - Corrected the length of the reversed D52 and the articulated vehicle ID of the 8700.
 - Improved Twilight Express company-colour sprites, refit labels and purchase menu order.
+- Updated German, Japanese, Korean and Simplified Chinese translations, and corrected vehicle names, wheel arrangements and cargo descriptions in all languages.
 - Various wagon refit, capacity, speed and graphics corrections.
 
 ## 1.0.1 — 2025-06-30
