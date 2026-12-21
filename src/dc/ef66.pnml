@@ -1,0 +1,439 @@
+spriteset(spriteset_ef66_old_blue, "gfx/electric/ef66.png") {
+	template_2cc_std(1, 1)
+}
+
+spriteset(spriteset_ef66_old_jrf, "gfx/electric/ef66.png") {
+	template_2cc_std(1, 32)
+}
+
+spriteset(spriteset_ef66_old_experimental, "gfx/electric/ef66.png") {
+	template_2cc_std(1, 64)
+}
+
+spriteset(spriteset_ef66_new_blue, "gfx/electric/ef66.png") {
+	template_2cc_std(1, 96)
+}
+
+spriteset(spriteset_ef66_new_jrf, "gfx/electric/ef66.png") {
+	template_2cc_std(1, 128)
+}
+
+spriteset(spriteset_ef66_new_refit, "gfx/electric/ef66.png") {
+	template_2cc_std(1, 160)
+}
+
+spriteset(spriteset_ef66_largelogo, "gfx/electric/ef66.png") {
+	template_2cc_std(1, 192)
+}
+
+spriteset(spriteset_ef66_rainbow, "gfx/electric/ef66.png") {
+	template_2cc_std(180, 160)
+}
+
+spriteset(spriteset_ef66_rrt3, "gfx/electric/ef66.png") {
+	template_2cc_std(180, 192)
+}
+
+spriteset(spriteset_ef66_old_cc, "gfx/electric/ef66.png") {
+	template_2cc_std(1, 224)
+}
+
+//-100
+spriteset(spriteset_ef66_100_jrf, "gfx/electric/ef66.png") {
+	template_2cc_std(180, 1)
+}
+
+spriteset(spriteset_ef66_100_2tone, "gfx/electric/ef66.png") {
+	template_2cc_std(180, 32)
+}
+
+spriteset(spriteset_ef66_100_jnr, "gfx/electric/ef66.png") {
+	template_2cc_std(180, 64)
+}
+
+spriteset(spriteset_ef66_100_blue_white, "gfx/electric/ef66.png") {
+	template_2cc_std(180, 96)
+}
+
+spriteset(spriteset_ef66_100_nerv, "gfx/electric/ef66.png") {
+	template_2cc_std(180, 224)
+}
+
+spriteset(spriteset_ef66_100_cc, "gfx/electric/ef66.png") {
+	template_2cc_std(180, 128)
+}
+
+//2000 concept
+
+spriteset(spriteset_ef66_2000, "gfx/electric/ef66_fake.png") {
+	template_2cc_std(1, 1)
+}
+
+spriteset(spriteset_ef66_2000_cc, "gfx/electric/ef66_fake.png") {
+	template_2cc_std(1, 32)
+}
+
+//purch
+spriteset(spriteset_ef66_old_jnr_purchase, "gfx/electric/ef66.png") {
+	template_purchase(1, 256)
+}
+
+spriteset(spriteset_ef66_old_jrf_purchase, "gfx/electric/ef66.png") {
+	template_purchase(89, 256)
+}
+
+spriteset(spriteset_ef66_new_jrf_purchase, "gfx/electric/ef66.png") {
+	template_purchase(1, 288)
+}
+
+//purch 100
+spriteset(spriteset_ef66_100_jrf_purchase, "gfx/electric/ef66.png") {
+	template_purchase(180, 256)
+}
+
+//purch 2000
+spriteset(spriteset_ef66_2000_purchase, "gfx/electric/ef66_fake.png") {
+	template_purchase(1, 128)
+}
+
+switch(FEAT_TRAINS, SELF, switch_ef66_yeardep_purchase, current_year) {
+	0..1987: spriteset_ef66_old_jnr_purchase;
+	1987..2004: spriteset_ef66_old_jrf_purchase;
+    spriteset_ef66_new_jrf_purchase;
+}
+
+
+random_switch (FEAT_TRAINS, SELF, random_ef66_blue) {
+	2: spriteset_ef66_old_blue;
+	1: spriteset_ef66_new_blue;
+}
+
+random_switch (FEAT_TRAINS, SELF, random_ef66_jrf) {
+	2: spriteset_ef66_old_jrf;
+	1: spriteset_ef66_new_jrf;
+}
+
+
+switch(FEAT_TRAINS, SELF, switch_ef66_yeardep_livery, build_year) {
+	0..1980: spriteset_ef66_old_blue;
+	1980..1987: random_ef66_blue;
+	1987..2004: random_ef66_jrf;
+	spriteset_ef66_new_refit;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ef66_livery, cargo_subtype) {
+	1: spriteset_ef66_old_blue;
+	2: spriteset_ef66_new_blue;
+	3: spriteset_ef66_old_jrf;
+	4: spriteset_ef66_new_jrf;
+	5: spriteset_ef66_old_experimental;
+	6: spriteset_ef66_new_refit;
+	7: spriteset_ef66_largelogo;
+  8: spriteset_ef66_rainbow;
+  9: spriteset_ef66_rrt3;
+	10: spriteset_ef66_old_cc;
+	switch_ef66_yeardep_livery;
+}
+
+
+
+switch(FEAT_TRAINS, SELF, switch_ef66_subtype_text, cargo_subtype) {
+	0: return string(STR_REFIT_YEARDEP);
+	1: return string(STR_CONCAT_2, string(STR_SUFFIX_JNR), 
+                                  string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_BLUE), 
+                                    string(STR_COLOUR_CREAM)
+                                    )
+                                 );
+	2: return string(STR_CONCAT_3, string(STR_SUFFIX_JNR), 
+                                  string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_BLUE), 
+                                    string(STR_COLOUR_CREAM)
+                                    ), string(STR_SUFFIX_PANTOS)
+                                 );
+	3: return string(STR_CONCAT_2, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_3F, 
+                                    string(STR_COLOUR_LTBLUE), 
+                                    string(STR_COLOUR_WHITE),
+                                    string(STR_COLOUR_YELLOW)
+                                    )
+                                 );
+	4: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_3F, 
+                                    string(STR_COLOUR_LTBLUE), 
+                                    string(STR_COLOUR_WHITE),
+                                    string(STR_COLOUR_YELLOW)
+                                    ), string(STR_SUFFIX_PANTOS)
+                                 );
+	5: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_CREAM), 
+                                    string(STR_COLOUR_BLUE)
+                                    ), string(STR_SUFFIX_EXPERIMENT)
+                                 );
+
+	6: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                  string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_BLUE), 
+                                    string(STR_COLOUR_CREAM)
+                                    ), string(STR_SUFFIX_REFURB)
+                                 );
+	7: return string(STR_CONCAT_4, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_BLUE), 
+                                    string(STR_COLOUR_YELLOW)
+                                    ), string(STR_SUFFIX_LARGELOGO), string(STR_SUFFIX_FICTION)
+                                 );
+	8: return string(STR_CONCAT_4, string(STR_SUFFIX_JRE), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED), 
+                                    string(STR_COLOUR_WHITE)
+                                    ), string(STR_SUFFIX_RAINBOW), string(STR_SUFFIX_FICTION)
+                                 );
+	9: return string(STR_CONCAT_3, string(STR_SUFFIX_JNR), 
+                                   string(STR_CONCAT_3F, 
+                                    string(STR_COLOUR_YELLOW), 
+                                    string(STR_COLOUR_BROWN),
+                                    string(STR_COLOUR_WHITE)
+                                    ), string(STR_SUFFIX_FICTION)
+                                 );
+	10: return string(STR_REFIT_CC);
+	   return CB_RESULT_NO_TEXT;
+	}
+
+
+switch (FEAT_TRAINS, SELF, switch_ef66_0_name_purchase, getbits(extra_callback_info1, 8, 8)) { 
+  1: return CB_RESULT_NO_TEXT; 
+  return string(STR_NAME_EF66);
+  } 
+switch (FEAT_TRAINS, SELF, switch_ef66_0_name, getbits(extra_callback_info1, 0, 8)) { 
+  0x20: switch_ef66_0_name_purchase; 
+  return CB_RESULT_NO_TEXT;
+  }
+
+
+
+item (FEAT_TRAINS, ef66, 1026) {
+
+property {
+  sprite_id: SPRITE_ID_NEW_TRAIN;
+  track_type: TR_1067_DC;
+  name: string(STR_NAME_EF66_1);
+  climates_available: ALL_CLIMATES;
+  introduction_date: date(1966,1,1);
+  speed: 110 km/h;
+  air_drag_coefficient: 0;
+  tractive_effort_coefficient:    0.25;
+  power: 3900 kW;
+  dual_headed: 0;
+  engine_class: ENGINE_CLASS_ELECTRIC;
+  cargo_capacity: 1; 
+  cargo_allow_refit: [PASS];
+  weight: 100;
+  reliability_decay: 17;
+  model_life: 55;
+  vehicle_life: 45;
+  cost_factor: 100;
+  length: 8;
+  running_cost_factor: 100;
+  running_cost_base: RUNNING_COST_ELECTRIC;
+  misc_flags: bitmask(TRAIN_FLAG_2CC);
+	}
+
+
+  graphics { // graphics for engine
+  additional_text:	string(STR_CONCAT_4S, 
+                        string(STR_DESC_POWER_DC15),
+                        string(STR_DESC_NARROWGAUGE),
+                        string(STR_DESC_USAGE_EF),
+                        string(STR_CONCAT_3C, 
+                           string(STR_SUFFIX_JNR),
+                           string(STR_SUFFIX_JRF),
+                           string(STR_SUFFIX_JRW)
+                    )
+                  );  
+  cargo_capacity: return 0;
+  cargo_subtype_text: switch_ef66_subtype_text;
+  default: switch_ef66_livery;
+  purchase: switch_ef66_yeardep_purchase;
+  name: switch_ef66_0_name;
+  }
+}
+
+//-100
+
+
+switch(FEAT_TRAINS, SELF, switch_ef66_2_livery, cargo_subtype) {
+	1: spriteset_ef66_100_jnr;
+  2: spriteset_ef66_100_2tone;
+  3: spriteset_ef66_100_blue_white;
+  4: spriteset_ef66_100_nerv;
+	5: spriteset_ef66_100_cc;
+	spriteset_ef66_100_jrf;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ef66_2_subtype_text, cargo_subtype) {
+	0: return string(STR_CONCAT_2, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_3F, 
+                                    string(STR_COLOUR_LTBLUE), 
+                                    string(STR_COLOUR_WHITE),
+                                    string(STR_COLOUR_YELLOW)
+                                    )
+                                 );
+	1: return string(STR_CONCAT_3, string(STR_SUFFIX_JNR), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_BLUE), 
+                                    string(STR_COLOUR_CREAM)
+                                    ), string(STR_SUFFIX_FICTION)
+                                 );
+	2: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_LTBLUE), 
+                                    string(STR_COLOUR_BLUE)
+                                    ), string(STR_SUFFIX_FICTION)
+                                 );
+	3: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_BLUE), 
+                                    string(STR_COLOUR_WHITE)
+                                    ), string(STR_SUFFIX_FICTION)
+                                 );
+	4: return string(STR_CONCAT_3, string(STR_SUFFIX_NERV), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED), 
+                                    string(STR_COLOUR_GREY)
+                                    ), string(STR_SUFFIX_FICTION)
+                                 );
+	5: return string(STR_REFIT_CC);
+	   return CB_RESULT_NO_TEXT;
+	}
+
+
+switch (FEAT_TRAINS, SELF, switch_ef66_100_name_purchase, getbits(extra_callback_info1, 8, 8)) { 
+  1: return CB_RESULT_NO_TEXT; 
+  return string(STR_NAME_EF66);
+  } 
+switch (FEAT_TRAINS, SELF, switch_ef66_100_name, getbits(extra_callback_info1, 0, 8)) { 
+  0x20: switch_ef66_100_name_purchase; 
+  return CB_RESULT_NO_TEXT;
+  }
+
+
+item (FEAT_TRAINS, ef66_2, 1926) {
+
+property {
+  sprite_id: SPRITE_ID_NEW_TRAIN;
+  track_type: TR_1067_DC;
+  name: string(STR_NAME_EF66_2);
+  climates_available: ALL_CLIMATES;
+  introduction_date: date(1989,1,1);
+  speed: 120 km/h;
+  air_drag_coefficient: 0;
+  tractive_effort_coefficient:    0.25;
+  power: 3900 kW;
+  dual_headed: 0;
+  engine_class: ENGINE_CLASS_ELECTRIC;
+  cargo_capacity: 1; 
+  cargo_allow_refit: [PASS];
+  weight: 100;
+  reliability_decay: 17;
+  model_life: 55;
+  vehicle_life: 45;
+  cost_factor: 100;
+  length: 8;
+  running_cost_factor: 100;
+  running_cost_base: RUNNING_COST_ELECTRIC;
+  misc_flags: bitmask(TRAIN_FLAG_2CC);
+  variant_group: 1026;
+	}
+
+
+  graphics { // graphics for engine
+  additional_text:	string(STR_CONCAT_4S, 
+                        string(STR_DESC_POWER_DC15),
+                        string(STR_DESC_NARROWGAUGE),
+                        string(STR_DESC_USAGE_HF),
+                        string(STR_CONCAT_1C, 
+                           string(STR_SUFFIX_JRF)
+                    )
+                  );  
+  cargo_capacity: return 0;
+  cargo_subtype_text: switch_ef66_2_subtype_text;
+  default: switch_ef66_2_livery;
+  purchase: spriteset_ef66_100_jrf_purchase;
+  name: switch_ef66_100_name;
+  }
+}
+
+//-2000 concept
+
+
+switch(FEAT_TRAINS, SELF, switch_ef66_2000_livery, cargo_subtype) {
+	1: spriteset_ef66_2000_cc;
+	spriteset_ef66_2000;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ef66_2000_subtype_text, cargo_subtype) {
+	0: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_GREY), 
+                                    string(STR_COLOUR_BLUE)
+                                    ), string(STR_SUFFIX_CONCEPT)
+                                 );
+	1: return string(STR_REFIT_CC);
+	   return CB_RESULT_NO_TEXT;
+	}
+
+
+switch (FEAT_TRAINS, SELF, switch_ef66_2000_name_purchase, getbits(extra_callback_info1, 8, 8)) { 
+  1: return CB_RESULT_NO_TEXT; 
+  return string(STR_NAME_EF66);
+  } 
+switch (FEAT_TRAINS, SELF, switch_ef66_2000_name, getbits(extra_callback_info1, 0, 8)) { 
+  0x20: switch_ef66_2000_name_purchase; 
+  return CB_RESULT_NO_TEXT;
+  }
+
+
+item (FEAT_TRAINS, ef66_2000, 1927) {
+
+property {
+  sprite_id: SPRITE_ID_NEW_TRAIN;
+  track_type: TR_1067_DC;
+  name: string(STR_NAME_EF66_3);
+  climates_available: ALL_CLIMATES;
+  introduction_date: date(2014,1,1);
+  speed: 130 km/h;
+  air_drag_coefficient: 0;
+  tractive_effort_coefficient:    0.25;
+  power: 3900 kW;
+  dual_headed: 0;
+  engine_class: ENGINE_CLASS_ELECTRIC;
+  cargo_capacity: 1; 
+  cargo_allow_refit: [PASS];
+  weight: 100;
+  reliability_decay: 17;
+  model_life: 55;
+  vehicle_life: 45;
+  cost_factor: 101;
+  length: 8;
+  running_cost_factor: 102;
+  running_cost_base: RUNNING_COST_ELECTRIC;
+  misc_flags: bitmask(TRAIN_FLAG_2CC);
+  variant_group: 1026;
+	}
+
+
+  graphics { // graphics for engine
+  additional_text:	string(STR_CONCAT_3S, 
+                        string(STR_DESC_POWER_DC15),
+                        string(STR_DESC_NARROWGAUGE),
+                        string(STR_DESC_USAGE_FICTION)
+                  );  
+  cargo_capacity: return 0;
+  cargo_subtype_text: switch_ef66_2000_subtype_text;
+  default: switch_ef66_2000_livery;
+  purchase: spriteset_ef66_2000_purchase;
+  name: switch_ef66_2000_name;
+  }
+}

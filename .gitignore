@@ -1,8 +1,7 @@
 
 *.ods#
-*.cache
+.DS_Store
+jplw.nml
+jakesdevland alias
 *.cacheindex
 *.cache
-*.cacheindex
-*.cache
-*.cacheindex

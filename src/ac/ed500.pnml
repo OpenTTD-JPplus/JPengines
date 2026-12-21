@@ -1,0 +1,71 @@
+spriteset(spriteset_ed500_jrf, "gfx/electric/ed500.png") {
+	template_2cc_std(1, 1)
+}
+
+spriteset(spriteset_ed500_cc, "gfx/electric/ed500.png") {
+	template_2cc_std(1, 32)
+}
+
+spriteset(spriteset_ed500_purchase, "gfx/electric/ed500.png") {
+	template_purchase(1, 96)
+}
+
+
+switch(FEAT_TRAINS, SELF, switch_ed500_livery, cargo_subtype) {
+	1: spriteset_ed500_cc;
+	spriteset_ed500_jrf;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ed500_subtype_text, cargo_subtype) {
+	0: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_BLACK),
+									                  string(STR_COLOUR_RED)
+                                    ), string(STR_SUFFIX_PROTO)
+                                 );
+	1: return string(STR_REFIT_CC);
+	   return CB_RESULT_NO_TEXT;
+}
+
+
+item (FEAT_TRAINS, ed500, 1090) {
+ property {
+  sprite_id: SPRITE_ID_NEW_TRAIN;
+  track_type: TR_1067_ACDC;
+  name: string(STR_NAME_ED500);
+  climates_available: ALL_CLIMATES;
+  introduction_date: date(1992,1,1);
+  speed: 120 km/h;
+  air_drag_coefficient: 0;
+  tractive_effort_coefficient:    0.27;
+  power: 4000 kW;
+  dual_headed: 0;
+  engine_class: ENGINE_CLASS_ELECTRIC;
+  cargo_capacity: 1;
+  cargo_allow_refit: [PASS];
+  weight: 67;
+  reliability_decay: 20;
+  model_life: VEHICLE_NEVER_EXPIRES;
+  vehicle_life: 25;
+  cost_factor: 99;
+  length: 8;
+  running_cost_factor: 95;
+  running_cost_base: RUNNING_COST_ELECTRIC;
+  misc_flags: bitmask(TRAIN_FLAG_2CC);
+  }
+  graphics { // graphics for engine
+  additional_text:	string(STR_CONCAT_4S, 
+                      string(STR_DESC_POWER_MS20),
+                      string(STR_DESC_NARROWGAUGE),
+                      string(STR_DESC_USAGE_PROTO),
+                      string(STR_CONCAT_1C, 
+                    string(STR_SUFFIX_JRF)
+                    )
+                  );
+
+  cargo_capacity: return 0;
+  default: switch_ed500_livery;
+  cargo_subtype_text: switch_ed500_subtype_text;
+  purchase: spriteset_ed500_purchase;
+  }
+}

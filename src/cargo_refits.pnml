@@ -1,0 +1,182 @@
+// FRAX 1.5.0 cargo class aliases for the legacy NML bit numbers.
+// https://www.grf.farm/polar-fox/1.5.0/frax.html
+const CC_OPEN_BULK = 4;
+const CC_LIQUID_BULK = 6;
+const CC_GAS_BULK = 8;
+const CC_COVERED_BULK = 9;
+const CC_FLATBED = 10;
+const CC_POWDER_BULK = 11;
+const CC_WEIRD = 12;
+
+// Cargo refit profiles. Use one REFIT_*() in the item's property block.
+// The class masks determine general compatibility. Explicit cargo labels are
+// for specialist loads and compatibility with vanilla and pre-FRAX industry GRFs.
+// Keep default_cargo_type on the item, as different wagons can share a profile.
+
+// Ordinary passenger and mail stock
+#define REFIT_PASSENGERS() refittable_cargo_classes: bitmask(CC_PASSENGERS); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [];
+
+#define REFIT_MAIL() refittable_cargo_classes: bitmask(CC_MAIL); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [];
+
+#define REFIT_MAIL_ARMOURED() refittable_cargo_classes: bitmask(CC_MAIL, CC_ARMOURED); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [];
+
+#define REFIT_MAIL_EXPRESS() refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [TOUR];
+
+#define REFIT_MAIL_EXPRESS_ARMOURED() refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS, CC_ARMOURED); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [TOUR];
+
+// Brake vans use a dummy passenger refit for the existing livery callbacks;
+// their cargo capacity callback returns zero.
+#define REFIT_BRAKE_VAN() refittable_cargo_classes: 0; \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [PASS]; \
+    cargo_disallow_refit: [];
+
+// General goods, packaged freight and express vans.
+// Vanilla grain, fruit and some legacy drinks lack the usual piece-goods class.
+// Temporarily allow livestock until more appropriate vehicles are added
+#define REFIT_BOX_VAN() refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS); \
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); \
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER, LVST]; \
+    cargo_disallow_refit: [VEHI, WOOD, TOUR];
+
+#define REFIT_BOX_VAN_MAIL() refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS); \
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); \
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER]; \
+    cargo_disallow_refit: [LVST, VEHI, WOOD, TOUR];
+
+#define REFIT_EXPRESS_VAN() refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); \
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); \
+    cargo_allow_refit: [GOOD, BEER, POWR, PAPR, VPTS, PPAR]; \
+    cargo_disallow_refit: [LVST, WOOL, TOUR];
+
+#define REFIT_REFRIGERATED() refittable_cargo_classes: bitmask(CC_REFRIGERATED); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [FOOD, FRUT]; \
+    cargo_disallow_refit: [];
+
+// Intermodal wagons accept freight in appropriate containers, including bulk
+// and tanks. Dry containers and truck trailers have a narrower range of loads.
+#define REFIT_INTERMODAL() refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [GOOD, VEHI]; \
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
+
+#define REFIT_DRY_INTERMODAL() refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); \
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); \
+    cargo_allow_refit: [GOOD, VEHI]; \
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
+
+// Open wagons also handle covered bulk under tarpaulins and packaged cargo.
+// Keep an option for unusual cargos while reserving known specialist loads.
+#define REFIT_OPEN_WAGON() refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_PIECE_GOODS, CC_FLATBED, CC_WEIRD); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [GOOD, STEL, WOOD]; \
+    cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI, TOUR, NUKF, NUKW, NWST];
+
+// Mineral hoppers accept open bulk, including cargos that allow both open and
+// covered transport. The label exclusions cover older cargo classifications.
+#define REFIT_OPEN_HOPPER() refittable_cargo_classes: bitmask(CC_OPEN_BULK); \
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, SGCN, TBCO, FRUT, SUGR, CMNT, QLME];
+
+#define REFIT_LIDDED_HOPPER() refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK); \
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, SUGR, BAKE, FRUT, SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, SGCN, TBCO, RFPR, RUBR];
+
+// Covered mineral hoppers handle dry industrial bulk and powders; the grain
+// hoppers are reserved for food-grade bulk.
+#define REFIT_POWDER_HOPPER() refittable_cargo_classes: bitmask(CC_COVERED_BULK, CC_POWDER_BULK); \
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); \
+    cargo_allow_refit: [CMNT, QLME, KAOL, ALO_, CBLK]; \
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SUGR, FOOD, BAKE, SGBT, SGCN, TBCO, RFPR, WOOL, WDPR, FICR, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, RUBR];
+
+#define REFIT_GRAIN_HOPPER() refittable_cargo_classes: bitmask(CC_COVERED_BULK); \
+    non_refittable_cargo_classes: bitmask(CC_NON_POTABLE); \
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, BEAN, OLSD, SEED, SUGR, FOOD]; \
+    cargo_disallow_refit: [CMNT, QLME, KAOL, RFPR, WOOL, SASH];
+
+// Lightweight bulk has no dedicated FRAX class (woodchips, fibres, crops).
+#define REFIT_LIGHT_BULK() refittable_cargo_classes: 0; \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [GRAI, WHEA, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO]; \
+    cargo_disallow_refit: [];
+
+// Flatbeds use the dedicated FRAX class. Include common pre-FRAX long products
+// and vanilla loads that were historically only marked as piece goods.
+#define REFIT_FLATBED() refittable_cargo_classes: bitmask(CC_FLATBED); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [WOOD, STEL, GOOD, PAPR, METL, COPR, ALUM, ZINC, WDPR, PIPE, VEHI]; \
+    cargo_disallow_refit: [LVST, BOOM, TOUR];
+
+// Dedicated cars whose specific loads do not have their own cargo class.
+#define REFIT_LIVESTOCK() refittable_cargo_classes: 0; \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [LVST]; \
+    cargo_disallow_refit: [];
+
+#define REFIT_CAR_TRANSPORTER() refittable_cargo_classes: 0; \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [VEHI, GOOD]; \
+    cargo_disallow_refit: [];
+
+#define REFIT_COIL_CARRIER() refittable_cargo_classes: 0; \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [STEL, METL, COPR, ALUM, ZINC, IRON, NICK, STAL, STCB, STSE, STSH, STST, STWR, COBL]; \
+    cargo_disallow_refit: [];
+
+#define REFIT_HEAVY_CARRIER() refittable_cargo_classes: 0; \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [GOOD, POWR, ENSP, VPTS, MPTS, SESP, URAN, NUKF, NUKW, NWST]; \
+    cargo_disallow_refit: [];
+
+#define REFIT_SLAG_LADLE() refittable_cargo_classes: 0; \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [SLAG, IRON, METL]; \
+    cargo_disallow_refit: [];
+
+#define REFIT_TORPEDO() refittable_cargo_classes: 0; \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: [IRON, METL, CSTI]; \
+    cargo_disallow_refit: [];
+
+// General tankers handle food and non-food liquids. The later oil and chemical
+// tankers exclude food-grade cargo. Legacy gases sometimes used the liquid bit.
+#define REFIT_LIQUID_TANK() refittable_cargo_classes: bitmask(CC_LIQUID_BULK); \
+    non_refittable_cargo_classes: 0; \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [CHLO, NH3_, N7__, O2__, H2__, C2H4, C3H6];
+
+#define REFIT_OIL_TANK() refittable_cargo_classes: bitmask(CC_LIQUID_BULK); \
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); \
+    cargo_allow_refit: []; \
+    cargo_disallow_refit: [BEER, EOIL, FOOD, MILK, WATR, COLA, CHLO, NH3_, N7__, O2__, H2__, C2H4, C3H6];
+
+// Chlorine is a specific permitted chemical-tanker load, even when tagged gas.
+#define REFIT_CHEMICAL_TANK() refittable_cargo_classes: bitmask(CC_LIQUID_BULK); \
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); \
+    cargo_allow_refit: [CHLO]; \
+    cargo_disallow_refit: [OIL_, PETR, FUEL, BEER, EOIL, FOOD, MILK, WATR, COLA, NH3_, N7__, O2__, H2__, C2H4, C3H6];
+
+// Pressurised tankers accept gases. Some older cargo sets used the hazardous
+// bit for non-gaseous cargo, which is why a small set of exclusions is retained.
+#define REFIT_GAS_TANK() refittable_cargo_classes: bitmask(CC_GAS_BULK); \
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); \
+    cargo_allow_refit: [NH3_, CHLO, N7__, O2__, H2__, C2H4, C3H6]; \
+    cargo_disallow_refit: [ACID, BOOM, CTAR, LYE_, NUKF, NUKW, URAN, OIL_, PETR, FUEL, EOIL, SULP, KAOL, RUBR];

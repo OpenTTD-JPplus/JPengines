@@ -1,0 +1,10 @@
+//check ottd
+if (ttd_platform != PLATFORM_OPENTTD) {
+    error(FATAL, USED_WITH, "OpenTTD");
+} else {
+//needs update to 13.0 but doesn't work anyway
+    if (openttd_version < version_openttd(1, 2, 0, 23971)) {
+        error(FATAL, REQUIRES_OPENTTD, "1.2.0-RC1 / r23971");
+    }
+}
+

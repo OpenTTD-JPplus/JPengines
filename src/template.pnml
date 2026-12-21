@@ -1,0 +1,120 @@
+//2cc templates
+
+template template_2cc_std(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x    , y,  8, 24,  -3, -12]
+    [x+9  , y, 22, 20, -14, -12]
+    [x+32 , y, 32, 16, -16, -12]
+    [x+65 , y, 22, 20,  -6, -12]
+    [x+88 , y,  8, 24,  -3, -12]
+    [x+97 , y, 22, 20, -14, -12]
+    [x+120, y, 32, 16, -16, -12]
+    [x+153, y, 22, 20,  -6, -12]
+}
+
+
+template template_2cc_flip(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+	[x+88 , y,  8, 24,  -3, -12]
+    [x+97 , y, 22, 20, -14, -12]
+    [x+120, y, 32, 16, -16, -12]
+    [x+153, y, 22, 20,  -6, -12]
+    [x    , y,  8, 24,  -3, -12]
+    [x+9  , y, 22, 20, -14, -12]
+    [x+32 , y, 32, 16, -16, -12]
+    [x+65 , y, 22, 20,  -6, -12]
+}
+
+template template_2cc_dmt(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x    , y,  8, 24,  -3, -12]
+    [x+9  , y, 22, 20, -12, -13]
+    [x+32 , y, 32, 16, -12, -12]
+    [x+65 , y, 22, 20,  -4, -11]
+    [x+88 , y,  8, 24,  -3, -12]
+    [x+97 , y, 22, 20, -16, -11]
+    [x+120, y, 32, 16, -20, -12]
+    [x+153, y, 22, 20,  -8, -13]
+}
+
+template template_2cc_anim(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x    , y,  8, 24,  -3, -12, ANIM]
+    [x+9  , y, 22, 20, -14, -12, ANIM]
+    [x+32 , y, 32, 16, -16, -12, ANIM]
+    [x+65 , y, 22, 20,  -6, -12, ANIM]
+    [x+88 , y,  8, 24,  -3, -12, ANIM]
+    [x+97 , y, 22, 20, -14, -12, ANIM]
+    [x+120, y, 32, 16, -16, -12, ANIM]
+    [x+153, y, 22, 20,  -6, -12, ANIM]
+}
+
+//container templates
+template template_container_1(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x    , y,  8, 24,  -3, -12]
+    [x+9  , y, 22, 20, -14, -12]
+    [x+32 , y, 32, 16, -16, -12]
+    [x+65 , y, 22, 20,  -6, -12]
+    [x+88 , y,  8, 24,  -3, -12]
+    [x+97 , y, 22, 20, -14, -12]
+    [x+120, y, 32, 16, -16, -12]
+    [x+153, y, 22, 20,  -6, -12]
+}
+
+template template_container_2(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x    , y,  8, 24,  -3,   -8] //+0 +4
+    [x+9  , y, 22, 20, -18,  -10] //-4 +2
+    [x+32 , y, 32, 16, -23,  -12] //-7 +0
+    [x+65 , y, 22, 20,  -10, -14] //-4 -2
+    [x+88 , y,  8, 24,  -3,  -16] //+0 -4
+    [x+97 , y, 22, 20, -10,  -14] //+4 -2
+    [x+120, y, 32, 16, -9,   -12] //+7 +0
+    [x+153, y, 22, 20,  -2,  -10] //+4 +2
+}
+
+template template_container_3(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x    , y,  8, 24,  -3,   -4] //+0 +4
+    [x+9  , y, 22, 20, -22,   -8] //-4 +2
+    [x+32 , y, 32, 16, -30,  -12] //-7 +0
+    [x+65 , y, 22, 20,  -14, -16] //-4 -2
+    [x+88 , y,  8, 24,  -3,  -20] //+0 -4
+    [x+97 , y, 22, 20,  -6,  -16] //+4 -2
+    [x+120, y, 32, 16, -2,   -12] //+7 +0
+    [x+153, y, 22, 20,   2,  -8] //+4 +2
+}
+
+template template_container_4(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x    , y,  8, 24,  -3,    0] //+0 +4
+    [x+9  , y, 22, 20, -26,   -6] //-4 +2
+    [x+32 , y, 32, 16, -37,  -12] //-7 +0
+    [x+65 , y, 22, 20,  -18, -18] //-4 -2
+    [x+88 , y,  8, 24,  -3,  -24] //+0 -4
+    [x+97 , y, 22, 20,  -2,  -18] //+4 -2
+    [x+120, y, 32, 16,  5,   -12] //+7 +0
+    [x+153, y, 22, 20,   6,  -6] //+4 +2
+}
+
+
+
+
+
+//Purchase templates
+
+    template template_purchase_nologo(x, y) {
+        //[left_x, upper_y, width, height, offset_x, offset_y]
+        [x, y,  54, 12, -25, -7]
+    }
+
+    template template_purchase_anim(x, y) {
+        //[left_x, upper_y, width, height, offset_x, offset_y]
+        [x, y,  87, 12, -25, -7, ANIM]
+    }
+
+    template template_purchase(x, y) {
+        //[left_x, upper_y, width, height, offset_x, offset_y]
+        [x, y,  87, 12, -25, -7]
+    }

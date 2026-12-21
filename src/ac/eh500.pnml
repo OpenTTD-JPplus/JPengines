@@ -1,0 +1,551 @@
+//proto
+
+spriteset(spriteset_eh500_proto_front, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 1)
+}
+
+spriteset(spriteset_eh500_proto_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 32)
+}
+
+spriteset(spriteset_eh500_proto_kintaro_front, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 1)
+}
+
+spriteset(spriteset_eh500_proto_kintaro_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 32)
+}
+
+spriteset(spriteset_eh500_proto_cc_front, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 128)
+}
+
+spriteset(spriteset_eh500_proto_cc_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 160)
+}
+
+spriteset(spriteset_eh500_proto_purchase, "gfx/electric/eh500.png") {
+	template_purchase(1, 320)
+}
+
+spriteset(spriteset_eh500_proto_kintaro_purchase, "gfx/electric/eh500.png") {
+	template_purchase(1, 352)
+}
+
+//old
+
+spriteset(spriteset_eh500_old_low_front, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 64)
+}
+
+spriteset(spriteset_eh500_old_low_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 96)
+}
+
+spriteset(spriteset_eh500_old_low_kintaro_front, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 64)
+}
+
+spriteset(spriteset_eh500_old_low_kintaro_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 96)
+}
+
+spriteset(spriteset_eh500_old_high_kintaro_front, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 128)
+}
+
+spriteset(spriteset_eh500_old_high_kintaro_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 160)
+}
+
+spriteset(spriteset_eh500_old_cc_front, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 256)
+}
+
+spriteset(spriteset_eh500_old_cc_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 288)
+}
+
+spriteset(spriteset_eh500_old_purchase, "gfx/electric/eh500.png") {
+	template_purchase(89, 320)
+}
+
+spriteset(spriteset_eh500_old_kintaro_purchase, "gfx/electric/eh500.png") {
+	template_purchase(89, 352)
+}
+
+//new
+
+spriteset(spriteset_eh500_new_front, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 192)
+}
+
+spriteset(spriteset_eh500_new_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 224)
+}
+
+spriteset(spriteset_eh500_new_nologo_front, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 192)
+}
+
+spriteset(spriteset_eh500_new_nologo_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(180, 224)
+}
+
+spriteset(spriteset_eh500_new_cc_front, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 256)
+}
+
+spriteset(spriteset_eh500_new_cc_rear, "gfx/electric/eh500.png") {
+	template_2cc_std(1, 288)
+}
+
+spriteset(spriteset_eh500_new_jrf_purchase, "gfx/electric/eh500.png") {
+	template_purchase(180, 320)
+}
+
+spriteset(spriteset_eh500_new_jr_purchase, "gfx/electric/eh500.png") {
+	template_purchase(180, 352)
+}
+
+
+//new type
+
+switch(FEAT_TRAINS, SELF, switch_eh500_new_front_yeardep, build_year) {
+	0..2018: spriteset_eh500_new_front;
+	spriteset_eh500_new_nologo_front;
+}
+
+switch(FEAT_TRAINS, SELF, switch_eh500_new_rear_yeardep, build_year) {
+	0..2018: spriteset_eh500_new_rear;
+	spriteset_eh500_new_nologo_rear;
+}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_new_front_livery, cargo_subtype) {
+	1: spriteset_eh500_new_front;
+	2: spriteset_eh500_new_nologo_front;
+	3: spriteset_eh500_new_cc_front;
+	switch_eh500_new_front_yeardep;
+}
+
+switch(FEAT_TRAINS, SELF, switch_eh500_new_rear_livery, cargo_subtype) {
+	1: spriteset_eh500_new_rear;
+	2: spriteset_eh500_new_nologo_rear;
+	3: spriteset_eh500_new_cc_rear;
+	switch_eh500_new_rear_yeardep;
+}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_new_subtype_text, cargo_subtype) {
+	0: return string(STR_REFIT_YEARDEP);
+	1: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED),
+									string(STR_COLOUR_GREY)
+                                    ), string(STR_SUFFIX_KINTARO)
+                                 );
+	2: return string(STR_CONCAT_4, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED),
+									string(STR_COLOUR_GREY)
+                                    ), string(STR_SUFFIX_KINTARO), string(STR_SUFFIX_NOLOGO)
+                                 );
+	3: return string(STR_REFIT_CC);
+	   return CB_RESULT_NO_TEXT;
+	}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_new_purchase, current_year) {
+	0..2018: spriteset_eh500_new_jrf_purchase;
+	spriteset_eh500_new_jr_purchase;
+	}
+
+
+/* --- Articulated part callback  --- */
+switch(FEAT_TRAINS, SELF, switch_eh500_new_articulated_part, extra_callback_info1) {
+	1: return eh500_new_rear;
+    return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+
+switch (FEAT_TRAINS, SELF, switch_eh500_2_name_purchase, getbits(extra_callback_info1, 8, 8)) { 
+  1: return CB_RESULT_NO_TEXT; 
+  return string(STR_NAME_EH500);
+  } 
+switch (FEAT_TRAINS, SELF, switch_eh500_2_name, getbits(extra_callback_info1, 0, 8)) { 
+  0x20: switch_eh500_2_name_purchase; 
+  return CB_RESULT_NO_TEXT;
+  }
+
+
+
+item (FEAT_TRAINS, eh500_new, 1098) {
+
+property {
+	sprite_id: SPRITE_ID_NEW_TRAIN;
+	track_type: TR_1067_ACDC;
+	name: string(STR_NAME_EH500_2);
+	climates_available: ALL_CLIMATES;
+	introduction_date: date(2002,1,1);
+	speed: 120 km/h;
+	air_drag_coefficient: 0;
+	tractive_effort_coefficient:    0.25;
+	power: 4000 kW;
+	dual_headed: 0;
+	engine_class: ENGINE_CLASS_ELECTRIC;
+	cargo_capacity: 1;
+	cargo_allow_refit: [PASS];
+	weight: 134;
+	reliability_decay: 16;
+	model_life: 40;
+	vehicle_life: 50;
+	cargo_capacity: 1; 
+	cargo_allow_refit: [PASS];
+	length: 6;
+	cost_factor: 103;
+	running_cost_factor: 106;
+	running_cost_base: RUNNING_COST_ELECTRIC;
+	misc_flags: bitmask(TRAIN_FLAG_2CC);
+	}
+
+
+  graphics { // graphics for engine
+  additional_text:	string(STR_CONCAT_4S, 
+                      string(STR_DESC_POWER_MS20),
+                      string(STR_DESC_NARROWGAUGE),
+                      string(STR_DESC_USAGE_HF),
+                      string(STR_CONCAT_1C, 
+                        string(STR_SUFFIX_JRF)
+                    )
+                  );
+
+  cargo_capacity: return 0;
+  cargo_subtype_text: switch_eh500_new_subtype_text;
+  default: switch_eh500_new_front_livery;
+  purchase: switch_eh500_new_purchase;
+  articulated_part: switch_eh500_new_articulated_part;
+  name: switch_eh500_2_name;
+  }
+}
+
+
+item (FEAT_TRAINS, eh500_new_rear, 1998) {
+	property {
+		sprite_id: SPRITE_ID_NEW_TRAIN;
+		track_type: TR_1067_NE;
+//		name: string(STR_NAME_EH500_P);
+		climates_available: NO_CLIMATE;
+		introduction_date: date(1950,1,1);
+		engine_class: ENGINE_CLASS_ELECTRIC;
+		power: 1 kW;
+		cargo_capacity: 1; 
+		cargo_allow_refit: [PASS];
+		length: 6;
+		visual_effect_and_powered: (VISUAL_EFFECT_DISABLE);
+		misc_flags: bitmask(TRAIN_FLAG_2CC);
+	}
+	graphics {
+		power: return 0;
+		cargo_capacity: return 0;
+		default: switch_eh500_new_rear_livery;
+	}
+}
+
+
+//old type 
+
+switch(FEAT_TRAINS, SELF, switch_eh500_old_front_yeardep, build_year) {
+	0..2002: spriteset_eh500_old_low_front;
+	spriteset_eh500_old_high_kintaro_front;
+}
+
+switch(FEAT_TRAINS, SELF, switch_eh500_old_rear_yeardep, build_year) {
+	0..2002: spriteset_eh500_old_low_rear;
+	spriteset_eh500_old_high_kintaro_rear;
+}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_old_front_livery, cargo_subtype) {
+	1: spriteset_eh500_old_low_front;
+	2: spriteset_eh500_old_low_kintaro_front;
+	3: spriteset_eh500_old_high_kintaro_front;
+	4: spriteset_eh500_old_cc_front;
+	switch_eh500_old_front_yeardep;
+}
+
+switch(FEAT_TRAINS, SELF, switch_eh500_old_rear_livery, cargo_subtype) {
+	1: spriteset_eh500_old_low_rear;
+	2: spriteset_eh500_old_low_kintaro_rear;
+	3: spriteset_eh500_old_high_kintaro_rear;
+	4: spriteset_eh500_old_cc_rear;
+	switch_eh500_old_rear_yeardep;
+}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_old_subtype_text, cargo_subtype) {
+	0: return string(STR_REFIT_YEARDEP);
+	1: return string(STR_CONCAT_2, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED),
+									string(STR_COLOUR_GREY)
+                                    )
+                                 );
+	2: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED),
+									string(STR_COLOUR_GREY)
+                                    ), string(STR_SUFFIX_KINTARO)
+                                 );
+	3: return string(STR_CONCAT_4, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED),
+									string(STR_COLOUR_GREY)
+                                    ), string(STR_SUFFIX_KINTARO), string(STR_SUFFIX_LIGHTS)
+                                 );
+	4: return string(STR_REFIT_CC);
+	   return CB_RESULT_NO_TEXT;
+	}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_old_purchase, current_year) {
+	0..2002: spriteset_eh500_old_purchase;
+	spriteset_eh500_old_kintaro_purchase;
+	}
+
+
+/* --- Articulated part callback  --- */
+switch(FEAT_TRAINS, SELF, switch_eh500_old_articulated_part, extra_callback_info1) {
+	1: return eh500_old_rear;
+    return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+
+switch (FEAT_TRAINS, SELF, switch_eh500_1_name_purchase, getbits(extra_callback_info1, 8, 8)) { 
+  1: return CB_RESULT_NO_TEXT; 
+  return string(STR_NAME_EH500);
+  } 
+switch (FEAT_TRAINS, SELF, switch_eh500_1_name, getbits(extra_callback_info1, 0, 8)) { 
+  0x20: switch_eh500_1_name_purchase; 
+  return CB_RESULT_NO_TEXT;
+  }
+
+
+item (FEAT_TRAINS, eh500_old, 1267) {
+
+property {
+    sprite_id: SPRITE_ID_NEW_TRAIN;
+	track_type: TR_1067_ACDC;
+	name: string(STR_NAME_EH500_1);
+	climates_available: ALL_CLIMATES;
+	introduction_date: date(2000,1,1);
+	speed: 120 km/h;
+	air_drag_coefficient: 0;
+	tractive_effort_coefficient:    0.25;
+	power: 4000 kW;
+	dual_headed: 0;
+	engine_class: ENGINE_CLASS_ELECTRIC;
+	cargo_capacity: 1;
+	cargo_allow_refit: [PASS];
+	weight: 134;
+	reliability_decay: 16;
+	model_life: 40;
+	vehicle_life: 50;
+	cargo_capacity: 1; 
+	cargo_allow_refit: [PASS];
+	length: 6;
+	cost_factor: 103;
+	running_cost_factor: 106;
+	running_cost_base: RUNNING_COST_ELECTRIC;
+	misc_flags: bitmask(TRAIN_FLAG_2CC);
+	variant_group: 1098;
+	}
+
+
+  graphics { // graphics for engine
+  additional_text:	string(STR_CONCAT_4S, 
+                      string(STR_DESC_POWER_MS20),
+                      string(STR_DESC_NARROWGAUGE),
+                      string(STR_DESC_USAGE_HF),
+                      string(STR_CONCAT_1C, 
+                        string(STR_SUFFIX_JRF)
+                    )
+                  );
+
+  cargo_capacity: return 0;
+  cargo_subtype_text: switch_eh500_old_subtype_text;
+  default: switch_eh500_old_front_livery;
+  purchase: switch_eh500_old_purchase;
+  articulated_part: switch_eh500_old_articulated_part;
+  name: switch_eh500_1_name;
+  }
+}
+
+
+item (FEAT_TRAINS, eh500_old_rear, 1067) {
+	property {
+		sprite_id: SPRITE_ID_NEW_TRAIN;
+		track_type: TR_1067_NE;
+//		name: string(STR_NAME_EH500_P);
+		climates_available: NO_CLIMATE;
+		introduction_date: date(1950,1,1);
+		engine_class: ENGINE_CLASS_ELECTRIC;
+		power: 1 kW;
+		cargo_capacity: 1; 
+		cargo_allow_refit: [PASS];
+		length: 6;
+		visual_effect_and_powered: (VISUAL_EFFECT_DISABLE);
+		misc_flags: bitmask(TRAIN_FLAG_2CC);
+	}
+	graphics {
+		power: return 0;
+		cargo_capacity: return 0;
+		default: switch_eh500_old_rear_livery;
+	}
+}
+
+//prototype
+
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_proto_front_yeardep, build_year) {
+	0..2002: spriteset_eh500_proto_front;
+	spriteset_eh500_proto_kintaro_front;
+}
+
+switch(FEAT_TRAINS, SELF, switch_eh500_proto_rear_yeardep, build_year) {
+	0..2002: spriteset_eh500_proto_rear;
+	spriteset_eh500_proto_kintaro_rear;
+}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_proto_front_livery, cargo_subtype) {
+	1: spriteset_eh500_proto_front;
+	2: spriteset_eh500_proto_kintaro_front;
+	3: spriteset_eh500_proto_cc_front;
+	switch_eh500_proto_front_yeardep;
+}
+
+switch(FEAT_TRAINS, SELF, switch_eh500_proto_rear_livery, cargo_subtype) {
+	1: spriteset_eh500_proto_rear;
+	2: spriteset_eh500_proto_kintaro_rear;
+	3: spriteset_eh500_proto_cc_rear;
+	switch_eh500_proto_rear_yeardep;
+}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_proto_subtype_text, cargo_subtype) {
+	0: return string(STR_REFIT_YEARDEP);
+	1: return string(STR_CONCAT_2, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED),
+									string(STR_COLOUR_GREY)
+                                    )
+                                 );
+	2: return string(STR_CONCAT_3, string(STR_SUFFIX_JRF), 
+                                   string(STR_CONCAT_2F, 
+                                    string(STR_COLOUR_RED),
+									string(STR_COLOUR_GREY)
+                                    ), string(STR_SUFFIX_KINTARO)
+                                 );
+	3: return string(STR_REFIT_CC);
+	   return CB_RESULT_NO_TEXT;
+	}
+
+
+switch(FEAT_TRAINS, SELF, switch_eh500_proto_purchase, current_year) {
+	0..2002: spriteset_eh500_proto_purchase;
+	spriteset_eh500_proto_kintaro_purchase;
+	}
+
+
+/* --- Articulated part callback  --- */
+switch(FEAT_TRAINS, SELF, switch_eh500_proto_articulated_part, extra_callback_info1) {
+	1: return eh500_proto_rear;
+    return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+
+switch (FEAT_TRAINS, SELF, switch_eh500_p_name_purchase, getbits(extra_callback_info1, 8, 8)) { 
+  1: return CB_RESULT_NO_TEXT; 
+  return string(STR_NAME_EH500);
+  } 
+switch (FEAT_TRAINS, SELF, switch_eh500_p_name, getbits(extra_callback_info1, 0, 8)) { 
+  0x20: switch_eh500_p_name_purchase; 
+  return CB_RESULT_NO_TEXT;
+  }
+
+
+
+item (FEAT_TRAINS, eh500_proto, 1097) {
+
+property {
+	sprite_id: SPRITE_ID_NEW_TRAIN;
+	track_type: TR_1067_ACDC;
+	name: string(STR_NAME_EH500_P);
+	climates_available: ALL_CLIMATES;
+	introduction_date: date(1997,1,1);
+	speed: 120 km/h;
+	air_drag_coefficient: 0;
+	tractive_effort_coefficient:    0.25;
+	power: 4000 kW;
+	dual_headed: 0;
+	engine_class: ENGINE_CLASS_ELECTRIC;
+	cargo_capacity: 1;
+	cargo_allow_refit: [PASS];
+	weight: 134;
+	reliability_decay: 16;
+	model_life: 40;
+	vehicle_life: 50;
+	cargo_capacity: 1; 
+	cargo_allow_refit: [PASS];
+	length: 6;
+	cost_factor: 103;
+	running_cost_factor: 106;
+	running_cost_base: RUNNING_COST_ELECTRIC;
+	misc_flags: bitmask(TRAIN_FLAG_2CC);
+	variant_group: 1098;
+	}
+
+
+  graphics { // graphics for engine
+  additional_text:	string(STR_CONCAT_4S, 
+                      string(STR_DESC_POWER_MS20),
+                      string(STR_DESC_NARROWGAUGE),
+                      string(STR_DESC_USAGE_HF),
+                      string(STR_CONCAT_1C, 
+                        string(STR_SUFFIX_JRF)
+                    )
+                  );
+
+  cargo_capacity: return 0;
+  cargo_subtype_text: switch_eh500_proto_subtype_text;
+  default: switch_eh500_proto_front_livery;
+  purchase: switch_eh500_proto_purchase;
+  articulated_part: switch_eh500_proto_articulated_part;
+  name: switch_eh500_p_name;
+  }
+}
+
+
+item (FEAT_TRAINS, eh500_proto_rear, 1997) {
+	property {
+		sprite_id: SPRITE_ID_NEW_TRAIN;
+		track_type: TR_1067_NE;
+//		name: string(STR_NAME_EH500_P);
+		climates_available: NO_CLIMATE;
+		introduction_date: date(1950,1,1);
+		engine_class: ENGINE_CLASS_ELECTRIC;
+		power: 1 kW;
+		cargo_capacity: 1; 
+		cargo_allow_refit: [PASS];
+		length: 6;
+		visual_effect_and_powered: (VISUAL_EFFECT_DISABLE);
+		misc_flags: bitmask(TRAIN_FLAG_2CC);
+	}
+	graphics {
+		power: return 0;
+		cargo_capacity: return 0;
+		default: switch_eh500_proto_rear_livery;
+	}
+}
