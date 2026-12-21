@@ -73,7 +73,7 @@ item (FEAT_TRAINS, jgr_8700, 941) {
 	}
 
 
-item (FEAT_TRAINS, jgr_8700_rear, 839) {
+item (FEAT_TRAINS, jgr_8700_rear, 841) {
 	property {
 		sprite_id: SPRITE_ID_NEW_TRAIN;
 		track_type: TR_1067_NE;

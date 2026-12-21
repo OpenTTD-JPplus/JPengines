@@ -99,15 +99,15 @@ spriteset(spriteset_pax_24twilight_cc_6, "gfx/paxmail/24series-twilight.png") { 
 }
 
 spriteset(spriteset_pax_24twilight_cc_7, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_std(1, 192)
+	template_2cc_std(180, 192)
 }
 
 spriteset(spriteset_pax_24twilight_cc_8, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_std(1, 224)
+	template_2cc_std(180, 224)
 }
 
 spriteset(spriteset_pax_24twilight_cc_gen, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_std(1, 256)
+	template_2cc_std(180, 256)
 }
 
 
@@ -137,15 +137,15 @@ spriteset(spriteset_pax_24twilight_cc_flip_6, "gfx/paxmail/24series-twilight.png
 }
 
 spriteset(spriteset_pax_24twilight_cc_flip_7, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_flip(1, 192)
+	template_2cc_flip(180, 192)
 }
 
 spriteset(spriteset_pax_24twilight_cc_flip_8, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_flip(1, 224)
+	template_2cc_flip(180, 224)
 }
 
 spriteset(spriteset_pax_24twilight_cc_flip_gen, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_flip(1, 256)
+	template_2cc_flip(180, 256)
 }
 
 //purch
@@ -310,22 +310,22 @@ switch(FEAT_TRAINS, SELF, switch_pax_24twilight_subtype_text, cargo_subtype) {
 																string(STR_COLOUR_YELLOW)
                                     							), string(STR_SUFFIX_FLIPPED)
 															);
-	4: return string(STR_CONCAT_3, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_LOUNGE),
+	4: return string(STR_CONCAT_3, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_GENERATOR),
                                      						   string(STR_CONCAT_1F, 
 																string(STR_SUFFIX_CC)
                                     							)
 															);
-	5: return string(STR_CONCAT_3, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_GENERATOR),
+	5: return string(STR_CONCAT_3, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_LOUNGE),
                                      						   string(STR_CONCAT_1F, 
 																string(STR_SUFFIX_CC)
                                     							)
 															);
-	6: return string(STR_CONCAT_4, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_LOUNGE),
+	6: return string(STR_CONCAT_4, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_GENERATOR),
                                      						   string(STR_CONCAT_1F, 
 																string(STR_SUFFIX_CC)
                                     							), string(STR_SUFFIX_FLIPPED)
 															);
-	7: return string(STR_CONCAT_4, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_GENERATOR),
+	7: return string(STR_CONCAT_4, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_LOUNGE),
                                      						   string(STR_CONCAT_1F, 
 																string(STR_SUFFIX_CC)
                                     							), string(STR_SUFFIX_FLIPPED)

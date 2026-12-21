@@ -48,11 +48,11 @@ spriteset(spriteset_ef70_new_purchase, "gfx/electric/ef70.png") {
 
 switch(FEAT_TRAINS, SELF, switch_ef70_new_livery, cargo_subtype) {
 	1: spriteset_ef70_new_express;
-	2: spriteset_ef70_new_rainbow;
-  3: spriteset_ef70_new_nyc;
-  4: spriteset_ef70_new_gnr;
-  5: spriteset_ef70_new_prr;
-	6: spriteset_ef70_new_cc;
+    2: spriteset_ef70_new_rainbow;
+    3: spriteset_ef70_new_nyc;
+    4: spriteset_ef70_new_gnr;
+    5: spriteset_ef70_new_prr;
+    6: spriteset_ef70_new_cc;
 	spriteset_ef70_new_red;
 }
 
@@ -75,7 +75,7 @@ switch(FEAT_TRAINS, SELF, switch_ef70_new_subtype_text, cargo_subtype) {
 									                  string(STR_COLOUR_WHITE)
                                     ), string(STR_SUFFIX_RAINBOW), string(STR_SUFFIX_FICTION)
                                  );
-  3: return string(STR_CONCAT_3, string(STR_SUFFIX_NYC), 
+	3: return string(STR_CONCAT_3, string(STR_SUFFIX_NYC),
                                    string(STR_CONCAT_1F, 
                                     string(STR_COLOUR_BLACK)
                                     ), string(STR_SUFFIX_FICTION)
@@ -91,7 +91,7 @@ switch(FEAT_TRAINS, SELF, switch_ef70_new_subtype_text, cargo_subtype) {
                                     string(STR_COLOUR_GREEN)
                                     ), string(STR_SUFFIX_FICTION)
                                  );
-  4: return string(STR_REFIT_CC);
+    6: return string(STR_REFIT_CC);
 	   return CB_RESULT_NO_TEXT;
 	}
 
