@@ -14,11 +14,9 @@ Part of the JP+ family of NewGRFs.
 
 ## 1.0 Overview
 
-ATTENTION! JP+ Engines requires JapanSet 3 Trains to work! It must be loaded BELOW JapanSet 3 Trains to function correctly!
+JP+ Engines provides Japanese locomotives, passenger coaches, and freight wagons. It is designed to be used together with other JP+ sets such as Tracks, MU, Private, and Shinkansen.
 
-An extension and overhaul of all locomotives and locomotive-hauled rolling stock from the JapanSet. 
-
-Featuring a much larger selection of locomotives from all different eras and companies. Includes some private railways in addition to JGR/JNR/JR Group. 
+Featuring a large selection of locomotives from all different eras and companies. Includes some private railways in addition to JGR/JNR/JR Group. 
 All locomotives have livery refits and are also available in company colours.
 
 A much larger selection of freight wagons allows for realistic consists. Fully compatible with industry sets such as FIRS and AXIS, including custom load graphics.
@@ -40,9 +38,9 @@ The source code is available on GitHub (https://github.com/EmperorJake/JPengines
 
 ## 4.0 Developer Notices
 
-JP+ Engines overwrites vehicle IDs from JapanSet3 Trains. This is subject to change in the future and will involve a major shakeup of IDs. 
-
 Translations are being accepted as of now, but please be aware that somewhat major changes could still be made to the lang file as the project progresses.
+
+As many translations have been done with AI tools, please report any errors or other changes that need to be made.
 
 ## 5.0 Credits & License
 
