@@ -1,0 +1,852 @@
+##grflangid 0x37
+
+lang: 7F
+
+STR_GRF_NAME :JP+ Locomotivas e vagões {VERSION}
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Locomotivas e vagões{BLACK}: Parte da série {WHITE}JP{RED}+{BLACK}, focada em locomotivas, carros de passageiros e vagões de carga da JGR, JNR, JR e várias operadoras privadas. Inclui muitos veículos novos e opções de pintura. {}{}{TINYFONT}Gráficos: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth e a equipe JapanSet{}{BLACK}Programação: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+
+STR_PARAM_NAME_BASECOSTMODBUY	:Custos de compra
+STR_PARAM_DESC_BASECOSTMODBUY	:Ajustar os custos de compra dos veículos para corresponder ao Japan Set
+
+STR_PARAM_NAME_BASECOSTMODRUN	:Custos operacionais
+STR_PARAM_DESC_BASECOSTMODRUN	:Ajustar os custos operacionais dos veículos para corresponder ao Japan Set
+
+STR_PARAM_NAME_PURCHASELOGO     :Logotipos do menu de compra
+STR_PARAM_DESC_PURCHASELOGO     :Ativar ou desativar os logotipos das companhias ferroviárias no menu de compra
+
+STR_PARAM_VLOW		:Muito baixo
+STR_PARAM_LOW		:Baixo
+STR_PARAM_NORMAL	:Normal
+STR_PARAM_HIGH		:Alto
+STR_PARAM_VHIGH		:Muito alto
+
+# Steam engines
+
+STR_NAME_150	    :150
+STR_NAME_860	    :860
+STR_NAME_1070	    :1070
+STR_NAME_1800	    :1800
+STR_NAME_2100	    :2100
+STR_NAME_C11	    :C11
+STR_NAME_C12	    :C12
+STR_NAME_E10        :E10
+
+STR_NAME_5000	    :5000
+STR_NAME_7010	    :7010
+STR_NAME_7050	    :7050
+STR_NAME_5130	    :5130
+STR_NAME_5500	    :5500
+STR_NAME_B1	        :B1
+STR_NAME_7100	    :7100
+STR_NAME_7200	    :7200
+
+STR_NAME_8620	    :8620
+STR_NAME_8620_R	    :8620 Invertida
+STR_NAME_8700	    :8700
+STR_NAME_C53        :C53
+STR_NAME_C53_S      :C53 Carenada
+STR_NAME_C57	    :C57
+STR_NAME_C58        :C58
+STR_NAME_C58_R      :C58 Invertida
+STR_NAME_C62        :C62
+
+STR_NAME_9600	    :9600
+STR_NAME_9600_R	    :9600 Invertida
+STR_NAME_9700	    :9700
+STR_NAME_9750	    :9750
+STR_NAME_D50        :D50
+STR_NAME_D50_R      :D50 Invertida
+STR_NAME_D51        :D51
+STR_NAME_D51_R      :D51 Invertida
+STR_NAME_D52        :D52
+STR_NAME_D52_R      :D52 Invertida
+STR_NAME_D62        :D62
+STR_NAME_D62_R      :D62 Invertida
+
+# Diesel engines
+
+STR_NAME_DF50	    :DF50
+STR_NAME_DD11	    :DD11
+STR_NAME_DD13	    :DD13
+STR_NAME_DD13_1	    :DD13 Tipo antigo
+STR_NAME_DD13_2	    :DD13 Tipo novo
+STR_NAME_DD16	    :DD16
+STR_NAME_DD54	    :DD54
+STR_NAME_DE10       :DE10
+STR_NAME_DE11       :DE11
+STR_NAME_DE11_1     :DE11-0
+STR_NAME_DE11_2     :DE11-2000
+STR_NAME_DE15       :DE15
+STR_NAME_DE15_P     :DE15 Unidade limpa-neves
+STR_NAME_DD51       :DD51
+STR_NAME_DF200      :DF200
+STR_NAME_DF200_1     :DF200-0
+STR_NAME_DF200_2     :DF200-100 / -200
+STR_NAME_DF200_P     :DF200-901 Protótipo
+STR_NAME_DF200_7     :DF200-7000 {GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_NAME_HD300      :HD300
+
+# Electric engines
+
+STR_NAME_AB10	:AB10
+STR_NAME_EB10	:EB10
+STR_NAME_ED12	:ED12
+STR_NAME_ED16	:ED16
+STR_NAME_ED17	:ED17
+STR_NAME_ED19	:ED19
+STR_NAME_ED50	:ED50
+STR_NAME_ED53	:ED53
+STR_NAME_ED54	:ED54
+STR_NAME_ED55	:ED55
+
+STR_NAME_EF10	:EF10
+STR_NAME_EF10_1	:EF10 Tipo antigo
+STR_NAME_EF10_2	:EF10 Tipo novo
+STR_NAME_EF13	:EF13
+STR_NAME_EF13_1	:EF13 Tipo antigo
+STR_NAME_EF13_2	:EF13 Tipo novo
+STR_NAME_EF15	:EF15
+STR_NAME_EF16	:EF16
+STR_NAME_EF18	:EF18
+
+STR_NAME_EF50	:EF50
+STR_NAME_EF53	:EF53
+STR_NAME_EF55	:EF55
+STR_NAME_EF55_D	:EF55 Cabine dupla
+STR_NAME_EF55_B	:EF55 Caixa retangular
+STR_NAME_EF56	:EF56
+STR_NAME_EF57	:EF57
+STR_NAME_EF57_2	:EF57 Protótipo
+STR_NAME_EF58	:EF58
+STR_NAME_EF58_1 :EF58 Tipo novo
+STR_NAME_EF58_2	:EF58 Tipo antigo
+
+STR_NAME_EF59	:EF59
+STR_NAME_EF59_1	:EF59-1 Locomotiva de reforço
+STR_NAME_EF59_2	:EF59-20 Locomotiva de reforço
+
+STR_NAME_EH10	:EH10
+STR_NAME_EH10_2	:EH10 Protótipo
+STR_NAME_EH50	:EH50
+
+STR_NAME_ED60	:ED60
+STR_NAME_ED61	:ED61
+STR_NAME_ED62	:ED62
+STR_NAME_ED63	:ED63 Conceito
+
+STR_NAME_EF60   :EF60
+STR_NAME_EF60_0	:EF60 Protótipo
+STR_NAME_EF60_1	:EF60 Tipo antigo
+STR_NAME_EF60_2	:EF60 Tipo novo
+STR_NAME_EF62	:EF62
+STR_NAME_EF62_0	:EF62 Protótipo
+STR_NAME_EF63	:EF63
+STR_NAME_EF64	:EF64
+STR_NAME_EF64_1	:EF64-0
+STR_NAME_EF64_2	:EF64-1000
+
+STR_NAME_EF65   :EF65
+STR_NAME_EF65_1	:EF65-0
+STR_NAME_EF65_2	:EF65-500
+STR_NAME_EF65_3	:EF65-1000
+
+STR_NAME_EF66	:EF66
+STR_NAME_EF66_1	:EF66-0
+STR_NAME_EF66_2	:EF66-100
+STR_NAME_EF66_3	:EF66-2000 Conceito
+
+STR_NAME_EF67	:EF67
+STR_NAME_EF67_1	:EF67-0 Locomotiva de reforço
+STR_NAME_EF67_2	:EF67-100 Locomotiva de reforço
+
+STR_NAME_ED46   :ED46
+STR_NAME_EF30	:EF30
+STR_NAME_EF30_1	:EF30 Protótipo
+STR_NAME_EF80	:EF80
+STR_NAME_EF81	:EF81
+STR_NAME_EF81_0	:EF81-0
+STR_NAME_EF81_1	:EF81-300
+STR_NAME_EF81_2	:EF81-450
+
+STR_NAME_ED70	:ED70
+STR_NAME_ED75	:ED75
+STR_NAME_ED75_0	:ED75-0
+STR_NAME_ED75_1	:ED75-0 / -1000
+STR_NAME_ED75_2	:ED75-700
+STR_NAME_ED76	:ED76
+STR_NAME_ED76_0	:ED76-0 / -1000
+STR_NAME_ED76_1	:ED76-500
+STR_NAME_ED76_2	:ED76-550
+STR_NAME_ED79	:ED79
+STR_NAME_EF70	:EF70
+STR_NAME_EF70_1	:EF70 Tipo antigo
+STR_NAME_EF70_2	:EF70 Tipo novo
+STR_NAME_EF71	:EF71
+
+STR_NAME_EF200	    :EF200
+STR_NAME_EF200_P    :EF200 Protótipo
+STR_NAME_EF210	    :EF210
+STR_NAME_EF210_0	:EF210-0
+STR_NAME_EF210_1	:EF210-100
+STR_NAME_EF210_2	:EF210-300 Locomotiva de reforço
+STR_NAME_EH200  	:EH200
+
+STR_NAME_ED500	    :ED500
+STR_NAME_EF500	    :EF500
+STR_NAME_EF510	    :EF510
+STR_NAME_EF510_0	:EF510-0
+STR_NAME_EF510_5	:EF510-500
+STR_NAME_EF510_3	:EF510-300
+STR_NAME_EH500  	:EH500
+STR_NAME_EH500_P	:EH500 Protótipo
+STR_NAME_EH500_1	:EH500 Tipo antigo
+STR_NAME_EH500_2	:EH500 Tipo novo
+STR_NAME_EH800	    :EH800
+STR_NAME_M250	    :M250 Trem-unidade elétrico de carga
+
+STR_NAME_DEKI_400	:DeKi 400
+STR_NAME_EL120		:EL120
+STR_NAME_E851	    :E851
+STR_NAME_E31	    :E31
+STR_NAME_E51	    :E51
+
+# Passenger rolling stock
+
+STR_NAME_PAX_HA4995		:HA 4995 Carro de passageiros
+STR_NAME_PAX_FUKOHA7945	:FUKOHA 7945 Carro de passageiros
+STR_NAME_PAX_HOHA6810	:HOHA 6810 Carro de passageiros
+STR_NAME_PAX_OHA31		:OHA 31 Carro de passageiros
+STR_NAME_PAX_SUHA32		:SUHA 32 Carro de passageiros
+STR_NAME_PAX_OHA35		:OHA 35 Carro de passageiros
+STR_NAME_PAX_SUHA43		:SUHA 43 Carro de passageiros
+STR_NAME_PAX_SUHA44		:SUHA 44 {GOLD}"Tokaidō"{BLACK}
+STR_NAME_SLEEPER_10		:Série 10 Carro de passageiros
+STR_NAME_PASSENGER_12	:Série 12 Carro de passageiros
+STR_NAME_PASSENGER_24	:Série 24 Carro-leito
+STR_NAME_PASSENGER_50	:Série 50 Carro de passageiros
+STR_NAME_PAX_50_5000	:Série 50-5000 {GOLD}"Rapid Kaikyō"{BLACK}
+
+STR_NAME_TWILIGHT_24	:Série 24 {GOLD}"Twilight Express"{BLACK}
+STR_NAME_PAX_26			:Série E26 {GOLD}"Cassiopeia"{BLACK}
+STR_NAME_PAX_77			:Série 77 {GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_NAME_JOYFUL_12		:Série 12 {GOLD}"Joyful Train"{BLACK}
+
+STR_NAME_MAIL_HANI1		:HANI 1 Carro de bagagens
+STR_NAME_MAIL_KONI_8890	:KONI 8890 Carro de bagagens
+STR_NAME_MAIL_HONI_8900	:HONI 8900 Carro de bagagens
+
+# todo make consistent
+STR_NAME_MAIL_MANI_31	:MAYU 33 Vagão postal
+STR_NAME_MAIL_OYU_10	:OYU 10 Vagão postal
+STR_NAME_MAIL_15		:SUYU 15 Vagão postal
+STR_NAME_MAIL_SUYU42    :SUYU 42 Vagão postal
+STR_NAME_MAIL_SUYU_44   :SUYU 44 Vagão postal
+STR_NAME_MAIL_SUNI_41   :SUNI 41 Vagão postal
+STR_NAME_MAIL_50		:MANI 50 Vagão de carga expressa
+STR_NAME_MAIL_44		:MANI 44 Vagão de carga expressa
+STR_NAME_MAIL_MANI_34	:MANI 34 Vagão blindado
+STR_NAME_MAIL_30		:MANI 30 Vagão blindado
+
+# ################
+# CONCAT SUBSTRINGS#
+# standard, no space, operators
+# ################
+
+STR_CONCAT_2	:{STRING} {STRING}
+STR_CONCAT_3	:{STRING} {STRING} {STRING}
+STR_CONCAT_4	:{STRING} {STRING} {STRING} {STRING}
+
+STR_CONCAT_3S	:{STRING}{STRING}{STRING}
+STR_CONCAT_4S	:{STRING}{STRING}{STRING}{STRING}
+STR_CONCAT_5S	:{STRING}{STRING}{STRING}{STRING}{STRING}
+
+STR_CONCAT_1C	:{BLACK}Operadoras: {STRING}{}
+STR_CONCAT_2C	:{BLACK}Operadoras: {STRING} / {STRING}{}
+STR_CONCAT_3C	:{BLACK}Operadoras: {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_4C	:{BLACK}Operadoras: {STRING} / {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_5C	:{BLACK}Operadoras: {STRING} / {STRING} / {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_6C	:{BLACK}Operadoras: {STRING} / {STRING} / {STRING} / {STRING} / {STRING} / {STRING}{}
+
+STR_CONCAT_1F	:{BLACK} - {STRING}
+STR_CONCAT_2F	:{BLACK} - {STRING}{BLACK} / {STRING}
+STR_CONCAT_3F	:{BLACK} - {STRING}{BLACK} / {STRING}{BLACK} / {STRING}
+STR_CONCAT_4F	:{BLACK} - {STRING}{BLACK} / {STRING}{BLACK} / {STRING}{BLACK} / {STRING}
+
+#################
+#PAXMAIL  REFITS#
+#################
+
+# Mail/express vans
+
+STR_REFIT_MAIL_MANI34	    :{SILVER}MANI 34{BLACK}
+STR_REFIT_MAIL_MANI35       :{SILVER}MANI 35{BLACK}
+STR_REFIT_MAIL_MANI36       :{SILVER}MANI 36{BLACK}
+STR_REFIT_MAIL_SUYU42       :{SILVER}SUYU 42{BLACK}
+STR_REFIT_MAIL_SUYU43       :{SILVER}SUYU 43{BLACK}
+
+
+STR_REFIT_MAIL_MAYU33		:{SILVER}MAYU 33{BLACK}
+STR_REFIT_MAIL_MANI31		:{SILVER}MANI 31{BLACK}
+STR_REFIT_MAIL_SUHANE31	    :{SILVER}SUHANE 31{BLACK}
+
+
+# 1870 coaches
+
+STR_REFIT_PAX_HA4995		:{SILVER}HA 4995{BLACK}
+STR_REFIT_PAX_HABU3			:{SILVER}HABU 3{BLACK}
+STR_REFIT_PAX_RO481			:{SILVER}RO 481{BLACK}
+STR_REFIT_MAIL_HANI1		:{SILVER}HANI 1{BLACK}
+
+# 1880 coaches
+
+STR_REFIT_PAX_FKI5670			:{SILVER}FUKOI 5670{BLACK}
+STR_REFIT_PAX_FKH7925			:{SILVER}FUKOHA 7925{BLACK}
+STR_REFIT_PAX_FKR5675			:{SILVER}FUKORO 5675{BLACK}
+STR_REFIT_PAX_FKH7945			:{SILVER}FUKOHA 7945{BLACK}
+STR_REFIT_PAXMAIL_FKHY8050		:{SILVER}FUKOHAYU 8050{BLACK}
+STR_REFIT_MAIL_KN8890		    :{SILVER}KONI 8890{BLACK}
+
+# 1910 coaches
+
+STR_REFIT_PAX_HOHA6810			:{SILVER}HOHA 6810{BLACK}
+STR_REFIT_PAX_HOHAFU7570		:{SILVER}HOHAFU 7570{BLACK}
+STR_REFIT_PAX_HORO5535			:{SILVER}HORO 5535{BLACK}
+STR_REFIT_PAX_HOROFU5615		:{SILVER}HOROFU 5615{BLACK}
+STR_REFIT_PAX_HOYA5100			:{SILVER}HOYA 5100{BLACK}
+STR_REFIT_PAX_INERO5135			:{SILVER}INERO 5135{BLACK}
+STR_REFIT_PAX_INAI5035			:{SILVER}INAI 5035{BLACK}
+STR_REFIT_PAX_HOSHI5065			:{SILVER}HOSHI 5065{BLACK}
+STR_REFIT_PAXMAIL_NAHANI8430	:{SILVER}NAHANI 8430{BLACK}
+STR_REFIT_MAIL_HONI8900			:{SILVER}HONI 8900{BLACK}
+STR_REFIT_MAIL_HOYUNI8725		:{SILVER}HOYUNI 8725{BLACK}
+
+#########
+#SUHA 32#
+#########
+STR_REFIT_PAX_SUHA32		:{SILVER}SUHA 32{BLACK}
+STR_REFIT_PAX_MARONE37		:{SILVER}MARONE 37{BLACK}
+STR_REFIT_PAX_SURO30		:{SILVER}SURO 30{BLACK}
+STR_REFIT_PAX_MAINE37		:{SILVER}MAINE 37{BLACK}
+STR_REFIT_PAX_SUSHI37		:{SILVER}SUSHI 37{BLACK}
+STR_REFIT_PAX_MAISHI37		:{SILVER}MAISHI 37{BLACK}
+STR_REFIT_PAX_SUHANE31		:{SILVER}SUHANE 31{BLACK}
+STR_REFIT_PAX_MAINEFU37		:{SILVER}MAINEFU 37{BLACK}
+STR_REFIT_PAX_MAIRONEFU37	:{SILVER}MAIRONEFU 37{BLACK}
+STR_REFIT_PAX_SITE37		:{SILVER}SITE 37{BLACK}
+
+#########
+#SUHA 43#
+#########
+STR_REFIT_PAX_SUHA43		:{SILVER}SUHA 43{BLACK}
+STR_REFIT_PAX_SUHAFU43		:{SILVER}SUHAFU 43{BLACK}
+STR_REFIT_PAX_SUHA44		:{SILVER}SUHA 44 {BLACK}
+STR_REFIT_PAX_SUHAFU44		:{SILVER}SUHAFU 44{BLACK}
+STR_REFIT_PAX_SURO51		:{SILVER}SURO 51{BLACK}
+STR_REFIT_PAX_SURO54		:{SILVER}SURO 54{BLACK}
+STR_REFIT_PAX_MASHI35		:{SILVER}MASHI 35{BLACK}
+STR_REFIT_PAX_MAINE40		:{SILVER}MAINE 40{BLACK}
+STR_REFIT_PAX_MARONE40		:{SILVER}MARONE 40{BLACK}
+STR_REFIT_PAX_MARONE41		:{SILVER}MARONE 41{BLACK}
+STR_REFIT_PAX_SUHANI35		:{SILVER}SUHANI 35{BLACK}
+STR_REFIT_PAX_SUYA42		:{SILVER}SUYA 42{BLACK}
+
+
+###########
+#10 SERIES#
+###########
+STR_REFIT_PAX_NR10		:{SILVER}NARO 10{BLACK}
+STR_REFIT_PAX_ORN10		:{SILVER}ORONE 10{BLACK}
+STR_REFIT_PAX_OHN17		:{SILVER}OHANE 17{BLACK}
+STR_REFIT_PAX_NRHN10	:{SILVER}NAROHANE 10{BLACK}
+STR_REFIT_PAX_NH10		:{SILVER}NAHA 10{BLACK}
+STR_REFIT_PAX_NHF10		:{SILVER}NAHAFU 10{BLACK}
+STR_REFIT_PAX_NHN10		:{SILVER}NAHANE 10{BLACK}
+STR_REFIT_PAX_OS17		:{SILVER}OSHI 17{BLACK}
+
+
+###########
+#24 SERIES#
+###########
+STR_REFIT_PAX_OHNF25	:{SILVER}OHANEFU 25{BLACK}
+STR_REFIT_PAX_OHNF24	:{SILVER}OHANEFU 24{BLACK}
+STR_REFIT_PAX_OHN25		:{SILVER}OHANE 25{BLACK}
+STR_REFIT_PAX_OHN24		:{SILVER}OHANE 24{BLACK}
+STR_REFIT_PAX_ORN25		:{SILVER}ORONE 25{BLACK}
+STR_REFIT_PAX_ORN24		:{SILVER}ORONE 24{BLACK}
+STR_REFIT_PAX_OS24		:{SILVER}OSHI 24{BLACK}
+STR_REFIT_PAX_KN24		:{SILVER}KANI 24{BLACK}
+
+################
+#CLASS SUFFIXES#
+################
+STR_SUFFIX_PAX_3CLASS			:Carro de 3ª classe
+STR_SUFFIX_PAX_2CLASS			:Carro de 2ª classe
+STR_SUFFIX_PAX_1CLASS			:Carro de 1ª classe
+STR_SUFFIX_PAX_12CLASS			:Carro de 1ª e 2ª classes
+STR_SUFFIX_PAX_GREEN			:Carro Green (primeira classe)
+STR_SUFFIX_CONDUCTOR			:Com compartimento do chefe de trem
+
+STR_SUFFIX_OBS_1CLASS			:Carro panorâmico de 1ª classe
+
+STR_SUFFIX_DINER				:Carro-restaurante
+STR_SUFFIX_DINER_1CLASS			:Carro de 1ª classe e restaurante
+STR_SUFFIX_COMBINE_3CLASS		:Carro misto de 3ª classe e bagagens
+STR_SUFFIX_COMFLIP_3CLASS		:Carro misto de 3ª classe e bagagens, invertido
+
+STR_SUFFIX_SLEEPER_3CLASS		:Carro-leito de 3ª classe
+STR_SUFFIX_SLEEPER_2CLASS		:Carro-leito de 2ª classe
+STR_SUFFIX_SLEEPER_1CLASS		:Carro-leito de 1ª classe
+STR_SUFFIX_SLEEPER_12CLASS		:Carro-leito de 1ª e 2ª classes
+STR_SUFFIX_SLEEPER_23CLASS		:Carro-leito de 2ª e 3ª classes
+STR_SUFFIX_SLEEPER_STANDARD		:Carro-leito padrão
+STR_SUFFIX_SLEEPER_GREEN		:Carro-leito Green
+
+STR_SUFFIX_GENERATOR			:Vagão gerador
+STR_SUFFIX_LOUNGE       		:Carro-salão
+STR_SUFFIX_INSPECTION			:Carro de inspeção
+STR_SUFFIX_ARMOURED				:Vagão blindado
+STR_SUFFIX_MAIL                 :Vagão postal
+STR_SUFFIX_LUGGAGE              :Carro de bagagens
+
+################
+#FREIGHT WAGONS#
+################
+
+STR_NAME_CAR_CARRIER	:Vagão porta-automóveis futurista
+STR_NAME_SUPPLY_CARRIER	:Vagão plataforma antigo para veículos
+STR_NAME_BOXCAR			:Vagão fechado futurista
+STR_NAME_COVERED_HOPPER	:Vagão tremonha coberto futurista
+STR_NAME_OPEN_HOPPER	:Vagão tremonha futurista
+
+STR_NAME_COIL_CARRIER	:Vagão porta-bobinas metálicas
+STR_NAME_SLAG_LADLE		:Vagão panela de escória
+STR_NAME_TORPEDO		:Vagão torpedo
+STR_NAME_SHIKI_800		:SHIKI 800 Vagão para cargas superpesadas
+
+STR_NAME_WA_1			:WA 1 Vagão fechado
+STR_NAME_WAKI_1			:WAKI 1 Vagão de carga expressa
+STR_NAME_WAMUFU_1		:WAMUFU 1 Vagão de carga expressa com compartimento de freio
+STR_NAME_WAKI_1000		:WAKI 1000 Vagão de carga expressa
+STR_NAME_WAMUFU_100		:WAMUFU 100 Vagão de carga expressa com compartimento de freio
+STR_NAME_WAKI_5000		:WAKI 5000 Vagão fechado
+STR_NAME_WAKI_8000		:WAKI 8000 Vagão de carga expressa
+STR_NAME_WASAFU_8000	:WASAFU 8000 Vagão de carga expressa com compartimento de freio
+STR_NAME_WAKI_10000		:WAKI 10000 Vagão de carga expressa
+STR_NAME_WAMU_21000		:WAMU 21000 Vagão fechado
+STR_NAME_WAFU_21000		:WAFU 21000 Vagão fechado com compartimento de freio
+STR_NAME_WAMU_50000		:WAMU 50000 Vagão fechado
+STR_NAME_WAMU_80000		:WAMU 80000 Vagão fechado
+STR_NAME_WAMU_480000	:WAMU 480000 Vagão de granel
+STR_NAME_WAMU_580000	:WAMU 580000 Vagão fechado isotérmico
+STR_NAME_WAMU_90000		:WAMU 90000 Vagão de carga expressa
+
+STR_NAME_KA_1			:KA 1 Vagão de gado
+
+STR_NAME_RE_1			:RE 1 Vagão frigorífico
+STR_NAME_RE_2500		:RE 2500 Vagão frigorífico
+STR_NAME_REKI_1 		:REKI 1 / RESA 900 Vagão frigorífico
+STR_NAME_REMU_5000		:REMU 5000 Vagão frigorífico
+STR_NAME_RESA_10000		:RESA 10000 Vagão frigorífico
+STR_NAME_REMUFU_10000	:REMUFU 10000 Vagão frigorífico com compartimento de freio
+
+
+
+STR_NAME_KU_5000		:KU 5000 Vagão porta-automóveis
+STR_NAME_KOKI_71		:KOKI 71 Vagão porta-automóveis com estrutura
+STR_NAME_KOKI_5500		:KOKI 5500 Vagão porta-contêineres
+STR_NAME_KOKI_10000		:KOKI 10000 Vagão porta-contêineres
+STR_NAME_KOKIFU_10000	:KOKIFU 10000 Vagão porta-contêineres com compartimento de freio
+STR_NAME_KOKI_50000		:KOKI 50000 Vagão porta-contêineres
+STR_NAME_KOKIFU_50000   :KOKIFU 50000 Vagão porta-contêineres com compartimento de freio
+STR_NAME_KOKI_250000	:KOKI 250000 Vagão porta-contêineres
+STR_NAME_KOKI_350000	:KOKI 350000 Vagão porta-contêineres
+STR_NAME_KOKI_100		:KOKI 100 / 101 Vagão porta-contêineres
+STR_NAME_KOKI_107		:KOKI 107 Vagão porta-contêineres
+STR_NAME_M250_TRAILER   :T260 Carro-reboque de trem-unidade elétrico de carga
+STR_NAME_ROADRAILER		:WA 100 Transporte bimodal
+
+STR_NAME_TO_1			:TO 1 Vagão aberto
+STR_NAME_TOMU_1			:TOMU 1 Vagão aberto
+STR_NAME_TORA_5000		:TORA 5000 Vagão aberto
+STR_NAME_TORA_90000		:TORA 90000 Vagão de granel
+STR_NAME_TOKI_900		:TOKI 900 Vagão aberto
+STR_NAME_TOKI_15000		:TOKI 15000 Vagão aberto
+STR_NAME_TOKI_25000		:TOKI 25000 Vagão aberto
+
+STR_NAME_SE_1			:SE 1 Vagão tremonha
+STR_NAME_SEKI_1			:SEKI 1 / Otese 9500 Vagão tremonha
+STR_NAME_SEKI_1000		:SEKI 1000 Vagão tremonha coberto
+STR_NAME_SEKI_3000		:SEKI 3000 / 6000 Vagão tremonha
+STR_NAME_HOKI_650		:HOKI 650 Vagão tremonha coberto
+STR_NAME_HOKI_800		:HOKI 800 Vagão tremonha
+STR_NAME_HOKI_1000		:HOKI 1000 Vagão tremonha coberto
+STR_NAME_HOKI_2200		:HOKI 2200 Vagão tremonha de grãos
+STR_NAME_HOKI_2500		:HOKI 2500 / 9500 Vagão tremonha com tampas
+STR_NAME_HOKI_5700		:HOKI 5700 / 7500 Vagão tremonha coberto
+STR_NAME_HOKI_8300		:HOKI 8300 Vagão tremonha de grãos
+STR_NAME_HOKI_9300		:HOKI 9300 Vagão tremonha coberto
+STR_NAME_HOKI_8500		:HOKI 8500 Vagão tremonha
+STR_NAME_HOKI_10000		:HOKI 10000 Vagão tremonha
+
+STR_NAME_TA_1			:TA 1 Vagão-tanque
+STR_NAME_TASA_500		:TASA 500 / Fua 27000 Vagão-tanque
+STR_NAME_TAMU_500		:TAMU 500 Vagão-tanque
+STR_NAME_TAKI_100		:TAKI 100 Vagão-tanque de petróleo
+STR_NAME_TAKI_3000		:TAKI 3000 Vagão-tanque
+STR_NAME_TASA_5700		:TASA 5700 Vagão-tanque de gás
+STR_NAME_TAKI_25000		:TAKI 25000 Vagão-tanque de gás
+STR_NAME_TAKI_5450		:TAKI 5450 Vagão-tanque de produtos químicos
+STR_NAME_TAKI_9900		:TAKI 9900 Vagão-tanque de combustível
+STR_NAME_TAKI_50000		:TAKI 50000 Vagão-tanque de petróleo
+STR_NAME_TAKI_64000		:TAKI 64000 Vagão-tanque de petróleo
+STR_NAME_TAKI_35000		:TAKI 35000 Vagão-tanque
+STR_NAME_TAKI_43000		:TAKI 43000 Vagão-tanque
+STR_NAME_TAKI_1000		:TAKI 1000 Vagão-tanque
+
+STR_NAME_CHISA_1		:CHISA 1 Vagão plataforma
+STR_NAME_CHISA_1600		:CHISA 1600 Vagão plataforma
+STR_NAME_CHI_1000		:CHI 1000 Vagão plataforma
+STR_NAME_CHIKI_1500		:CHIKI 1500 Vagão plataforma
+STR_NAME_CHIKI_7000		:CHIKI 7000 Vagão plataforma
+
+STR_NAME_YO_1			:YO 1 Vagão de freio
+STR_NAME_YO_1500		:YO 1500 Vagão de freio
+STR_NAME_YO_5000		:YO 5000 Vagão de freio
+STR_NAME_YO_8000		:YO 8000 Vagão de freio
+STR_NAME_YO_38000		:YO 38000 Vagão de freio
+STR_NAME_YO_9000		:YO 9000 Vagão de freio
+
+##################
+#COMPANY SUFFIXES#
+##################
+
+STR_SUFFIX_JGR			:{WHITE}JGR
+STR_SUFFIX_JNR			:{WHITE}JNR
+STR_SUFFIX_JRF			:{WHITE}JR Cargas
+STR_SUFFIX_JRE			:{WHITE}JR Leste
+STR_SUFFIX_JRC			:{WHITE}JR Central
+STR_SUFFIX_JRW			:{WHITE}JR Oeste
+STR_SUFFIX_JRS			:{WHITE}JR Shikoku
+STR_SUFFIX_JRK			:{WHITE}JR Kyushu
+STR_SUFFIX_JRH			:{WHITE}JR Hokkaido
+STR_SUFFIX_JR			:{WHITE}Grupo JR
+
+STR_SUFFIX_AICHI		:{WHITE}Ferrovia de Aichi
+STR_SUFFIX_MEITETSU		:{WHITE}Meitetsu
+STR_SUFFIX_HCC			:{WHITE}Ferrovia de Horonai
+STR_SUFFIX_TOBU 		:{WHITE}Ferrovia de Tobu
+STR_SUFFIX_OIGAWA		:{WHITE}Ferrovia de Ōigawa
+STR_SUFFIX_SEIBU		:{WHITE}Ferrovia de Seibu
+STR_SUFFIX_SAKHALIN		:{WHITE}Ferrovia de Sakhalin
+STR_SUFFIX_SAGANO		:{WHITE}Ferrovia turística de Sagano
+STR_SUFFIX_WATARASE 	:{WHITE}Watarase Keikoku
+STR_SUFFIX_KANSAI		:{WHITE}Ferrovia de carga de Kansai
+STR_SUFFIX_TARUMI       :{WHITE}Ferrovia de Tarumi
+STR_SUFFIX_ASAHIKAWA		:{WHITE}Nippon Express Asahikawa
+STR_SUFFIX_AKITA_RINKAI	    :{WHITE}Ferrovia de Akita Rinkai
+STR_SUFFIX_TOMAKOMAI		:{WHITE}Linha de desenvolvimento portuário de Tomakomai
+STR_SUFFIX_NAGOYA_RINKAI	:{WHITE}Ferrovia de Nagoya Rinkai
+STR_SUFFIX_KOSAKA		    :{WHITE}Ferrovia de Kosaka
+STR_SUFFIX_KAMIOKA		    :{WHITE}Ferrovia de Kamioka
+STR_SUFFIX_KASHIMA		    :{WHITE}Ferrovia de Kashima
+STR_SUFFIX_NIIGATA_RINKAI	:{WHITE}Ferrovia de Niigata Rinkai
+STR_SUFFIX_OHMI         	:{WHITE}Ferrovia de Ohmi
+STR_SUFFIX_OKAYAMA_RINKO   	:{WHITE}Ferrovia de Okayama Rinko
+STR_SUFFIX_HACHINOHE_RINKAI	:{WHITE}Ferrovia de Hachinohe Rinkai
+STR_SUFFIX_KEIYO_RINKAI 	:{WHITE}Ferrovia de Keiyo Rinkai
+STR_SUFFIX_SENDAI_RINKAI 	:{WHITE}Ferrovia de Sendai Rinkai
+STR_SUFFIX_KANAGAWA_RINKAI 	:{WHITE}Ferrovia de Kanagawa Rinkai
+STR_SUFFIX_MITSUBISHI   	:{WHITE}Mitsubishi Yubari
+STR_SUFFIX_FUKUSHIMA_RINKAI :{WHITE}Ferrovia de Fukushima Rinkai
+STR_SUFFIX_TAMOURA          :{WHITE}Ferrovia portuária de Tamoura
+STR_SUFFIX_SUMITOMO         :{WHITE}Usina Sumitomo de Kokura
+
+STR_SUFFIX_PRIVATE		:{WHITE}Diversas operadoras privadas
+
+STR_SUFFIX_NIPPON       :{WHITE}Nippon Express
+STR_SUFFIX_TOSHIBA      :{WHITE}Toshiba Logistics
+STR_SUFFIX_YAWATA       :{WHITE}Siderúrgica de Yawata / Nippon Steel
+
+STR_SUFFIX_GNR          :{WHITE}Great Northern Railway
+STR_SUFFIX_NYC          :{WHITE}New York Central
+STR_SUFFIX_MILW         :{WHITE}Milwaukee Road
+STR_SUFFIX_PRR          :{WHITE}Pennsylvania Railroad
+STR_SUFFIX_MPL          :{WHITE}Missouri Pacific
+STR_SUFFIX_AMTRAK       :{WHITE}Amtrak
+
+STR_SUFFIX_GE999        :{WHITE}Galaxy Express 999
+STR_SUFFIX_NERV         :{WHITE}NERV
+
+#####################
+#NEW MODULAR STRINGS#
+#####################
+
+STR_SUFFIX_YEARDEP	:{GREEN}Conforme o ano{BLACK}
+STR_SUFFIX_RANDOM	:{GREEN}Aleatório{BLACK}
+STR_SUFFIX_CC		:{GREEN}Cor da empresa{BLACK}
+STR_SUFFIX_AUTOFORM	:{GREEN}Formação automática{BLACK}
+
+STR_REFIT_YEARDEP	:{BLACK} - {GREEN}Conforme o ano{BLACK}
+STR_REFIT_CC		:{BLACK} - {GREEN}Cor da empresa{BLACK}
+STR_REFIT_RANDOM	:{BLACK} - {GREEN}Aleatório{BLACK}
+STR_REFIT_AUTOFORM	:{BLACK} - {GREEN}Formação automática{BLACK}
+
+
+STR_REFIT_AUTOYEAR	:{GREEN}Aleatório {BLACK} - Atualização automática
+STR_REFIT_RANDYEAR	:{GREEN}Aleatório {BLACK} - Conforme o ano
+
+
+STR_REFIT_YEARFORM	:{GREEN}Formação automática {BLACK} - Conforme o ano
+
+
+# Named Trains
+
+STR_SUFFIX_IMPERIAL      :{GOLD}"Trem imperial"{BLACK}
+STR_SUFFIX_EXPRESS       :{GOLD}"Expresso"{BLACK}
+STR_SUFFIX_PARCELS       :{GOLD}"Encomendas expressas"{BLACK}
+STR_SUFFIX_YUYU          :{GOLD}"Yuyu Salon Okayama"{BLACK}
+STR_SUFFIX_EUROLINER     :{GOLD}"Euroliner"{BLACK}
+STR_SUFFIX_TOKKYU        :{GOLD}"Tokkyu"{BLACK}
+STR_SUFFIX_TOKAIDO       :{GOLD}"Tokaido"{BLACK}
+STR_SUFFIX_RAINBOW       :{GOLD}"Super Express Rainbow"{BLACK}
+STR_SUFFIX_TWILIGHT      :{GOLD}"Twilight Express"{BLACK}
+STR_SUFFIX_HOKUTOSEI     :{GOLD}"Hokutosei"{BLACK}
+STR_SUFFIX_CASSIOPEIA    :{GOLD}"Cassiopeia"{BLACK}
+STR_SUFFIX_AKEBONO       :{GOLD}"Akebono Orient Saloon"{BLACK}
+STR_SUFFIX_SOUTHERNCROSS :{GOLD}"Southern Cross"{BLACK}
+STR_SUFFIX_AMERICANTRAIN :{GOLD}"American Train"{BLACK}
+STR_SUFFIX_YASURAGI      :{GOLD}"Yasuragi"{BLACK}
+STR_SUFFIX_7STARS        :{GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_SUFFIX_SALONEXP      :{GOLD}"Salon Express Tokyo"{BLACK}
+STR_SUFFIX_HYPERSALOON   :{GOLD}"Hyper Saloon"{BLACK}
+
+STR_SUFFIX_NOROKKO            :{GOLD}"Norokko"{BLACK}
+STR_SUFFIX_KUSHIRO            :{GOLD}"Kushiro"{BLACK}
+STR_SUFFIX_ROYAL_EXPRESS      :{GOLD}"Royal Express Hokkaido"{BLACK}
+
+STR_SUFFIX_ISLANDEXPRESS      :{GOLD}"Island Express"{BLACK}
+STR_SUFFIX_NOSTALGICVIEW      :{GOLD}"Nostalgic View"{BLACK}
+STR_SUFFIX_OKUIZUMO           :{GOLD}"Okuizumo Orochi"{BLACK}
+STR_SUFFIX_KINOKUNI           :{GOLD}"Kinokuni Seaside"{BLACK}
+
+STR_SUFFIX_TSUBAME           :{GOLD}"Tsubame"{BLACK}
+STR_SUFFIX_HATO              :{GOLD}"Hato"{BLACK}
+STR_SUFFIX_GINGA             :{GOLD}"Ginga"{BLACK}
+
+STR_SUFFIX_THOMAS            :{GOLD}"Thomas"{BLACK}
+STR_SUFFIX_JAMES             :{GOLD}"James"{BLACK}
+STR_SUFFIX_HIRO              :{GOLD}"Hiro"{BLACK}
+
+# Misc Suffixes
+
+STR_SUFFIX_AIRCON	     :{BLACK}(Com ar-condicionado)
+STR_SUFFIX_CLERESTORY    :{BLACK}(Teto com lanternim)
+STR_SUFFIX_FLATROOF      :{BLACK}(Teto plano)
+STR_SUFFIX_ORIGINAL	:{BLACK}(Original)
+STR_SUFFIX_PROTO	:{BLACK}(Protótipo)
+STR_SUFFIX_PANTOS	:{BLACK}(Novos pantógrafos)
+STR_SUFFIX_LIGHTS	:{BLACK}(Novos faróis)
+STR_SUFFIX_UPGRADE	:{BLACK}(Modernizado)
+STR_SUFFIX_OLDSHAPE	:{BLACK}(Carroceria antiga)
+STR_SUFFIX_NEWSHAPE	:{BLACK}(Carroceria nova)
+STR_SUFFIX_REFURB	:{BLACK}(Reformado)
+STR_SUFFIX_SMALLDEF	:{BLACK}(Defletores de fumaça pequenos)
+STR_SUFFIX_SMOKEDEF	:{BLACK}(Defletores de fumaça)
+STR_SUFFIX_SEMISTREAM	:{BLACK}(Semicarenado)
+STR_SUFFIX_STREAMLINED	:{BLACK}(Carenada)
+STR_SUFFIX_FLIPPED  :{BLACK}(Invertido)
+STR_SUFFIX_NOLOGO   :{BLACK}(Sem logotipo)
+STR_SUFFIX_LOGO          :{BLACK}(Logotipo)
+STR_SUFFIX_LARGELOGO    :{BLACK}(Logotipo grande)
+STR_SUFFIX_REDLOGO      :{BLACK}(Logotipo vermelho)
+STR_SUFFIX_WHITELOGO    :{BLACK}(Logotipo branco)
+STR_SUFFIX_STRIPE       :{BLACK}(Faixa)
+STR_SUFFIX_WARNSTRIPE   :{BLACK}(Faixas de advertência)
+STR_SUFFIX_WHISKERS     :{BLACK}(Bigodes)
+STR_SUFFIX_2TONE        :{BLACK}(Bicolor)
+STR_SUFFIX_SEMIFIC      :{BLACK}(Semifictício)
+STR_SUFFIX_FICTION      :{BLACK}(Fictício)
+STR_SUFFIX_PROPOSAL     :{BLACK}(Proposto, nunca construído)
+STR_SUFFIX_CONCEPT      :{BLACK}(Conceito, nunca construído)
+STR_SUFFIX_EXPERIMENT   :{BLACK}(Experimental)
+STR_SUFFIX_BANKER       :{BLACK}(Conversão em locomotiva de reforço)
+STR_SUFFIX_2WINDOW       :{BLACK}(2 janelas)
+STR_SUFFIX_3WINDOW       :{BLACK}(3 janelas)
+STR_SUFFIX_5WINDOW       :{BLACK}(5 janelas)
+
+
+STR_SUFFIX_JNR_RETRO     :{BLACK}(JNR retrô){BLACK}
+STR_SUFFIX_PANDA         :{BLACK}(Panda){BLACK}
+STR_SUFFIX_MOMOTARO      :{BLACK}(Momotaro){BLACK}
+STR_SUFFIX_KINTARO       :{BLACK}(Kintaro){BLACK}
+STR_SUFFIX_REDTHUNDER    :{BLACK}(Red Thunder){BLACK}
+STR_SUFFIX_BLUETHUNDER   :{BLACK}(Blue Thunder){BLACK}
+STR_SUFFIX_REDBEAR       :{BLACK}(Red Bear){BLACK}
+STR_SUFFIX_INVERTER      :{BLACK}(Locomotiva de alta tecnologia com inversor){BLACK}
+STR_SUFFIX_HAMAMATSU     :{BLACK}(Depósito de Hamamatsu){BLACK}
+STR_SUFFIX_NAEBO         :{BLACK}(Depósito de Naebo){BLACK}
+STR_SUFFIX_CAMO          :{BLACK}(Pintura camuflada){BLACK}
+STR_SUFFIX_AIME          :{BLACK}(Ai-Me){BLACK}
+
+STR_SUFFIX_FOPEN	:(Aberto)
+STR_SUFFIX_FCOVER	:(Coberto)
+
+STR_SUFFIX_LOCAL	:{BLACK}Trem local
+STR_SUFFIX_LTDEXP	:{BLACK}Expresso com paradas limitadas
+STR_SUFFIX_SLEEPER	:{BLACK}Trem noturno
+
+#################
+#MODULAR COLOUR SUFFIXES#
+#################
+STR_COLOUR_WHITE			:{WHITE}Branco{BLACK}
+STR_COLOUR_BLACK			:{BLACK}Preto{BLACK}
+STR_COLOUR_GOLD 			:{GOLD}Dourado{BLACK}
+STR_COLOUR_SILVER			:{SILVER}Prateado{BLACK}
+STR_COLOUR_GREY			    :{SILVER}Cinza{BLACK}
+STR_COLOUR_LTGREEN			:{DKGREEN}Verde-claro{BLACK}
+STR_COLOUR_GREEN			:{GREEN}Verde{BLACK}
+STR_COLOUR_BROWN			:{BROWN}Marrom{BLACK}
+STR_COLOUR_DKRED			:{BROWN}Vermelho-escuro{BLACK}
+STR_COLOUR_BLUE				:{BLUE}Azul{BLACK}
+STR_COLOUR_LTBLUE			:{LTBLUE}Azul-claro{BLACK}
+STR_COLOUR_RED				:{RED}Vermelho{BLACK}
+STR_COLOUR_ORANGE			:{ORANGE}Laranja{BLACK}
+STR_COLOUR_PINK 			:{CREAM}Rosa{BLACK}
+STR_COLOUR_CREAM			:{LTBROWN}Creme{BLACK}
+STR_COLOUR_YELLOW			:{YELLOW}Amarelo{BLACK}
+STR_COLOUR_PURPLE			:{PURPLE}Roxo{BLACK}
+
+
+# ####################
+# DMT LIVERIES       #
+# ####################
+
+
+STR_REFIT_DMT_PROTO		:DMT Protótipo
+STR_REFIT_DMT_SAGAWA	:Sagawa
+STR_REFIT_DMT_JRF		:JR Cargas
+STR_REFIT_DMT_YAMATO	:Yamato
+STR_REFIT_DMT_SEINO		:Seino
+STR_REFIT_DMT_FUKUYAMA	:Fukuyama
+STR_REFIT_DMT_FISH		:Refrigerado
+STR_REFIT_DMT_NITTSU	:Nittsu
+
+# ####################
+# DESCRIPTION TEXT   #
+# ####################
+
+STR_DESC_POWER_STEAM 	:{BLACK}Tipo de tração: {GOLD}Vapor{}
+STR_DESC_POWER_DE 	    :{BLACK}Tipo de tração: {GOLD}Diesel-elétrica{}
+STR_DESC_POWER_DH    	:{BLACK}Tipo de tração: {GOLD}Diesel-hidráulica{}
+STR_DESC_POWER_HYBRID 	:{BLACK}Tipo de tração: {GOLD}Híbrida diesel-elétrica{}
+STR_DESC_POWER_BATT		:{BLACK}Tipo de tração: {GOLD}Elétrica a bateria{}
+STR_DESC_POWER_AC20		:{BLACK}Tipo de tração: {GOLD}Elétrica - {RED} CA (20kV){}
+STR_DESC_POWER_DC15		:{BLACK}Tipo de tração: {GOLD}Elétrica - {BLUE} CC (1500V){}
+STR_DESC_POWER_MS20		:{BLACK}Tipo de tração: {GOLD}Elétrica multissistema - {RED} CA (20kV) {WHITE}/ {BLUE}CC (1500V){}
+STR_DESC_POWER_MS25 	:{BLACK}Tipo de tração: {GOLD}Elétrica - {RED} CA (20kV) {WHITE}/ {PURPLE} CA (25kV){}
+STR_DESC_POWER_NP    	:{BLACK}Tipo de tração: {GOLD}Sem tração própria - {RED}Requer outra locomotiva para tração{}
+
+STR_DESC_NARROWGAUGE	:{BLACK}Bitola:{GOLD} Estreita {SILVER}(1,067mm){}
+STR_DESC_STDGAUGE	    :{BLACK}Bitola:{GOLD} Padrão {SILVER}(1,435mm){}
+
+STR_DESC_WHEELS_B        :{BLACK}Arranjo de rodas:{GOLD} B / 0-4-0{}
+STR_DESC_WHEELS_B1       :{BLACK}Arranjo de rodas:{GOLD} B-1 / 0-4-2{}
+STR_DESC_WHEELS_1B       :{BLACK}Arranjo de rodas:{GOLD} 1-B / 2-4-0{}
+STR_DESC_WHEELS_1B1      :{BLACK}Arranjo de rodas:{GOLD} 1-B-1 / 2-4-2{}
+STR_DESC_WHEELS_2B       :{BLACK}Arranjo de rodas:{GOLD} 2-B / 4-4-0{}
+STR_DESC_WHEELS_2B1      :{BLACK}Arranjo de rodas:{GOLD} 2-B-1 / 4-4-2{}
+STR_DESC_WHEELS_C        :{BLACK}Arranjo de rodas:{GOLD} C / 0-6-0{}
+STR_DESC_WHEELS_C1       :{BLACK}Arranjo de rodas:{GOLD} C-1 / 0-6-2{}
+STR_DESC_WHEELS_C2       :{BLACK}Arranjo de rodas:{GOLD} C-2 / 0-6-4{}
+STR_DESC_WHEELS_1C       :{BLACK}Arranjo de rodas:{GOLD} 1-C / 2-6-0{}
+STR_DESC_WHEELS_1C1      :{BLACK}Arranjo de rodas:{GOLD} 1-C-1 / 2-6-2{}
+STR_DESC_WHEELS_1C2      :{BLACK}Arranjo de rodas:{GOLD} 1-C-2 / 2-6-4{}
+STR_DESC_WHEELS_2C       :{BLACK}Arranjo de rodas:{GOLD} 2-C / 4-6-0{}
+STR_DESC_WHEELS_2C1      :{BLACK}Arranjo de rodas:{GOLD} 2-C-1 / 4-6-2{}
+STR_DESC_WHEELS_2C2      :{BLACK}Arranjo de rodas:{GOLD} 2-C-2 / 4-6-4{}
+STR_DESC_WHEELS_1D       :{BLACK}Arranjo de rodas:{GOLD} 1-D / 2-8-0{}
+STR_DESC_WHEELS_1D1      :{BLACK}Arranjo de rodas:{GOLD} 1-D-1 / 2-8-2{}
+STR_DESC_WHEELS_1D2      :{BLACK}Arranjo de rodas:{GOLD} 1-D-2 / 2-8-4{}
+
+STR_DESC_WHEELS_E        :{BLACK}Arranjo de rodas:{GOLD} E / 0-10-0{}
+STR_DESC_WHEELS_1E2      :{BLACK}Arranjo de rodas:{GOLD} 1-E-2 / 2-10-4{}
+
+STR_DESC_WHEELS_1BB1      :{BLACK}Arranjo de rodas:{GOLD} 1-B-B-1{}
+STR_DESC_WHEELS_BB        :{BLACK}Arranjo de rodas:{GOLD} B-B{}
+STR_DESC_WHEELS_BBB       :{BLACK}Arranjo de rodas:{GOLD} B-B-B{}
+STR_DESC_WHEELS_CB        :{BLACK}Arranjo de rodas:{GOLD} C-B{}
+STR_DESC_WHEELS_CC        :{BLACK}Arranjo de rodas:{GOLD} C-C{}
+STR_DESC_WHEELS_1CC1      :{BLACK}Arranjo de rodas:{GOLD} 1-C-C-1{}
+STR_DESC_WHEELS_2CC1      :{BLACK}Arranjo de rodas:{GOLD} 2-C-C-1{}
+STR_DESC_WHEELS_2CC2      :{BLACK}Arranjo de rodas:{GOLD} 2-C-C-2{}
+STR_DESC_WHEELS_B1B       :{BLACK}Arranjo de rodas:{GOLD} B-1-B{}
+STR_DESC_WHEELS_B2B       :{BLACK}Arranjo de rodas:{GOLD} B-2-B{}
+STR_DESC_WHEELS_BBBB      :{BLACK}Arranjo de rodas:{GOLD} B-B+B-B{}
+
+STR_DESC_USAGE_GP		:{BLACK}Uso: {SILVER}Uso geral{}
+STR_DESC_USAGE_LF		:{BLACK}Uso: {SILVER}Carga leve{}
+STR_DESC_USAGE_SHG		:{BLACK}Uso: {SILVER}Manobras / Uso geral{}
+STR_DESC_USAGE_SH		:{BLACK}Uso: {SILVER}Manobras{}
+STR_DESC_USAGE_HF		:{BLACK}Uso: {SILVER}Carga pesada{}
+STR_DESC_USAGE_P		:{BLACK}Uso: {SILVER}Passageiros{}
+STR_DESC_USAGE_XP		:{BLACK}Uso: {SILVER}Passageiros em excursões{}
+STR_DESC_USAGE_EP		:{BLACK}Uso: {SILVER}Passageiros expressos{}
+STR_DESC_USAGE_EF		:{BLACK}Uso: {SILVER}Passageiros expressos / Carga pesada{}
+STR_DESC_USAGE_FF		:{BLACK}Uso: {SILVER}Passageiros expressos / Carga rápida{}
+STR_DESC_USAGE_BANK		:{BLACK}Uso: {SILVER}Locomotiva auxiliar de reforço{}
+STR_DESC_USAGE_PLOWG	:{BLACK}Uso: {SILVER}Limpa-neves / Uso geral{}
+STR_DESC_USAGE_PLOW		:{BLACK}Uso: {SILVER}Limpa-neves{}
+STR_DESC_USAGE_PROTO	:{BLACK}Uso: {SILVER}Protótipo{}
+STR_DESC_USAGE_CONCEPT	:{BLACK}Uso: {SILVER}Conceito, nunca construído{}
+STR_DESC_USAGE_FICTION	:{BLACK}Uso: {SILVER}Fictício, nunca construído{}
+
+STR_DESC_USAGE_PAX_LOC	:{BLACK}Uso: {SILVER}Trens locais{}
+STR_DESC_USAGE_PAX_EXP	:{BLACK}Uso: {SILVER}Trens locais / Trens expressos{}
+STR_DESC_USAGE_PAX_SLP	:{BLACK}Uso: {SILVER}Trens expressos / Trens noturnos{}
+STR_DESC_USAGE_PAX_LEX	:{BLACK}Uso: {SILVER}Expresso de luxo{}
+STR_DESC_USAGE_PAX_LUX	:{BLACK}Uso: {SILVER}Trem-leito de luxo{}
+STR_DESC_USAGE_PAX_JOY	:{BLACK}Uso: {SILVER}Fretamentos de luxo e excursões{}
+
+STR_DESC_USAGE_PAX_TOKAIDO	:{BLACK}Uso: {SILVER}Trens expressos - {GREEN}Use com a EF58 tipo novo, pintura Tokaido{}
+
+STR_DESC_USAGE_MAIL_LUG	:{BLACK}Uso: {SILVER}Bagagens / Correio{}
+STR_DESC_USAGE_MAIL_RPO	:{BLACK}Uso: {SILVER}Agência postal ambulante{}
+STR_DESC_USAGE_MAIL_EXP	:{BLACK}Uso: {SILVER}Bagagens / Correio / Carga expressa{}
+STR_DESC_USAGE_MAIL_EXF	:{BLACK}Uso: {SILVER}Correio / Carga expressa{}
+STR_DESC_USAGE_MAIL_VAL	:{BLACK}Uso: {SILVER}Valores / Carga expressa{}
+
+STR_DESC_USAGE_FRT_STEL	:{BLACK}Uso: {SILVER}Produtos metálicos - Bobinas, barras e placas{}
+STR_DESC_USAGE_FRT_HVY	:{BLACK}Uso: {SILVER}Cargas pesadas de grandes dimensões - Transformadores{}
+STR_DESC_USAGE_FRT_CAR	:{BLACK}Uso: {SILVER}Veículos - Transporte de automóveis{}
+STR_DESC_USAGE_FRT_CARR	:{BLACK}Uso: {SILVER}Veículos / Carga geral - Contêineres{}
+STR_DESC_USAGE_FRT_DMT	:{BLACK}Uso: {SILVER}Carga expressa - Reboques de caminhão{}
+
+STR_DESC_USAGE_FRT_CONT	:{BLACK}Uso: {SILVER}Carga geral / Carga expressa - Contêineres{}
+STR_DESC_USAGE_FRT_BOX	:{BLACK}Uso: {SILVER}Carga geral / Carga expressa{}
+STR_DESC_USAGE_FRT_FLAT	:{BLACK}Uso: {SILVER}Carga geral / Cargas longas{}
+STR_DESC_USAGE_FRT_EXP	:{BLACK}Uso: {SILVER}Carga expressa{}
+STR_DESC_USAGE_FRT_LVST	:{BLACK}Uso: {SILVER}Gado - {GREEN}Envelhecimento da carga reduzido{}
+STR_DESC_USAGE_FRT_REEF	:{BLACK}Uso: {SILVER}Carga refrigerada - {GREEN}Envelhecimento da carga reduzido{}
+STR_DESC_USAGE_FRT_OPEN	:{BLACK}Uso: {SILVER}Carga geral / Carga a granel{}
+STR_DESC_USAGE_FRT_BULK	:{BLACK}Uso: {SILVER}Carga a granel{}
+STR_DESC_USAGE_FRT_COV	:{BLACK}Uso: {SILVER}Carga pulverulenta a granel{}
+
+STR_DESC_USAGE_FRT_COAL	:{BLACK}Uso: {SILVER}Carga a granel - Carvão{}
+STR_DESC_USAGE_FRT_STON	:{BLACK}Uso: {SILVER}Carga a granel - Lastro{}
+STR_DESC_USAGE_FRT_LMST	:{BLACK}Uso: {SILVER}Carga a granel - Calcário{}
+STR_DESC_USAGE_FRT_CMNT	:{BLACK}Uso: {SILVER}Carga pulverulenta a granel - Cimento{}
+STR_DESC_USAGE_FRT_QLME	:{BLACK}Uso: {SILVER}Carga pulverulenta a granel - Cal virgem{}
+STR_DESC_USAGE_FRT_GRAI	:{BLACK}Uso: {SILVER}Carga a granel coberta - Grãos{}
+STR_DESC_USAGE_FRT_COKE	:{BLACK}Uso: {SILVER}Carga a granel coberta - Coque{}
+STR_DESC_USAGE_FRT_CHIP	:{BLACK}Uso: {SILVER}Carga leve a granel - Fibras e cavacos de madeira{}
+
+STR_DESC_USAGE_FRT_TANK	:{BLACK}Uso: {SILVER}Carga líquida geral{}
+STR_DESC_USAGE_FRT_OIL	:{BLACK}Uso: {SILVER}Carga líquida geral - Combustível e petróleo{}
+STR_DESC_USAGE_FRT_CHEM	:{BLACK}Uso: {SILVER}Carga líquida perigosa - Ácido e cloro{}
+STR_DESC_USAGE_FRT_GAS	:{BLACK}Uso: {SILVER}Carga gasosa - Amônia e GLP{}
+
+STR_DESC_USAGE_FRT_T260	:{BLACK}Uso: {SILVER}Carga expressa - {GREEN}Use com o trem-unidade elétrico de carga M250{}
+
+STR_DESC_BRAKE		:{BLACK}Uso: {SILVER}Vagão de freio - {GREEN}Engate atrás dos vagões de carga mais lentos para aumentar o limite de velocidade{}
+
+STR_DESC_BRAKE_NA	:{BLACK}Aumento de velocidade por vagão de freio: {RED}Indisponível{}

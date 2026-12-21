@@ -1,0 +1,852 @@
+##grflangid 0x33
+
+lang: 7F
+
+STR_GRF_NAME :JP+ Локомотиви та вагони {VERSION}
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}Локомотиви та вагони{BLACK}: Частина серії {WHITE}JP{RED}+{BLACK}, присвяченої локомотивам, пасажирським і вантажним вагонам JGR, JNR, JR та різних приватних перевізників. Містить багато нових транспортних засобів і варіантів фарбування. {}{}{TINYFONT}Графіка: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth і команда JapanSet{}{BLACK}Програмування: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+
+STR_PARAM_NAME_BASECOSTMODBUY	:Вартість придбання
+STR_PARAM_DESC_BASECOSTMODBUY	:Налаштуйте вартість придбання транспорту відповідно до Japan Set
+
+STR_PARAM_NAME_BASECOSTMODRUN	:Експлуатаційні витрати
+STR_PARAM_DESC_BASECOSTMODRUN	:Налаштуйте витрати на експлуатацію транспорту відповідно до Japan Set
+
+STR_PARAM_NAME_PURCHASELOGO     :Логотипи в меню придбання
+STR_PARAM_DESC_PURCHASELOGO     :Увімкніть або вимкніть логотипи залізничних компаній у меню придбання транспорту
+
+STR_PARAM_VLOW		:Дуже низькі
+STR_PARAM_LOW		:Низькі
+STR_PARAM_NORMAL	:Звичайні
+STR_PARAM_HIGH		:Високі
+STR_PARAM_VHIGH		:Дуже високі
+
+# Steam engines
+
+STR_NAME_150	    :150
+STR_NAME_860	    :860
+STR_NAME_1070	    :1070
+STR_NAME_1800	    :1800
+STR_NAME_2100	    :2100
+STR_NAME_C11	    :C11
+STR_NAME_C12	    :C12
+STR_NAME_E10        :E10
+
+STR_NAME_5000	    :5000
+STR_NAME_7010	    :7010
+STR_NAME_7050	    :7050
+STR_NAME_5130	    :5130
+STR_NAME_5500	    :5500
+STR_NAME_B1	        :B1
+STR_NAME_7100	    :7100
+STR_NAME_7200	    :7200
+
+STR_NAME_8620	    :8620
+STR_NAME_8620_R	    :8620 Розвернутий
+STR_NAME_8700	    :8700
+STR_NAME_C53        :C53
+STR_NAME_C53_S      :C53 Обтічний
+STR_NAME_C57	    :C57
+STR_NAME_C58        :C58
+STR_NAME_C58_R      :C58 Розвернутий
+STR_NAME_C62        :C62
+
+STR_NAME_9600	    :9600
+STR_NAME_9600_R	    :9600 Розвернутий
+STR_NAME_9700	    :9700
+STR_NAME_9750	    :9750
+STR_NAME_D50        :D50
+STR_NAME_D50_R      :D50 Розвернутий
+STR_NAME_D51        :D51
+STR_NAME_D51_R      :D51 Розвернутий
+STR_NAME_D52        :D52
+STR_NAME_D52_R      :D52 Розвернутий
+STR_NAME_D62        :D62
+STR_NAME_D62_R      :D62 Розвернутий
+
+# Diesel engines
+
+STR_NAME_DF50	    :DF50
+STR_NAME_DD11	    :DD11
+STR_NAME_DD13	    :DD13
+STR_NAME_DD13_1	    :DD13 Старий тип
+STR_NAME_DD13_2	    :DD13 Новий тип
+STR_NAME_DD16	    :DD16
+STR_NAME_DD54	    :DD54
+STR_NAME_DE10       :DE10
+STR_NAME_DE11       :DE11
+STR_NAME_DE11_1     :DE11-0
+STR_NAME_DE11_2     :DE11-2000
+STR_NAME_DE15       :DE15
+STR_NAME_DE15_P     :DE15 Снігоочисний модуль
+STR_NAME_DD51       :DD51
+STR_NAME_DF200      :DF200
+STR_NAME_DF200_1     :DF200-0
+STR_NAME_DF200_2     :DF200-100 / -200
+STR_NAME_DF200_P     :DF200-901 Прототип
+STR_NAME_DF200_7     :DF200-7000 {GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_NAME_HD300      :HD300
+
+# Electric engines
+
+STR_NAME_AB10	:AB10
+STR_NAME_EB10	:EB10
+STR_NAME_ED12	:ED12
+STR_NAME_ED16	:ED16
+STR_NAME_ED17	:ED17
+STR_NAME_ED19	:ED19
+STR_NAME_ED50	:ED50
+STR_NAME_ED53	:ED53
+STR_NAME_ED54	:ED54
+STR_NAME_ED55	:ED55
+
+STR_NAME_EF10	:EF10
+STR_NAME_EF10_1	:EF10 Старий тип
+STR_NAME_EF10_2	:EF10 Новий тип
+STR_NAME_EF13	:EF13
+STR_NAME_EF13_1	:EF13 Старий тип
+STR_NAME_EF13_2	:EF13 Новий тип
+STR_NAME_EF15	:EF15
+STR_NAME_EF16	:EF16
+STR_NAME_EF18	:EF18
+
+STR_NAME_EF50	:EF50
+STR_NAME_EF53	:EF53
+STR_NAME_EF55	:EF55
+STR_NAME_EF55_D	:EF55 Двокабінний
+STR_NAME_EF55_B	:EF55 Кузов коробчастого типу
+STR_NAME_EF56	:EF56
+STR_NAME_EF57	:EF57
+STR_NAME_EF57_2	:EF57 Прототип
+STR_NAME_EF58	:EF58
+STR_NAME_EF58_1 :EF58 Новий тип
+STR_NAME_EF58_2	:EF58 Старий тип
+
+STR_NAME_EF59	:EF59
+STR_NAME_EF59_1	:EF59-1 Локомотив-штовхач
+STR_NAME_EF59_2	:EF59-20 Локомотив-штовхач
+
+STR_NAME_EH10	:EH10
+STR_NAME_EH10_2	:EH10 Прототип
+STR_NAME_EH50	:EH50
+
+STR_NAME_ED60	:ED60
+STR_NAME_ED61	:ED61
+STR_NAME_ED62	:ED62
+STR_NAME_ED63	:ED63 Проєкт
+
+STR_NAME_EF60   :EF60
+STR_NAME_EF60_0	:EF60 Прототип
+STR_NAME_EF60_1	:EF60 Старий тип
+STR_NAME_EF60_2	:EF60 Новий тип
+STR_NAME_EF62	:EF62
+STR_NAME_EF62_0	:EF62 Прототип
+STR_NAME_EF63	:EF63
+STR_NAME_EF64	:EF64
+STR_NAME_EF64_1	:EF64-0
+STR_NAME_EF64_2	:EF64-1000
+
+STR_NAME_EF65   :EF65
+STR_NAME_EF65_1	:EF65-0
+STR_NAME_EF65_2	:EF65-500
+STR_NAME_EF65_3	:EF65-1000
+
+STR_NAME_EF66	:EF66
+STR_NAME_EF66_1	:EF66-0
+STR_NAME_EF66_2	:EF66-100
+STR_NAME_EF66_3	:EF66-2000 Проєкт
+
+STR_NAME_EF67	:EF67
+STR_NAME_EF67_1	:EF67-0 Локомотив-штовхач
+STR_NAME_EF67_2	:EF67-100 Локомотив-штовхач
+
+STR_NAME_ED46   :ED46
+STR_NAME_EF30	:EF30
+STR_NAME_EF30_1	:EF30 Прототип
+STR_NAME_EF80	:EF80
+STR_NAME_EF81	:EF81
+STR_NAME_EF81_0	:EF81-0
+STR_NAME_EF81_1	:EF81-300
+STR_NAME_EF81_2	:EF81-450
+
+STR_NAME_ED70	:ED70
+STR_NAME_ED75	:ED75
+STR_NAME_ED75_0	:ED75-0
+STR_NAME_ED75_1	:ED75-0 / -1000
+STR_NAME_ED75_2	:ED75-700
+STR_NAME_ED76	:ED76
+STR_NAME_ED76_0	:ED76-0 / -1000
+STR_NAME_ED76_1	:ED76-500
+STR_NAME_ED76_2	:ED76-550
+STR_NAME_ED79	:ED79
+STR_NAME_EF70	:EF70
+STR_NAME_EF70_1	:EF70 Старий тип
+STR_NAME_EF70_2	:EF70 Новий тип
+STR_NAME_EF71	:EF71
+
+STR_NAME_EF200	    :EF200
+STR_NAME_EF200_P    :EF200 Прототип
+STR_NAME_EF210	    :EF210
+STR_NAME_EF210_0	:EF210-0
+STR_NAME_EF210_1	:EF210-100
+STR_NAME_EF210_2	:EF210-300 Локомотив-штовхач
+STR_NAME_EH200  	:EH200
+
+STR_NAME_ED500	    :ED500
+STR_NAME_EF500	    :EF500
+STR_NAME_EF510	    :EF510
+STR_NAME_EF510_0	:EF510-0
+STR_NAME_EF510_5	:EF510-500
+STR_NAME_EF510_3	:EF510-300
+STR_NAME_EH500  	:EH500
+STR_NAME_EH500_P	:EH500 Прототип
+STR_NAME_EH500_1	:EH500 Старий тип
+STR_NAME_EH500_2	:EH500 Новий тип
+STR_NAME_EH800	    :EH800
+STR_NAME_M250	    :M250 Вантажний електропоїзд
+
+STR_NAME_DEKI_400	:DeKi 400
+STR_NAME_EL120		:EL120
+STR_NAME_E851	    :E851
+STR_NAME_E31	    :E31
+STR_NAME_E51	    :E51
+
+# Passenger rolling stock
+
+STR_NAME_PAX_HA4995		:HA 4995 Пасажирський вагон
+STR_NAME_PAX_FUKOHA7945	:FUKOHA 7945 Пасажирський вагон
+STR_NAME_PAX_HOHA6810	:HOHA 6810 Пасажирський вагон
+STR_NAME_PAX_OHA31		:OHA 31 Пасажирський вагон
+STR_NAME_PAX_SUHA32		:SUHA 32 Пасажирський вагон
+STR_NAME_PAX_OHA35		:OHA 35 Пасажирський вагон
+STR_NAME_PAX_SUHA43		:SUHA 43 Пасажирський вагон
+STR_NAME_PAX_SUHA44		:SUHA 44 {GOLD}"Tokaidō"{BLACK}
+STR_NAME_SLEEPER_10		:Серія 10 Пасажирський вагон
+STR_NAME_PASSENGER_12	:Серія 12 Пасажирський вагон
+STR_NAME_PASSENGER_24	:Серія 24 Спальний вагон
+STR_NAME_PASSENGER_50	:Серія 50 Пасажирський вагон
+STR_NAME_PAX_50_5000	:Серія 50-5000 {GOLD}"Rapid Kaikyō"{BLACK}
+
+STR_NAME_TWILIGHT_24	:Серія 24 {GOLD}"Twilight Express"{BLACK}
+STR_NAME_PAX_26			:Серія E26 {GOLD}"Cassiopeia"{BLACK}
+STR_NAME_PAX_77			:Серія 77 {GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_NAME_JOYFUL_12		:Серія 12 {GOLD}"Joyful Train"{BLACK}
+
+STR_NAME_MAIL_HANI1		:HANI 1 Багажний вагон
+STR_NAME_MAIL_KONI_8890	:KONI 8890 Багажний вагон
+STR_NAME_MAIL_HONI_8900	:HONI 8900 Багажний вагон
+
+# todo make consistent
+STR_NAME_MAIL_MANI_31	:MAYU 33 Поштовий вагон
+STR_NAME_MAIL_OYU_10	:OYU 10 Поштовий вагон
+STR_NAME_MAIL_15		:SUYU 15 Поштовий вагон
+STR_NAME_MAIL_SUYU42    :SUYU 42 Поштовий вагон
+STR_NAME_MAIL_SUYU_44   :SUYU 44 Поштовий вагон
+STR_NAME_MAIL_SUNI_41   :SUNI 41 Поштовий вагон
+STR_NAME_MAIL_50		:MANI 50 Вагон для термінових вантажів
+STR_NAME_MAIL_44		:MANI 44 Вагон для термінових вантажів
+STR_NAME_MAIL_MANI_34	:MANI 34 Броньований вагон
+STR_NAME_MAIL_30		:MANI 30 Броньований вагон
+
+# ################
+# CONCAT SUBSTRINGS#
+# standard, no space, operators
+# ################
+
+STR_CONCAT_2	:{STRING} {STRING}
+STR_CONCAT_3	:{STRING} {STRING} {STRING}
+STR_CONCAT_4	:{STRING} {STRING} {STRING} {STRING}
+
+STR_CONCAT_3S	:{STRING}{STRING}{STRING}
+STR_CONCAT_4S	:{STRING}{STRING}{STRING}{STRING}
+STR_CONCAT_5S	:{STRING}{STRING}{STRING}{STRING}{STRING}
+
+STR_CONCAT_1C	:{BLACK}Перевізники: {STRING}{}
+STR_CONCAT_2C	:{BLACK}Перевізники: {STRING} / {STRING}{}
+STR_CONCAT_3C	:{BLACK}Перевізники: {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_4C	:{BLACK}Перевізники: {STRING} / {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_5C	:{BLACK}Перевізники: {STRING} / {STRING} / {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_6C	:{BLACK}Перевізники: {STRING} / {STRING} / {STRING} / {STRING} / {STRING} / {STRING}{}
+
+STR_CONCAT_1F	:{BLACK} - {STRING}
+STR_CONCAT_2F	:{BLACK} - {STRING}{BLACK} / {STRING}
+STR_CONCAT_3F	:{BLACK} - {STRING}{BLACK} / {STRING}{BLACK} / {STRING}
+STR_CONCAT_4F	:{BLACK} - {STRING}{BLACK} / {STRING}{BLACK} / {STRING}{BLACK} / {STRING}
+
+#################
+#PAXMAIL  REFITS#
+#################
+
+# Mail/express vans
+
+STR_REFIT_MAIL_MANI34	    :{SILVER}MANI 34{BLACK}
+STR_REFIT_MAIL_MANI35       :{SILVER}MANI 35{BLACK}
+STR_REFIT_MAIL_MANI36       :{SILVER}MANI 36{BLACK}
+STR_REFIT_MAIL_SUYU42       :{SILVER}SUYU 42{BLACK}
+STR_REFIT_MAIL_SUYU43       :{SILVER}SUYU 43{BLACK}
+
+
+STR_REFIT_MAIL_MAYU33		:{SILVER}MAYU 33{BLACK}
+STR_REFIT_MAIL_MANI31		:{SILVER}MANI 31{BLACK}
+STR_REFIT_MAIL_SUHANE31	    :{SILVER}SUHANE 31{BLACK}
+
+
+# 1870 coaches
+
+STR_REFIT_PAX_HA4995		:{SILVER}HA 4995{BLACK}
+STR_REFIT_PAX_HABU3			:{SILVER}HABU 3{BLACK}
+STR_REFIT_PAX_RO481			:{SILVER}RO 481{BLACK}
+STR_REFIT_MAIL_HANI1		:{SILVER}HANI 1{BLACK}
+
+# 1880 coaches
+
+STR_REFIT_PAX_FKI5670			:{SILVER}FUKOI 5670{BLACK}
+STR_REFIT_PAX_FKH7925			:{SILVER}FUKOHA 7925{BLACK}
+STR_REFIT_PAX_FKR5675			:{SILVER}FUKORO 5675{BLACK}
+STR_REFIT_PAX_FKH7945			:{SILVER}FUKOHA 7945{BLACK}
+STR_REFIT_PAXMAIL_FKHY8050		:{SILVER}FUKOHAYU 8050{BLACK}
+STR_REFIT_MAIL_KN8890		    :{SILVER}KONI 8890{BLACK}
+
+# 1910 coaches
+
+STR_REFIT_PAX_HOHA6810			:{SILVER}HOHA 6810{BLACK}
+STR_REFIT_PAX_HOHAFU7570		:{SILVER}HOHAFU 7570{BLACK}
+STR_REFIT_PAX_HORO5535			:{SILVER}HORO 5535{BLACK}
+STR_REFIT_PAX_HOROFU5615		:{SILVER}HOROFU 5615{BLACK}
+STR_REFIT_PAX_HOYA5100			:{SILVER}HOYA 5100{BLACK}
+STR_REFIT_PAX_INERO5135			:{SILVER}INERO 5135{BLACK}
+STR_REFIT_PAX_INAI5035			:{SILVER}INAI 5035{BLACK}
+STR_REFIT_PAX_HOSHI5065			:{SILVER}HOSHI 5065{BLACK}
+STR_REFIT_PAXMAIL_NAHANI8430	:{SILVER}NAHANI 8430{BLACK}
+STR_REFIT_MAIL_HONI8900			:{SILVER}HONI 8900{BLACK}
+STR_REFIT_MAIL_HOYUNI8725		:{SILVER}HOYUNI 8725{BLACK}
+
+#########
+#SUHA 32#
+#########
+STR_REFIT_PAX_SUHA32		:{SILVER}SUHA 32{BLACK}
+STR_REFIT_PAX_MARONE37		:{SILVER}MARONE 37{BLACK}
+STR_REFIT_PAX_SURO30		:{SILVER}SURO 30{BLACK}
+STR_REFIT_PAX_MAINE37		:{SILVER}MAINE 37{BLACK}
+STR_REFIT_PAX_SUSHI37		:{SILVER}SUSHI 37{BLACK}
+STR_REFIT_PAX_MAISHI37		:{SILVER}MAISHI 37{BLACK}
+STR_REFIT_PAX_SUHANE31		:{SILVER}SUHANE 31{BLACK}
+STR_REFIT_PAX_MAINEFU37		:{SILVER}MAINEFU 37{BLACK}
+STR_REFIT_PAX_MAIRONEFU37	:{SILVER}MAIRONEFU 37{BLACK}
+STR_REFIT_PAX_SITE37		:{SILVER}SITE 37{BLACK}
+
+#########
+#SUHA 43#
+#########
+STR_REFIT_PAX_SUHA43		:{SILVER}SUHA 43{BLACK}
+STR_REFIT_PAX_SUHAFU43		:{SILVER}SUHAFU 43{BLACK}
+STR_REFIT_PAX_SUHA44		:{SILVER}SUHA 44 {BLACK}
+STR_REFIT_PAX_SUHAFU44		:{SILVER}SUHAFU 44{BLACK}
+STR_REFIT_PAX_SURO51		:{SILVER}SURO 51{BLACK}
+STR_REFIT_PAX_SURO54		:{SILVER}SURO 54{BLACK}
+STR_REFIT_PAX_MASHI35		:{SILVER}MASHI 35{BLACK}
+STR_REFIT_PAX_MAINE40		:{SILVER}MAINE 40{BLACK}
+STR_REFIT_PAX_MARONE40		:{SILVER}MARONE 40{BLACK}
+STR_REFIT_PAX_MARONE41		:{SILVER}MARONE 41{BLACK}
+STR_REFIT_PAX_SUHANI35		:{SILVER}SUHANI 35{BLACK}
+STR_REFIT_PAX_SUYA42		:{SILVER}SUYA 42{BLACK}
+
+
+###########
+#10 SERIES#
+###########
+STR_REFIT_PAX_NR10		:{SILVER}NARO 10{BLACK}
+STR_REFIT_PAX_ORN10		:{SILVER}ORONE 10{BLACK}
+STR_REFIT_PAX_OHN17		:{SILVER}OHANE 17{BLACK}
+STR_REFIT_PAX_NRHN10	:{SILVER}NAROHANE 10{BLACK}
+STR_REFIT_PAX_NH10		:{SILVER}NAHA 10{BLACK}
+STR_REFIT_PAX_NHF10		:{SILVER}NAHAFU 10{BLACK}
+STR_REFIT_PAX_NHN10		:{SILVER}NAHANE 10{BLACK}
+STR_REFIT_PAX_OS17		:{SILVER}OSHI 17{BLACK}
+
+
+###########
+#24 SERIES#
+###########
+STR_REFIT_PAX_OHNF25	:{SILVER}OHANEFU 25{BLACK}
+STR_REFIT_PAX_OHNF24	:{SILVER}OHANEFU 24{BLACK}
+STR_REFIT_PAX_OHN25		:{SILVER}OHANE 25{BLACK}
+STR_REFIT_PAX_OHN24		:{SILVER}OHANE 24{BLACK}
+STR_REFIT_PAX_ORN25		:{SILVER}ORONE 25{BLACK}
+STR_REFIT_PAX_ORN24		:{SILVER}ORONE 24{BLACK}
+STR_REFIT_PAX_OS24		:{SILVER}OSHI 24{BLACK}
+STR_REFIT_PAX_KN24		:{SILVER}KANI 24{BLACK}
+
+################
+#CLASS SUFFIXES#
+################
+STR_SUFFIX_PAX_3CLASS			:Вагон 3 класу
+STR_SUFFIX_PAX_2CLASS			:Вагон 2 класу
+STR_SUFFIX_PAX_1CLASS			:Вагон 1 класу
+STR_SUFFIX_PAX_12CLASS			:Вагон 1-го і 2-го класів
+STR_SUFFIX_PAX_GREEN			:Вагон Green (перший клас)
+STR_SUFFIX_CONDUCTOR			:З купе провідника
+
+STR_SUFFIX_OBS_1CLASS			:Панорамний вагон 1 класу
+
+STR_SUFFIX_DINER				:Вагон-ресторан
+STR_SUFFIX_DINER_1CLASS			:Вагон 1 класу з рестораном
+STR_SUFFIX_COMBINE_3CLASS		:Вагон 3 класу з багажним відділенням
+STR_SUFFIX_COMFLIP_3CLASS		:Вагон 3 класу з багажним відділенням, розвернутий
+
+STR_SUFFIX_SLEEPER_3CLASS		:Спальний вагон 3 класу
+STR_SUFFIX_SLEEPER_2CLASS		:Спальний вагон 2 класу
+STR_SUFFIX_SLEEPER_1CLASS		:Спальний вагон 1 класу
+STR_SUFFIX_SLEEPER_12CLASS		:Спальний вагон 1-го і 2-го класів
+STR_SUFFIX_SLEEPER_23CLASS		:Спальний вагон 2-го і 3-го класів
+STR_SUFFIX_SLEEPER_STANDARD		:Стандартний спальний вагон
+STR_SUFFIX_SLEEPER_GREEN		:Спальний вагон Green
+
+STR_SUFFIX_GENERATOR			:Вагон-генератор
+STR_SUFFIX_LOUNGE       		:Вагон-салон
+STR_SUFFIX_INSPECTION			:Інспекційний вагон
+STR_SUFFIX_ARMOURED				:Броньований вагон
+STR_SUFFIX_MAIL                 :Поштовий вагон
+STR_SUFFIX_LUGGAGE              :Багажний вагон
+
+################
+#FREIGHT WAGONS#
+################
+
+STR_NAME_CAR_CARRIER	:Перспективний автовоз
+STR_NAME_SUPPLY_CARRIER	:Стара платформа для автомобілів
+STR_NAME_BOXCAR			:Перспективний критий вагон
+STR_NAME_COVERED_HOPPER	:Перспективний критий хопер
+STR_NAME_OPEN_HOPPER	:Перспективний хопер
+
+STR_NAME_COIL_CARRIER	:Вагон для рулонів металу
+STR_NAME_SLAG_LADLE		:Шлаковоз із ковшем
+STR_NAME_TORPEDO		:Торпедовоз
+STR_NAME_SHIKI_800		:SHIKI 800 Транспортер надважких вантажів
+
+STR_NAME_WA_1			:WA 1 Критий вантажний вагон
+STR_NAME_WAKI_1			:WAKI 1 Вагон для термінових вантажів
+STR_NAME_WAMUFU_1		:WAMUFU 1 Вагон для термінових вантажів з гальмівним відділенням
+STR_NAME_WAKI_1000		:WAKI 1000 Вагон для термінових вантажів
+STR_NAME_WAMUFU_100		:WAMUFU 100 Вагон для термінових вантажів з гальмівним відділенням
+STR_NAME_WAKI_5000		:WAKI 5000 Критий вантажний вагон
+STR_NAME_WAKI_8000		:WAKI 8000 Вагон для термінових вантажів
+STR_NAME_WASAFU_8000	:WASAFU 8000 Вагон для термінових вантажів з гальмівним відділенням
+STR_NAME_WAKI_10000		:WAKI 10000 Вагон для термінових вантажів
+STR_NAME_WAMU_21000		:WAMU 21000 Критий вантажний вагон
+STR_NAME_WAFU_21000		:WAFU 21000 Критий вантажний вагон з гальмівним відділенням
+STR_NAME_WAMU_50000		:WAMU 50000 Критий вантажний вагон
+STR_NAME_WAMU_80000		:WAMU 80000 Критий вантажний вагон
+STR_NAME_WAMU_480000	:WAMU 480000 Вагон для сипких вантажів
+STR_NAME_WAMU_580000	:WAMU 580000 Ізотермічний вагон
+STR_NAME_WAMU_90000		:WAMU 90000 Вагон для термінових вантажів
+
+STR_NAME_KA_1			:KA 1 Вагон для худоби
+
+STR_NAME_RE_1			:RE 1 Вагон-рефрижератор
+STR_NAME_RE_2500		:RE 2500 Вагон-рефрижератор
+STR_NAME_REKI_1 		:REKI 1 / RESA 900 Вагон-рефрижератор
+STR_NAME_REMU_5000		:REMU 5000 Вагон-рефрижератор
+STR_NAME_RESA_10000		:RESA 10000 Вагон-рефрижератор
+STR_NAME_REMUFU_10000	:REMUFU 10000 Вагон-рефрижератор з гальмівним відділенням
+
+
+
+STR_NAME_KU_5000		:KU 5000 Вагон-автовоз
+STR_NAME_KOKI_71		:KOKI 71 Рамний автовоз
+STR_NAME_KOKI_5500		:KOKI 5500 Вагон для контейнерів
+STR_NAME_KOKI_10000		:KOKI 10000 Вагон для контейнерів
+STR_NAME_KOKIFU_10000	:KOKIFU 10000 Вагон для контейнерів з гальмівним відділенням
+STR_NAME_KOKI_50000		:KOKI 50000 Вагон для контейнерів
+STR_NAME_KOKIFU_50000   :KOKIFU 50000 Вагон для контейнерів з гальмівним відділенням
+STR_NAME_KOKI_250000	:KOKI 250000 Вагон для контейнерів
+STR_NAME_KOKI_350000	:KOKI 350000 Вагон для контейнерів
+STR_NAME_KOKI_100		:KOKI 100 / 101 Вагон для контейнерів
+STR_NAME_KOKI_107		:KOKI 107 Вагон для контейнерів
+STR_NAME_M250_TRAILER   :T260 Причіпний вагон вантажного електропоїзда
+STR_NAME_ROADRAILER		:WA 100 Двомодальний транспорт
+
+STR_NAME_TO_1			:TO 1 Відкритий вантажний вагон
+STR_NAME_TOMU_1			:TOMU 1 Відкритий вантажний вагон
+STR_NAME_TORA_5000		:TORA 5000 Відкритий вантажний вагон
+STR_NAME_TORA_90000		:TORA 90000 Вагон для сипких вантажів
+STR_NAME_TOKI_900		:TOKI 900 Відкритий вантажний вагон
+STR_NAME_TOKI_15000		:TOKI 15000 Відкритий вантажний вагон
+STR_NAME_TOKI_25000		:TOKI 25000 Відкритий вантажний вагон
+
+STR_NAME_SE_1			:SE 1 Вагон-хопер
+STR_NAME_SEKI_1			:SEKI 1 / Otese 9500 Вагон-хопер
+STR_NAME_SEKI_1000		:SEKI 1000 Критий хопер
+STR_NAME_SEKI_3000		:SEKI 3000 / 6000 Вагон-хопер
+STR_NAME_HOKI_650		:HOKI 650 Критий хопер
+STR_NAME_HOKI_800		:HOKI 800 Вагон-хопер
+STR_NAME_HOKI_1000		:HOKI 1000 Критий хопер
+STR_NAME_HOKI_2200		:HOKI 2200 Хопер для зерна
+STR_NAME_HOKI_2500		:HOKI 2500 / 9500 Хопер із кришками
+STR_NAME_HOKI_5700		:HOKI 5700 / 7500 Критий хопер
+STR_NAME_HOKI_8300		:HOKI 8300 Хопер для зерна
+STR_NAME_HOKI_9300		:HOKI 9300 Критий хопер
+STR_NAME_HOKI_8500		:HOKI 8500 Вагон-хопер
+STR_NAME_HOKI_10000		:HOKI 10000 Вагон-хопер
+
+STR_NAME_TA_1			:TA 1 Вагон-цистерна
+STR_NAME_TASA_500		:TASA 500 / Fua 27000 Вагон-цистерна
+STR_NAME_TAMU_500		:TAMU 500 Вагон-цистерна
+STR_NAME_TAKI_100		:TAKI 100 Нафтова цистерна
+STR_NAME_TAKI_3000		:TAKI 3000 Вагон-цистерна
+STR_NAME_TASA_5700		:TASA 5700 Газова цистерна
+STR_NAME_TAKI_25000		:TAKI 25000 Газова цистерна
+STR_NAME_TAKI_5450		:TAKI 5450 Хімічна цистерна
+STR_NAME_TAKI_9900		:TAKI 9900 Паливна цистерна
+STR_NAME_TAKI_50000		:TAKI 50000 Нафтова цистерна
+STR_NAME_TAKI_64000		:TAKI 64000 Нафтова цистерна
+STR_NAME_TAKI_35000		:TAKI 35000 Вагон-цистерна
+STR_NAME_TAKI_43000		:TAKI 43000 Вагон-цистерна
+STR_NAME_TAKI_1000		:TAKI 1000 Вагон-цистерна
+
+STR_NAME_CHISA_1		:CHISA 1 Вагон-платформа
+STR_NAME_CHISA_1600		:CHISA 1600 Вагон-платформа
+STR_NAME_CHI_1000		:CHI 1000 Вагон-платформа
+STR_NAME_CHIKI_1500		:CHIKI 1500 Вагон-платформа
+STR_NAME_CHIKI_7000		:CHIKI 7000 Вагон-платформа
+
+STR_NAME_YO_1			:YO 1 Гальмівний вагон
+STR_NAME_YO_1500		:YO 1500 Гальмівний вагон
+STR_NAME_YO_5000		:YO 5000 Гальмівний вагон
+STR_NAME_YO_8000		:YO 8000 Гальмівний вагон
+STR_NAME_YO_38000		:YO 38000 Гальмівний вагон
+STR_NAME_YO_9000		:YO 9000 Гальмівний вагон
+
+##################
+#COMPANY SUFFIXES#
+##################
+
+STR_SUFFIX_JGR			:{WHITE}JGR
+STR_SUFFIX_JNR			:{WHITE}JNR
+STR_SUFFIX_JRF			:{WHITE}JR вантажні перевезення
+STR_SUFFIX_JRE			:{WHITE}JR Схід
+STR_SUFFIX_JRC			:{WHITE}JR Центр
+STR_SUFFIX_JRW			:{WHITE}JR Захід
+STR_SUFFIX_JRS			:{WHITE}JR Shikoku
+STR_SUFFIX_JRK			:{WHITE}JR Kyushu
+STR_SUFFIX_JRH			:{WHITE}JR Hokkaido
+STR_SUFFIX_JR			:{WHITE}Група JR
+
+STR_SUFFIX_AICHI		:{WHITE}Залізниця Aichi
+STR_SUFFIX_MEITETSU		:{WHITE}Meitetsu
+STR_SUFFIX_HCC			:{WHITE}Залізниця Horonai
+STR_SUFFIX_TOBU 		:{WHITE}Залізниця Tobu
+STR_SUFFIX_OIGAWA		:{WHITE}Залізниця Ōigawa
+STR_SUFFIX_SEIBU		:{WHITE}Залізниця Seibu
+STR_SUFFIX_SAKHALIN		:{WHITE}Залізниця Sakhalin
+STR_SUFFIX_SAGANO		:{WHITE}Туристична залізниця Саґано
+STR_SUFFIX_WATARASE 	:{WHITE}Watarase Keikoku
+STR_SUFFIX_KANSAI		:{WHITE}Вантажна залізниця Кансаю
+STR_SUFFIX_TARUMI       :{WHITE}Залізниця Tarumi
+STR_SUFFIX_ASAHIKAWA		:{WHITE}Nippon Express Asahikawa
+STR_SUFFIX_AKITA_RINKAI	    :{WHITE}Залізниця Akita Rinkai
+STR_SUFFIX_TOMAKOMAI		:{WHITE}Лінія розвитку порту Томакомай
+STR_SUFFIX_NAGOYA_RINKAI	:{WHITE}Залізниця Nagoya Rinkai
+STR_SUFFIX_KOSAKA		    :{WHITE}Залізниця Kosaka
+STR_SUFFIX_KAMIOKA		    :{WHITE}Залізниця Kamioka
+STR_SUFFIX_KASHIMA		    :{WHITE}Залізниця Kashima
+STR_SUFFIX_NIIGATA_RINKAI	:{WHITE}Залізниця Niigata Rinkai
+STR_SUFFIX_OHMI         	:{WHITE}Залізниця Ohmi
+STR_SUFFIX_OKAYAMA_RINKO   	:{WHITE}Залізниця Okayama Rinko
+STR_SUFFIX_HACHINOHE_RINKAI	:{WHITE}Залізниця Hachinohe Rinkai
+STR_SUFFIX_KEIYO_RINKAI 	:{WHITE}Залізниця Keiyo Rinkai
+STR_SUFFIX_SENDAI_RINKAI 	:{WHITE}Залізниця Sendai Rinkai
+STR_SUFFIX_KANAGAWA_RINKAI 	:{WHITE}Залізниця Kanagawa Rinkai
+STR_SUFFIX_MITSUBISHI   	:{WHITE}Mitsubishi Yubari
+STR_SUFFIX_FUKUSHIMA_RINKAI :{WHITE}Залізниця Fukushima Rinkai
+STR_SUFFIX_TAMOURA          :{WHITE}Портова залізниця Тамоура
+STR_SUFFIX_SUMITOMO         :{WHITE}Завод Sumitomo в Кокурі
+
+STR_SUFFIX_PRIVATE		:{WHITE}Різні приватні перевізники
+
+STR_SUFFIX_NIPPON       :{WHITE}Nippon Express
+STR_SUFFIX_TOSHIBA      :{WHITE}Toshiba Logistics
+STR_SUFFIX_YAWATA       :{WHITE}Завод Явата / Nippon Steel
+
+STR_SUFFIX_GNR          :{WHITE}Great Northern Railway
+STR_SUFFIX_NYC          :{WHITE}New York Central
+STR_SUFFIX_MILW         :{WHITE}Milwaukee Road
+STR_SUFFIX_PRR          :{WHITE}Pennsylvania Railroad
+STR_SUFFIX_MPL          :{WHITE}Missouri Pacific
+STR_SUFFIX_AMTRAK       :{WHITE}Amtrak
+
+STR_SUFFIX_GE999        :{WHITE}Galaxy Express 999
+STR_SUFFIX_NERV         :{WHITE}NERV
+
+#####################
+#NEW MODULAR STRINGS#
+#####################
+
+STR_SUFFIX_YEARDEP	:{GREEN}За роком{BLACK}
+STR_SUFFIX_RANDOM	:{GREEN}Випадково{BLACK}
+STR_SUFFIX_CC		:{GREEN}Колір компанії{BLACK}
+STR_SUFFIX_AUTOFORM	:{GREEN}Автоматичне формування складу{BLACK}
+
+STR_REFIT_YEARDEP	:{BLACK} - {GREEN}За роком{BLACK}
+STR_REFIT_CC		:{BLACK} - {GREEN}Колір компанії{BLACK}
+STR_REFIT_RANDOM	:{BLACK} - {GREEN}Випадково{BLACK}
+STR_REFIT_AUTOFORM	:{BLACK} - {GREEN}Автоматичне формування складу{BLACK}
+
+
+STR_REFIT_AUTOYEAR	:{GREEN}Випадково {BLACK} - Автоматичне оновлення
+STR_REFIT_RANDYEAR	:{GREEN}Випадково {BLACK} - За роком
+
+
+STR_REFIT_YEARFORM	:{GREEN}Автоматичне формування складу {BLACK} - За роком
+
+
+# Named Trains
+
+STR_SUFFIX_IMPERIAL      :{GOLD}"Імператорський поїзд"{BLACK}
+STR_SUFFIX_EXPRESS       :{GOLD}"Експрес"{BLACK}
+STR_SUFFIX_PARCELS       :{GOLD}"Термінові посилки"{BLACK}
+STR_SUFFIX_YUYU          :{GOLD}"Yuyu Salon Okayama"{BLACK}
+STR_SUFFIX_EUROLINER     :{GOLD}"Euroliner"{BLACK}
+STR_SUFFIX_TOKKYU        :{GOLD}"Tokkyu"{BLACK}
+STR_SUFFIX_TOKAIDO       :{GOLD}"Tokaido"{BLACK}
+STR_SUFFIX_RAINBOW       :{GOLD}"Super Express Rainbow"{BLACK}
+STR_SUFFIX_TWILIGHT      :{GOLD}"Twilight Express"{BLACK}
+STR_SUFFIX_HOKUTOSEI     :{GOLD}"Hokutosei"{BLACK}
+STR_SUFFIX_CASSIOPEIA    :{GOLD}"Cassiopeia"{BLACK}
+STR_SUFFIX_AKEBONO       :{GOLD}"Akebono Orient Saloon"{BLACK}
+STR_SUFFIX_SOUTHERNCROSS :{GOLD}"Southern Cross"{BLACK}
+STR_SUFFIX_AMERICANTRAIN :{GOLD}"American Train"{BLACK}
+STR_SUFFIX_YASURAGI      :{GOLD}"Yasuragi"{BLACK}
+STR_SUFFIX_7STARS        :{GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_SUFFIX_SALONEXP      :{GOLD}"Salon Express Tokyo"{BLACK}
+STR_SUFFIX_HYPERSALOON   :{GOLD}"Hyper Saloon"{BLACK}
+
+STR_SUFFIX_NOROKKO            :{GOLD}"Norokko"{BLACK}
+STR_SUFFIX_KUSHIRO            :{GOLD}"Kushiro"{BLACK}
+STR_SUFFIX_ROYAL_EXPRESS      :{GOLD}"Royal Express Hokkaido"{BLACK}
+
+STR_SUFFIX_ISLANDEXPRESS      :{GOLD}"Island Express"{BLACK}
+STR_SUFFIX_NOSTALGICVIEW      :{GOLD}"Nostalgic View"{BLACK}
+STR_SUFFIX_OKUIZUMO           :{GOLD}"Okuizumo Orochi"{BLACK}
+STR_SUFFIX_KINOKUNI           :{GOLD}"Kinokuni Seaside"{BLACK}
+
+STR_SUFFIX_TSUBAME           :{GOLD}"Tsubame"{BLACK}
+STR_SUFFIX_HATO              :{GOLD}"Hato"{BLACK}
+STR_SUFFIX_GINGA             :{GOLD}"Ginga"{BLACK}
+
+STR_SUFFIX_THOMAS            :{GOLD}"Thomas"{BLACK}
+STR_SUFFIX_JAMES             :{GOLD}"James"{BLACK}
+STR_SUFFIX_HIRO              :{GOLD}"Hiro"{BLACK}
+
+# Misc Suffixes
+
+STR_SUFFIX_AIRCON	     :{BLACK}(З кондиціонером)
+STR_SUFFIX_CLERESTORY    :{BLACK}(Підвищений дах із вікнами)
+STR_SUFFIX_FLATROOF      :{BLACK}(Плаский дах)
+STR_SUFFIX_ORIGINAL	:{BLACK}(Оригінальний)
+STR_SUFFIX_PROTO	:{BLACK}(Прототип)
+STR_SUFFIX_PANTOS	:{BLACK}(Нові струмоприймачі)
+STR_SUFFIX_LIGHTS	:{BLACK}(Нові фари)
+STR_SUFFIX_UPGRADE	:{BLACK}(Поліпшений)
+STR_SUFFIX_OLDSHAPE	:{BLACK}(Старий кузов)
+STR_SUFFIX_NEWSHAPE	:{BLACK}(Новий кузов)
+STR_SUFFIX_REFURB	:{BLACK}(Модернізований)
+STR_SUFFIX_SMALLDEF	:{BLACK}(Малі димовідбійники)
+STR_SUFFIX_SMOKEDEF	:{BLACK}(Димовідбійники)
+STR_SUFFIX_SEMISTREAM	:{BLACK}(Напівобтічний)
+STR_SUFFIX_STREAMLINED	:{BLACK}(Обтічний)
+STR_SUFFIX_FLIPPED  :{BLACK}(Розвернутий)
+STR_SUFFIX_NOLOGO   :{BLACK}(Без логотипа)
+STR_SUFFIX_LOGO          :{BLACK}(Логотип)
+STR_SUFFIX_LARGELOGO    :{BLACK}(Великий логотип)
+STR_SUFFIX_REDLOGO      :{BLACK}(Червоний логотип)
+STR_SUFFIX_WHITELOGO    :{BLACK}(Білий логотип)
+STR_SUFFIX_STRIPE       :{BLACK}(Смуга)
+STR_SUFFIX_WARNSTRIPE   :{BLACK}(Попереджувальні смуги)
+STR_SUFFIX_WHISKERS     :{BLACK}(«Вуса»)
+STR_SUFFIX_2TONE        :{BLACK}(Двоколірний)
+STR_SUFFIX_SEMIFIC      :{BLACK}(Частково вигаданий)
+STR_SUFFIX_FICTION      :{BLACK}(Вигаданий)
+STR_SUFFIX_PROPOSAL     :{BLACK}(Запропонований, не збудований)
+STR_SUFFIX_CONCEPT      :{BLACK}(Проєкт, не збудований)
+STR_SUFFIX_EXPERIMENT   :{BLACK}(Експериментальний)
+STR_SUFFIX_BANKER       :{BLACK}(Перебудовано на локомотив-штовхач)
+STR_SUFFIX_2WINDOW       :{BLACK}(2 вікна)
+STR_SUFFIX_3WINDOW       :{BLACK}(3 вікна)
+STR_SUFFIX_5WINDOW       :{BLACK}(5 вікон)
+
+
+STR_SUFFIX_JNR_RETRO     :{BLACK}(JNR ретро){BLACK}
+STR_SUFFIX_PANDA         :{BLACK}(Панда){BLACK}
+STR_SUFFIX_MOMOTARO      :{BLACK}(Momotaro){BLACK}
+STR_SUFFIX_KINTARO       :{BLACK}(Kintaro){BLACK}
+STR_SUFFIX_REDTHUNDER    :{BLACK}(Red Thunder){BLACK}
+STR_SUFFIX_BLUETHUNDER   :{BLACK}(Blue Thunder){BLACK}
+STR_SUFFIX_REDBEAR       :{BLACK}(Red Bear){BLACK}
+STR_SUFFIX_INVERTER      :{BLACK}(Високотехнологічний локомотив з інвертором){BLACK}
+STR_SUFFIX_HAMAMATSU     :{BLACK}(Депо Hamamatsu){BLACK}
+STR_SUFFIX_NAEBO         :{BLACK}(Депо Naebo){BLACK}
+STR_SUFFIX_CAMO          :{BLACK}(Камуфляжне фарбування){BLACK}
+STR_SUFFIX_AIME          :{BLACK}(Ai-Me){BLACK}
+
+STR_SUFFIX_FOPEN	:(Відкритий)
+STR_SUFFIX_FCOVER	:(Критий)
+
+STR_SUFFIX_LOCAL	:{BLACK}Місцевий поїзд
+STR_SUFFIX_LTDEXP	:{BLACK}Швидкий поїзд з обмеженою кількістю зупинок
+STR_SUFFIX_SLEEPER	:{BLACK}Нічний поїзд
+
+#################
+#MODULAR COLOUR SUFFIXES#
+#################
+STR_COLOUR_WHITE			:{WHITE}Білий{BLACK}
+STR_COLOUR_BLACK			:{BLACK}Чорний{BLACK}
+STR_COLOUR_GOLD 			:{GOLD}Золотий{BLACK}
+STR_COLOUR_SILVER			:{SILVER}Срібний{BLACK}
+STR_COLOUR_GREY			    :{SILVER}Сірий{BLACK}
+STR_COLOUR_LTGREEN			:{DKGREEN}Світло-зелений{BLACK}
+STR_COLOUR_GREEN			:{GREEN}Зелений{BLACK}
+STR_COLOUR_BROWN			:{BROWN}Коричневий{BLACK}
+STR_COLOUR_DKRED			:{BROWN}Темно-червоний{BLACK}
+STR_COLOUR_BLUE				:{BLUE}Синій{BLACK}
+STR_COLOUR_LTBLUE			:{LTBLUE}Блакитний{BLACK}
+STR_COLOUR_RED				:{RED}Червоний{BLACK}
+STR_COLOUR_ORANGE			:{ORANGE}Помаранчевий{BLACK}
+STR_COLOUR_PINK 			:{CREAM}Рожевий{BLACK}
+STR_COLOUR_CREAM			:{LTBROWN}Кремовий{BLACK}
+STR_COLOUR_YELLOW			:{YELLOW}Жовтий{BLACK}
+STR_COLOUR_PURPLE			:{PURPLE}Фіолетовий{BLACK}
+
+
+# ####################
+# DMT LIVERIES       #
+# ####################
+
+
+STR_REFIT_DMT_PROTO		:DMT Прототип
+STR_REFIT_DMT_SAGAWA	:Sagawa
+STR_REFIT_DMT_JRF		:JR вантажні перевезення
+STR_REFIT_DMT_YAMATO	:Yamato
+STR_REFIT_DMT_SEINO		:Seino
+STR_REFIT_DMT_FUKUYAMA	:Fukuyama
+STR_REFIT_DMT_FISH		:Рефрижератор
+STR_REFIT_DMT_NITTSU	:Nittsu
+
+# ####################
+# DESCRIPTION TEXT   #
+# ####################
+
+STR_DESC_POWER_STEAM 	:{BLACK}Тип тяги: {GOLD}Парова{}
+STR_DESC_POWER_DE 	    :{BLACK}Тип тяги: {GOLD}Дизель-електрична{}
+STR_DESC_POWER_DH    	:{BLACK}Тип тяги: {GOLD}Дизель-гідравлічна{}
+STR_DESC_POWER_HYBRID 	:{BLACK}Тип тяги: {GOLD}Гібридна дизель-електрична{}
+STR_DESC_POWER_BATT		:{BLACK}Тип тяги: {GOLD}Акумуляторна{}
+STR_DESC_POWER_AC20		:{BLACK}Тип тяги: {GOLD}Електрична - {RED} Змінний струм (20kV){}
+STR_DESC_POWER_DC15		:{BLACK}Тип тяги: {GOLD}Електрична - {BLUE} Постійний струм (1500V){}
+STR_DESC_POWER_MS20		:{BLACK}Тип тяги: {GOLD}Багатосистемна електрична - {RED} Змінний струм (20kV) {WHITE}/ {BLUE}Постійний струм (1500V){}
+STR_DESC_POWER_MS25 	:{BLACK}Тип тяги: {GOLD}Електрична - {RED} Змінний струм (20kV) {WHITE}/ {PURPLE} Змінний струм (25kV){}
+STR_DESC_POWER_NP    	:{BLACK}Тип тяги: {GOLD}Без власного приводу - {RED}Для тяги потрібен інший локомотив{}
+
+STR_DESC_NARROWGAUGE	:{BLACK}Ширина колії:{GOLD} Вузька {SILVER}(1,067mm){}
+STR_DESC_STDGAUGE	    :{BLACK}Ширина колії:{GOLD} Стандартна {SILVER}(1,435mm){}
+
+STR_DESC_WHEELS_B        :{BLACK}Осьова формула:{GOLD} B / 0-4-0{}
+STR_DESC_WHEELS_B1       :{BLACK}Осьова формула:{GOLD} B-1 / 0-4-2{}
+STR_DESC_WHEELS_1B       :{BLACK}Осьова формула:{GOLD} 1-B / 2-4-0{}
+STR_DESC_WHEELS_1B1      :{BLACK}Осьова формула:{GOLD} 1-B-1 / 2-4-2{}
+STR_DESC_WHEELS_2B       :{BLACK}Осьова формула:{GOLD} 2-B / 4-4-0{}
+STR_DESC_WHEELS_2B1      :{BLACK}Осьова формула:{GOLD} 2-B-1 / 4-4-2{}
+STR_DESC_WHEELS_C        :{BLACK}Осьова формула:{GOLD} C / 0-6-0{}
+STR_DESC_WHEELS_C1       :{BLACK}Осьова формула:{GOLD} C-1 / 0-6-2{}
+STR_DESC_WHEELS_C2       :{BLACK}Осьова формула:{GOLD} C-2 / 0-6-4{}
+STR_DESC_WHEELS_1C       :{BLACK}Осьова формула:{GOLD} 1-C / 2-6-0{}
+STR_DESC_WHEELS_1C1      :{BLACK}Осьова формула:{GOLD} 1-C-1 / 2-6-2{}
+STR_DESC_WHEELS_1C2      :{BLACK}Осьова формула:{GOLD} 1-C-2 / 2-6-4{}
+STR_DESC_WHEELS_2C       :{BLACK}Осьова формула:{GOLD} 2-C / 4-6-0{}
+STR_DESC_WHEELS_2C1      :{BLACK}Осьова формула:{GOLD} 2-C-1 / 4-6-2{}
+STR_DESC_WHEELS_2C2      :{BLACK}Осьова формула:{GOLD} 2-C-2 / 4-6-4{}
+STR_DESC_WHEELS_1D       :{BLACK}Осьова формула:{GOLD} 1-D / 2-8-0{}
+STR_DESC_WHEELS_1D1      :{BLACK}Осьова формула:{GOLD} 1-D-1 / 2-8-2{}
+STR_DESC_WHEELS_1D2      :{BLACK}Осьова формула:{GOLD} 1-D-2 / 2-8-4{}
+
+STR_DESC_WHEELS_E        :{BLACK}Осьова формула:{GOLD} E / 0-10-0{}
+STR_DESC_WHEELS_1E2      :{BLACK}Осьова формула:{GOLD} 1-E-2 / 2-10-4{}
+
+STR_DESC_WHEELS_1BB1      :{BLACK}Осьова формула:{GOLD} 1-B-B-1{}
+STR_DESC_WHEELS_BB        :{BLACK}Осьова формула:{GOLD} B-B{}
+STR_DESC_WHEELS_BBB       :{BLACK}Осьова формула:{GOLD} B-B-B{}
+STR_DESC_WHEELS_CB        :{BLACK}Осьова формула:{GOLD} C-B{}
+STR_DESC_WHEELS_CC        :{BLACK}Осьова формула:{GOLD} C-C{}
+STR_DESC_WHEELS_1CC1      :{BLACK}Осьова формула:{GOLD} 1-C-C-1{}
+STR_DESC_WHEELS_2CC1      :{BLACK}Осьова формула:{GOLD} 2-C-C-1{}
+STR_DESC_WHEELS_2CC2      :{BLACK}Осьова формула:{GOLD} 2-C-C-2{}
+STR_DESC_WHEELS_B1B       :{BLACK}Осьова формула:{GOLD} B-1-B{}
+STR_DESC_WHEELS_B2B       :{BLACK}Осьова формула:{GOLD} B-2-B{}
+STR_DESC_WHEELS_BBBB      :{BLACK}Осьова формула:{GOLD} B-B+B-B{}
+
+STR_DESC_USAGE_GP		:{BLACK}Призначення: {SILVER}Універсальне{}
+STR_DESC_USAGE_LF		:{BLACK}Призначення: {SILVER}Легкі вантажні поїзди{}
+STR_DESC_USAGE_SHG		:{BLACK}Призначення: {SILVER}Маневрові роботи / Універсальне{}
+STR_DESC_USAGE_SH		:{BLACK}Призначення: {SILVER}Маневрові роботи{}
+STR_DESC_USAGE_HF		:{BLACK}Призначення: {SILVER}Важкі вантажні поїзди{}
+STR_DESC_USAGE_P		:{BLACK}Призначення: {SILVER}Пасажирські поїзди{}
+STR_DESC_USAGE_XP		:{BLACK}Призначення: {SILVER}Екскурсійні поїзди{}
+STR_DESC_USAGE_EP		:{BLACK}Призначення: {SILVER}Швидкі пасажирські поїзди{}
+STR_DESC_USAGE_EF		:{BLACK}Призначення: {SILVER}Швидкі пасажирські поїзди / Важкі вантажні поїзди{}
+STR_DESC_USAGE_FF		:{BLACK}Призначення: {SILVER}Швидкі пасажирські поїзди / Прискорені вантажні поїзди{}
+STR_DESC_USAGE_BANK		:{BLACK}Призначення: {SILVER}Допоміжний локомотив / штовхач{}
+STR_DESC_USAGE_PLOWG	:{BLACK}Призначення: {SILVER}Снігоочищення / Універсальне{}
+STR_DESC_USAGE_PLOW		:{BLACK}Призначення: {SILVER}Снігоочищення{}
+STR_DESC_USAGE_PROTO	:{BLACK}Призначення: {SILVER}Прототип{}
+STR_DESC_USAGE_CONCEPT	:{BLACK}Призначення: {SILVER}Проєкт, не збудований{}
+STR_DESC_USAGE_FICTION	:{BLACK}Призначення: {SILVER}Вигаданий, не збудований{}
+
+STR_DESC_USAGE_PAX_LOC	:{BLACK}Призначення: {SILVER}Місцеві поїзди{}
+STR_DESC_USAGE_PAX_EXP	:{BLACK}Призначення: {SILVER}Місцеві поїзди / Швидкі поїзди{}
+STR_DESC_USAGE_PAX_SLP	:{BLACK}Призначення: {SILVER}Швидкі поїзди / Нічні поїзди{}
+STR_DESC_USAGE_PAX_LEX	:{BLACK}Призначення: {SILVER}Експрес класу люкс{}
+STR_DESC_USAGE_PAX_LUX	:{BLACK}Призначення: {SILVER}Спальний поїзд класу люкс{}
+STR_DESC_USAGE_PAX_JOY	:{BLACK}Призначення: {SILVER}Екскурсійні та чартерні поїзди класу люкс{}
+
+STR_DESC_USAGE_PAX_TOKAIDO	:{BLACK}Призначення: {SILVER}Швидкі поїзди - {GREEN}Використовуйте з EF58 нового типу в забарвленні Tokaido{}
+
+STR_DESC_USAGE_MAIL_LUG	:{BLACK}Призначення: {SILVER}Багаж / Пошта{}
+STR_DESC_USAGE_MAIL_RPO	:{BLACK}Призначення: {SILVER}Пересувне поштове відділення{}
+STR_DESC_USAGE_MAIL_EXP	:{BLACK}Призначення: {SILVER}Багаж / Пошта / Термінові вантажі{}
+STR_DESC_USAGE_MAIL_EXF	:{BLACK}Призначення: {SILVER}Пошта / Термінові вантажі{}
+STR_DESC_USAGE_MAIL_VAL	:{BLACK}Призначення: {SILVER}Цінності / Термінові вантажі{}
+
+STR_DESC_USAGE_FRT_STEL	:{BLACK}Призначення: {SILVER}Металеві вироби - Рулони, прутки та сляби{}
+STR_DESC_USAGE_FRT_HVY	:{BLACK}Призначення: {SILVER}Негабаритні важкі вантажі - Трансформатори{}
+STR_DESC_USAGE_FRT_CAR	:{BLACK}Призначення: {SILVER}Транспортні засоби - Перевезення автомобілів{}
+STR_DESC_USAGE_FRT_CARR	:{BLACK}Призначення: {SILVER}Транспортні засоби / Генеральні вантажі - Контейнери{}
+STR_DESC_USAGE_FRT_DMT	:{BLACK}Призначення: {SILVER}Термінові вантажі - Вантажні причепи{}
+
+STR_DESC_USAGE_FRT_CONT	:{BLACK}Призначення: {SILVER}Генеральні вантажі / Термінові вантажі - Контейнери{}
+STR_DESC_USAGE_FRT_BOX	:{BLACK}Призначення: {SILVER}Генеральні вантажі / Термінові вантажі{}
+STR_DESC_USAGE_FRT_FLAT	:{BLACK}Призначення: {SILVER}Генеральні вантажі / Довгомірні вантажі{}
+STR_DESC_USAGE_FRT_EXP	:{BLACK}Призначення: {SILVER}Термінові вантажі{}
+STR_DESC_USAGE_FRT_LVST	:{BLACK}Призначення: {SILVER}Худоба - {GREEN}Повільніше старіння вантажу{}
+STR_DESC_USAGE_FRT_REEF	:{BLACK}Призначення: {SILVER}Охолоджені вантажі - {GREEN}Повільніше старіння вантажу{}
+STR_DESC_USAGE_FRT_OPEN	:{BLACK}Призначення: {SILVER}Генеральні вантажі / Сипкі вантажі{}
+STR_DESC_USAGE_FRT_BULK	:{BLACK}Призначення: {SILVER}Сипкі вантажі{}
+STR_DESC_USAGE_FRT_COV	:{BLACK}Призначення: {SILVER}Порошкові сипкі вантажі{}
+
+STR_DESC_USAGE_FRT_COAL	:{BLACK}Призначення: {SILVER}Сипкі вантажі - Вугілля{}
+STR_DESC_USAGE_FRT_STON	:{BLACK}Призначення: {SILVER}Сипкі вантажі - Колійний баласт{}
+STR_DESC_USAGE_FRT_LMST	:{BLACK}Призначення: {SILVER}Сипкі вантажі - Вапняк{}
+STR_DESC_USAGE_FRT_CMNT	:{BLACK}Призначення: {SILVER}Порошкові сипкі вантажі - Цемент{}
+STR_DESC_USAGE_FRT_QLME	:{BLACK}Призначення: {SILVER}Порошкові сипкі вантажі - Негашене вапно{}
+STR_DESC_USAGE_FRT_GRAI	:{BLACK}Призначення: {SILVER}Сипкі вантажі під накриттям - Зерно{}
+STR_DESC_USAGE_FRT_COKE	:{BLACK}Призначення: {SILVER}Сипкі вантажі під накриттям - Кокс{}
+STR_DESC_USAGE_FRT_CHIP	:{BLACK}Призначення: {SILVER}Легкі сипкі вантажі - Волокна та деревна тріска{}
+
+STR_DESC_USAGE_FRT_TANK	:{BLACK}Призначення: {SILVER}Рідкі вантажі загального призначення{}
+STR_DESC_USAGE_FRT_OIL	:{BLACK}Призначення: {SILVER}Рідкі вантажі загального призначення - Паливо й нафта{}
+STR_DESC_USAGE_FRT_CHEM	:{BLACK}Призначення: {SILVER}Небезпечні рідкі вантажі - Кислота й хлор{}
+STR_DESC_USAGE_FRT_GAS	:{BLACK}Призначення: {SILVER}Газоподібні вантажі - Аміак і скраплений нафтовий газ{}
+
+STR_DESC_USAGE_FRT_T260	:{BLACK}Призначення: {SILVER}Термінові вантажі - {GREEN}Використовуйте з вантажним електропоїздом M250{}
+
+STR_DESC_BRAKE		:{BLACK}Призначення: {SILVER}Гальмівний вагон - {GREEN}Причепіть позаду повільніших вантажних вагонів для збільшення граничної швидкості{}
+
+STR_DESC_BRAKE_NA	:{BLACK}Підвищення швидкості гальмівним вагоном: {RED}Недоступно{}

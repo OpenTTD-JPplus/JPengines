@@ -7,6 +7,8 @@
 - 24 Series Twilight Express sleeper coaches, including automatic formation, lounge and generator car options, and company-colour liveries.
 - Fictional double-ended and boxcab variants of the EF55, plus new fictional liveries for the EF58, EF66 and EH10.
 - Camouflage livery for the ED54, new EH10 pantographs and a company-colour variant of the Toki open wagon.
+- Arabic, Brazilian Portuguese, French, Hindi, Indonesian, Marathi, Russian, Spanish, Urdu and Vietnamese translations.
+- Czech, Dutch, Hungarian, Polish and Ukrainian translations.
 
 ### Changed
 

@@ -1,0 +1,852 @@
+##grflangid 0x14
+
+lang: 7F
+
+STR_GRF_NAME :JP+ القاطرات والعربات {VERSION}
+STR_GRF_DESCRIPTION :{WHITE}JP{RED}+{WHITE}القاطرات والعربات{BLACK}: جزء من سلسلة {WHITE}JP{RED}+{BLACK}، المتخصصة في قاطرات وعربات الركاب والبضائع التابعة لـ JGR وJNR وJR ومشغلين خاصين مختلفين. تضم مركبات جديدة كثيرة وخيارات طلاء متعددة. {}{}{TINYFONT}الرسومات: {SILVER}Emperor Jake, Voyager One, Davo H., wicket-303, SaYa, Azusa, Erato, andythenorth وفريق JapanSet{}{BLACK}البرمجة: {SILVER}Emperor Jake{}{BLACK}{COPYRIGHT} 2024 GPLv2+.
+
+STR_PARAM_NAME_BASECOSTMODBUY	:تكاليف الشراء
+STR_PARAM_DESC_BASECOSTMODBUY	:ضبط تكاليف شراء المركبات بما يتوافق مع Japan Set
+
+STR_PARAM_NAME_BASECOSTMODRUN	:تكاليف التشغيل
+STR_PARAM_DESC_BASECOSTMODRUN	:ضبط تكاليف تشغيل المركبات بما يتوافق مع Japan Set
+
+STR_PARAM_NAME_PURCHASELOGO     :شعارات قائمة الشراء
+STR_PARAM_DESC_PURCHASELOGO     :إظهار أو إخفاء شعارات شركات السكك الحديدية في قائمة شراء المركبات
+
+STR_PARAM_VLOW		:منخفض جداً
+STR_PARAM_LOW		:منخفض
+STR_PARAM_NORMAL	:عادي
+STR_PARAM_HIGH		:مرتفع
+STR_PARAM_VHIGH		:مرتفع جداً
+
+# Steam engines
+
+STR_NAME_150	    :150
+STR_NAME_860	    :860
+STR_NAME_1070	    :1070
+STR_NAME_1800	    :1800
+STR_NAME_2100	    :2100
+STR_NAME_C11	    :C11
+STR_NAME_C12	    :C12
+STR_NAME_E10        :E10
+
+STR_NAME_5000	    :5000
+STR_NAME_7010	    :7010
+STR_NAME_7050	    :7050
+STR_NAME_5130	    :5130
+STR_NAME_5500	    :5500
+STR_NAME_B1	        :B1
+STR_NAME_7100	    :7100
+STR_NAME_7200	    :7200
+
+STR_NAME_8620	    :8620
+STR_NAME_8620_R	    :8620 معكوسة
+STR_NAME_8700	    :8700
+STR_NAME_C53        :C53
+STR_NAME_C53_S      :C53 انسيابية
+STR_NAME_C57	    :C57
+STR_NAME_C58        :C58
+STR_NAME_C58_R      :C58 معكوسة
+STR_NAME_C62        :C62
+
+STR_NAME_9600	    :9600
+STR_NAME_9600_R	    :9600 معكوسة
+STR_NAME_9700	    :9700
+STR_NAME_9750	    :9750
+STR_NAME_D50        :D50
+STR_NAME_D50_R      :D50 معكوسة
+STR_NAME_D51        :D51
+STR_NAME_D51_R      :D51 معكوسة
+STR_NAME_D52        :D52
+STR_NAME_D52_R      :D52 معكوسة
+STR_NAME_D62        :D62
+STR_NAME_D62_R      :D62 معكوسة
+
+# Diesel engines
+
+STR_NAME_DF50	    :DF50
+STR_NAME_DD11	    :DD11
+STR_NAME_DD13	    :DD13
+STR_NAME_DD13_1	    :DD13 الطراز القديم
+STR_NAME_DD13_2	    :DD13 الطراز الجديد
+STR_NAME_DD16	    :DD16
+STR_NAME_DD54	    :DD54
+STR_NAME_DE10       :DE10
+STR_NAME_DE11       :DE11
+STR_NAME_DE11_1     :DE11-0
+STR_NAME_DE11_2     :DE11-2000
+STR_NAME_DE15       :DE15
+STR_NAME_DE15_P     :DE15 وحدة إزالة الثلوج
+STR_NAME_DD51       :DD51
+STR_NAME_DF200      :DF200
+STR_NAME_DF200_1     :DF200-0
+STR_NAME_DF200_2     :DF200-100 / -200
+STR_NAME_DF200_P     :DF200-901 نموذج أولي
+STR_NAME_DF200_7     :DF200-7000 {GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_NAME_HD300      :HD300
+
+# Electric engines
+
+STR_NAME_AB10	:AB10
+STR_NAME_EB10	:EB10
+STR_NAME_ED12	:ED12
+STR_NAME_ED16	:ED16
+STR_NAME_ED17	:ED17
+STR_NAME_ED19	:ED19
+STR_NAME_ED50	:ED50
+STR_NAME_ED53	:ED53
+STR_NAME_ED54	:ED54
+STR_NAME_ED55	:ED55
+
+STR_NAME_EF10	:EF10
+STR_NAME_EF10_1	:EF10 الطراز القديم
+STR_NAME_EF10_2	:EF10 الطراز الجديد
+STR_NAME_EF13	:EF13
+STR_NAME_EF13_1	:EF13 الطراز القديم
+STR_NAME_EF13_2	:EF13 الطراز الجديد
+STR_NAME_EF15	:EF15
+STR_NAME_EF16	:EF16
+STR_NAME_EF18	:EF18
+
+STR_NAME_EF50	:EF50
+STR_NAME_EF53	:EF53
+STR_NAME_EF55	:EF55
+STR_NAME_EF55_D	:EF55 بمقصورتَي قيادة
+STR_NAME_EF55_B	:EF55 هيكل صندوقي
+STR_NAME_EF56	:EF56
+STR_NAME_EF57	:EF57
+STR_NAME_EF57_2	:EF57 نموذج أولي
+STR_NAME_EF58	:EF58
+STR_NAME_EF58_1 :EF58 الطراز الجديد
+STR_NAME_EF58_2	:EF58 الطراز القديم
+
+STR_NAME_EF59	:EF59
+STR_NAME_EF59_1	:EF59-1 قاطرة مساعدة للدفع
+STR_NAME_EF59_2	:EF59-20 قاطرة مساعدة للدفع
+
+STR_NAME_EH10	:EH10
+STR_NAME_EH10_2	:EH10 نموذج أولي
+STR_NAME_EH50	:EH50
+
+STR_NAME_ED60	:ED60
+STR_NAME_ED61	:ED61
+STR_NAME_ED62	:ED62
+STR_NAME_ED63	:ED63 تصميم تصوري
+
+STR_NAME_EF60   :EF60
+STR_NAME_EF60_0	:EF60 نموذج أولي
+STR_NAME_EF60_1	:EF60 الطراز القديم
+STR_NAME_EF60_2	:EF60 الطراز الجديد
+STR_NAME_EF62	:EF62
+STR_NAME_EF62_0	:EF62 نموذج أولي
+STR_NAME_EF63	:EF63
+STR_NAME_EF64	:EF64
+STR_NAME_EF64_1	:EF64-0
+STR_NAME_EF64_2	:EF64-1000
+
+STR_NAME_EF65   :EF65
+STR_NAME_EF65_1	:EF65-0
+STR_NAME_EF65_2	:EF65-500
+STR_NAME_EF65_3	:EF65-1000
+
+STR_NAME_EF66	:EF66
+STR_NAME_EF66_1	:EF66-0
+STR_NAME_EF66_2	:EF66-100
+STR_NAME_EF66_3	:EF66-2000 تصميم تصوري
+
+STR_NAME_EF67	:EF67
+STR_NAME_EF67_1	:EF67-0 قاطرة مساعدة للدفع
+STR_NAME_EF67_2	:EF67-100 قاطرة مساعدة للدفع
+
+STR_NAME_ED46   :ED46
+STR_NAME_EF30	:EF30
+STR_NAME_EF30_1	:EF30 نموذج أولي
+STR_NAME_EF80	:EF80
+STR_NAME_EF81	:EF81
+STR_NAME_EF81_0	:EF81-0
+STR_NAME_EF81_1	:EF81-300
+STR_NAME_EF81_2	:EF81-450
+
+STR_NAME_ED70	:ED70
+STR_NAME_ED75	:ED75
+STR_NAME_ED75_0	:ED75-0
+STR_NAME_ED75_1	:ED75-0 / -1000
+STR_NAME_ED75_2	:ED75-700
+STR_NAME_ED76	:ED76
+STR_NAME_ED76_0	:ED76-0 / -1000
+STR_NAME_ED76_1	:ED76-500
+STR_NAME_ED76_2	:ED76-550
+STR_NAME_ED79	:ED79
+STR_NAME_EF70	:EF70
+STR_NAME_EF70_1	:EF70 الطراز القديم
+STR_NAME_EF70_2	:EF70 الطراز الجديد
+STR_NAME_EF71	:EF71
+
+STR_NAME_EF200	    :EF200
+STR_NAME_EF200_P    :EF200 نموذج أولي
+STR_NAME_EF210	    :EF210
+STR_NAME_EF210_0	:EF210-0
+STR_NAME_EF210_1	:EF210-100
+STR_NAME_EF210_2	:EF210-300 قاطرة مساعدة للدفع
+STR_NAME_EH200  	:EH200
+
+STR_NAME_ED500	    :ED500
+STR_NAME_EF500	    :EF500
+STR_NAME_EF510	    :EF510
+STR_NAME_EF510_0	:EF510-0
+STR_NAME_EF510_5	:EF510-500
+STR_NAME_EF510_3	:EF510-300
+STR_NAME_EH500  	:EH500
+STR_NAME_EH500_P	:EH500 نموذج أولي
+STR_NAME_EH500_1	:EH500 الطراز القديم
+STR_NAME_EH500_2	:EH500 الطراز الجديد
+STR_NAME_EH800	    :EH800
+STR_NAME_M250	    :M250 قطار بضائع كهربائي متعدد الوحدات
+
+STR_NAME_DEKI_400	:DeKi 400
+STR_NAME_EL120		:EL120
+STR_NAME_E851	    :E851
+STR_NAME_E31	    :E31
+STR_NAME_E51	    :E51
+
+# Passenger rolling stock
+
+STR_NAME_PAX_HA4995		:HA 4995 عربة ركاب
+STR_NAME_PAX_FUKOHA7945	:FUKOHA 7945 عربة ركاب
+STR_NAME_PAX_HOHA6810	:HOHA 6810 عربة ركاب
+STR_NAME_PAX_OHA31		:OHA 31 عربة ركاب
+STR_NAME_PAX_SUHA32		:SUHA 32 عربة ركاب
+STR_NAME_PAX_OHA35		:OHA 35 عربة ركاب
+STR_NAME_PAX_SUHA43		:SUHA 43 عربة ركاب
+STR_NAME_PAX_SUHA44		:SUHA 44 {GOLD}"Tokaidō"{BLACK}
+STR_NAME_SLEEPER_10		:السلسلة 10 عربة ركاب
+STR_NAME_PASSENGER_12	:السلسلة 12 عربة ركاب
+STR_NAME_PASSENGER_24	:السلسلة 24 عربة نوم
+STR_NAME_PASSENGER_50	:السلسلة 50 عربة ركاب
+STR_NAME_PAX_50_5000	:السلسلة 50-5000 {GOLD}"Rapid Kaikyō"{BLACK}
+
+STR_NAME_TWILIGHT_24	:السلسلة 24 {GOLD}"Twilight Express"{BLACK}
+STR_NAME_PAX_26			:السلسلة E26 {GOLD}"Cassiopeia"{BLACK}
+STR_NAME_PAX_77			:السلسلة 77 {GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_NAME_JOYFUL_12		:السلسلة 12 {GOLD}"Joyful Train"{BLACK}
+
+STR_NAME_MAIL_HANI1		:HANI 1 عربة أمتعة
+STR_NAME_MAIL_KONI_8890	:KONI 8890 عربة أمتعة
+STR_NAME_MAIL_HONI_8900	:HONI 8900 عربة أمتعة
+
+# todo make consistent
+STR_NAME_MAIL_MANI_31	:MAYU 33 عربة بريد
+STR_NAME_MAIL_OYU_10	:OYU 10 عربة بريد
+STR_NAME_MAIL_15		:SUYU 15 عربة بريد
+STR_NAME_MAIL_SUYU42    :SUYU 42 عربة بريد
+STR_NAME_MAIL_SUYU_44   :SUYU 44 عربة بريد
+STR_NAME_MAIL_SUNI_41   :SUNI 41 عربة بريد
+STR_NAME_MAIL_50		:MANI 50 عربة شحن سريع
+STR_NAME_MAIL_44		:MANI 44 عربة شحن سريع
+STR_NAME_MAIL_MANI_34	:MANI 34 عربة مصفحة
+STR_NAME_MAIL_30		:MANI 30 عربة مصفحة
+
+# ################
+# CONCAT SUBSTRINGS#
+# standard, no space, operators
+# ################
+
+STR_CONCAT_2	:{STRING} {STRING}
+STR_CONCAT_3	:{STRING} {STRING} {STRING}
+STR_CONCAT_4	:{STRING} {STRING} {STRING} {STRING}
+
+STR_CONCAT_3S	:{STRING}{STRING}{STRING}
+STR_CONCAT_4S	:{STRING}{STRING}{STRING}{STRING}
+STR_CONCAT_5S	:{STRING}{STRING}{STRING}{STRING}{STRING}
+
+STR_CONCAT_1C	:{BLACK}المشغلون: {STRING}{}
+STR_CONCAT_2C	:{BLACK}المشغلون: {STRING} / {STRING}{}
+STR_CONCAT_3C	:{BLACK}المشغلون: {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_4C	:{BLACK}المشغلون: {STRING} / {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_5C	:{BLACK}المشغلون: {STRING} / {STRING} / {STRING} / {STRING} / {STRING}{}
+STR_CONCAT_6C	:{BLACK}المشغلون: {STRING} / {STRING} / {STRING} / {STRING} / {STRING} / {STRING}{}
+
+STR_CONCAT_1F	:{BLACK} - {STRING}
+STR_CONCAT_2F	:{BLACK} - {STRING}{BLACK} / {STRING}
+STR_CONCAT_3F	:{BLACK} - {STRING}{BLACK} / {STRING}{BLACK} / {STRING}
+STR_CONCAT_4F	:{BLACK} - {STRING}{BLACK} / {STRING}{BLACK} / {STRING}{BLACK} / {STRING}
+
+#################
+#PAXMAIL  REFITS#
+#################
+
+# Mail/express vans
+
+STR_REFIT_MAIL_MANI34	    :{SILVER}MANI 34{BLACK}
+STR_REFIT_MAIL_MANI35       :{SILVER}MANI 35{BLACK}
+STR_REFIT_MAIL_MANI36       :{SILVER}MANI 36{BLACK}
+STR_REFIT_MAIL_SUYU42       :{SILVER}SUYU 42{BLACK}
+STR_REFIT_MAIL_SUYU43       :{SILVER}SUYU 43{BLACK}
+
+
+STR_REFIT_MAIL_MAYU33		:{SILVER}MAYU 33{BLACK}
+STR_REFIT_MAIL_MANI31		:{SILVER}MANI 31{BLACK}
+STR_REFIT_MAIL_SUHANE31	    :{SILVER}SUHANE 31{BLACK}
+
+
+# 1870 coaches
+
+STR_REFIT_PAX_HA4995		:{SILVER}HA 4995{BLACK}
+STR_REFIT_PAX_HABU3			:{SILVER}HABU 3{BLACK}
+STR_REFIT_PAX_RO481			:{SILVER}RO 481{BLACK}
+STR_REFIT_MAIL_HANI1		:{SILVER}HANI 1{BLACK}
+
+# 1880 coaches
+
+STR_REFIT_PAX_FKI5670			:{SILVER}FUKOI 5670{BLACK}
+STR_REFIT_PAX_FKH7925			:{SILVER}FUKOHA 7925{BLACK}
+STR_REFIT_PAX_FKR5675			:{SILVER}FUKORO 5675{BLACK}
+STR_REFIT_PAX_FKH7945			:{SILVER}FUKOHA 7945{BLACK}
+STR_REFIT_PAXMAIL_FKHY8050		:{SILVER}FUKOHAYU 8050{BLACK}
+STR_REFIT_MAIL_KN8890		    :{SILVER}KONI 8890{BLACK}
+
+# 1910 coaches
+
+STR_REFIT_PAX_HOHA6810			:{SILVER}HOHA 6810{BLACK}
+STR_REFIT_PAX_HOHAFU7570		:{SILVER}HOHAFU 7570{BLACK}
+STR_REFIT_PAX_HORO5535			:{SILVER}HORO 5535{BLACK}
+STR_REFIT_PAX_HOROFU5615		:{SILVER}HOROFU 5615{BLACK}
+STR_REFIT_PAX_HOYA5100			:{SILVER}HOYA 5100{BLACK}
+STR_REFIT_PAX_INERO5135			:{SILVER}INERO 5135{BLACK}
+STR_REFIT_PAX_INAI5035			:{SILVER}INAI 5035{BLACK}
+STR_REFIT_PAX_HOSHI5065			:{SILVER}HOSHI 5065{BLACK}
+STR_REFIT_PAXMAIL_NAHANI8430	:{SILVER}NAHANI 8430{BLACK}
+STR_REFIT_MAIL_HONI8900			:{SILVER}HONI 8900{BLACK}
+STR_REFIT_MAIL_HOYUNI8725		:{SILVER}HOYUNI 8725{BLACK}
+
+#########
+#SUHA 32#
+#########
+STR_REFIT_PAX_SUHA32		:{SILVER}SUHA 32{BLACK}
+STR_REFIT_PAX_MARONE37		:{SILVER}MARONE 37{BLACK}
+STR_REFIT_PAX_SURO30		:{SILVER}SURO 30{BLACK}
+STR_REFIT_PAX_MAINE37		:{SILVER}MAINE 37{BLACK}
+STR_REFIT_PAX_SUSHI37		:{SILVER}SUSHI 37{BLACK}
+STR_REFIT_PAX_MAISHI37		:{SILVER}MAISHI 37{BLACK}
+STR_REFIT_PAX_SUHANE31		:{SILVER}SUHANE 31{BLACK}
+STR_REFIT_PAX_MAINEFU37		:{SILVER}MAINEFU 37{BLACK}
+STR_REFIT_PAX_MAIRONEFU37	:{SILVER}MAIRONEFU 37{BLACK}
+STR_REFIT_PAX_SITE37		:{SILVER}SITE 37{BLACK}
+
+#########
+#SUHA 43#
+#########
+STR_REFIT_PAX_SUHA43		:{SILVER}SUHA 43{BLACK}
+STR_REFIT_PAX_SUHAFU43		:{SILVER}SUHAFU 43{BLACK}
+STR_REFIT_PAX_SUHA44		:{SILVER}SUHA 44 {BLACK}
+STR_REFIT_PAX_SUHAFU44		:{SILVER}SUHAFU 44{BLACK}
+STR_REFIT_PAX_SURO51		:{SILVER}SURO 51{BLACK}
+STR_REFIT_PAX_SURO54		:{SILVER}SURO 54{BLACK}
+STR_REFIT_PAX_MASHI35		:{SILVER}MASHI 35{BLACK}
+STR_REFIT_PAX_MAINE40		:{SILVER}MAINE 40{BLACK}
+STR_REFIT_PAX_MARONE40		:{SILVER}MARONE 40{BLACK}
+STR_REFIT_PAX_MARONE41		:{SILVER}MARONE 41{BLACK}
+STR_REFIT_PAX_SUHANI35		:{SILVER}SUHANI 35{BLACK}
+STR_REFIT_PAX_SUYA42		:{SILVER}SUYA 42{BLACK}
+
+
+###########
+#10 SERIES#
+###########
+STR_REFIT_PAX_NR10		:{SILVER}NARO 10{BLACK}
+STR_REFIT_PAX_ORN10		:{SILVER}ORONE 10{BLACK}
+STR_REFIT_PAX_OHN17		:{SILVER}OHANE 17{BLACK}
+STR_REFIT_PAX_NRHN10	:{SILVER}NAROHANE 10{BLACK}
+STR_REFIT_PAX_NH10		:{SILVER}NAHA 10{BLACK}
+STR_REFIT_PAX_NHF10		:{SILVER}NAHAFU 10{BLACK}
+STR_REFIT_PAX_NHN10		:{SILVER}NAHANE 10{BLACK}
+STR_REFIT_PAX_OS17		:{SILVER}OSHI 17{BLACK}
+
+
+###########
+#24 SERIES#
+###########
+STR_REFIT_PAX_OHNF25	:{SILVER}OHANEFU 25{BLACK}
+STR_REFIT_PAX_OHNF24	:{SILVER}OHANEFU 24{BLACK}
+STR_REFIT_PAX_OHN25		:{SILVER}OHANE 25{BLACK}
+STR_REFIT_PAX_OHN24		:{SILVER}OHANE 24{BLACK}
+STR_REFIT_PAX_ORN25		:{SILVER}ORONE 25{BLACK}
+STR_REFIT_PAX_ORN24		:{SILVER}ORONE 24{BLACK}
+STR_REFIT_PAX_OS24		:{SILVER}OSHI 24{BLACK}
+STR_REFIT_PAX_KN24		:{SILVER}KANI 24{BLACK}
+
+################
+#CLASS SUFFIXES#
+################
+STR_SUFFIX_PAX_3CLASS			:عربة من الدرجة 3
+STR_SUFFIX_PAX_2CLASS			:عربة من الدرجة 2
+STR_SUFFIX_PAX_1CLASS			:عربة من الدرجة 1
+STR_SUFFIX_PAX_12CLASS			:عربة من الدرجة 1/2
+STR_SUFFIX_PAX_GREEN			:عربة Green (الدرجة الأولى)
+STR_SUFFIX_CONDUCTOR			:مع مقصورة رئيس القطار
+
+STR_SUFFIX_OBS_1CLASS			:عربة بانورامية من الدرجة الأولى
+
+STR_SUFFIX_DINER				:عربة مطعم
+STR_SUFFIX_DINER_1CLASS			:عربة درجة أولى ومطعم
+STR_SUFFIX_COMBINE_3CLASS		:عربة مشتركة للدرجة الثالثة والأمتعة
+STR_SUFFIX_COMFLIP_3CLASS		:عربة مشتركة للدرجة الثالثة والأمتعة، معكوسة
+
+STR_SUFFIX_SLEEPER_3CLASS		:عربة نوم من الدرجة 3
+STR_SUFFIX_SLEEPER_2CLASS		:عربة نوم من الدرجة 2
+STR_SUFFIX_SLEEPER_1CLASS		:عربة نوم من الدرجة 1
+STR_SUFFIX_SLEEPER_12CLASS		:عربة نوم من الدرجة 1/2
+STR_SUFFIX_SLEEPER_23CLASS		:عربة نوم من الدرجة 2/3
+STR_SUFFIX_SLEEPER_STANDARD		:عربة نوم عادية
+STR_SUFFIX_SLEEPER_GREEN		:عربة نوم Green
+
+STR_SUFFIX_GENERATOR			:عربة مولد
+STR_SUFFIX_LOUNGE       		:عربة صالون
+STR_SUFFIX_INSPECTION			:عربة تفتيش
+STR_SUFFIX_ARMOURED				:عربة مصفحة
+STR_SUFFIX_MAIL                 :عربة بريد
+STR_SUFFIX_LUGGAGE              :عربة أمتعة
+
+################
+#FREIGHT WAGONS#
+################
+
+STR_NAME_CAR_CARRIER	:ناقلة سيارات مستقبلية
+STR_NAME_SUPPLY_CARRIER	:عربة مسطحة قديمة للمركبات
+STR_NAME_BOXCAR			:عربة بضائع مغلقة مستقبلية
+STR_NAME_COVERED_HOPPER	:عربة قادوس مغطاة مستقبلية
+STR_NAME_OPEN_HOPPER	:عربة قادوس مستقبلية
+
+STR_NAME_COIL_CARRIER	:عربة نقل لفائف المعدن
+STR_NAME_SLAG_LADLE		:عربة بوتقة الخبث
+STR_NAME_TORPEDO		:عربة طوربيد للحديد المنصهر
+STR_NAME_SHIKI_800		:SHIKI 800 عربة نقل الأحمال فائقة الثقل
+
+STR_NAME_WA_1			:WA 1 عربة بضائع مغلقة
+STR_NAME_WAKI_1			:WAKI 1 عربة شحن سريع
+STR_NAME_WAMUFU_1		:WAMUFU 1 عربة شحن سريع مع حجرة فرامل
+STR_NAME_WAKI_1000		:WAKI 1000 عربة شحن سريع
+STR_NAME_WAMUFU_100		:WAMUFU 100 عربة شحن سريع مع حجرة فرامل
+STR_NAME_WAKI_5000		:WAKI 5000 عربة بضائع مغلقة
+STR_NAME_WAKI_8000		:WAKI 8000 عربة شحن سريع
+STR_NAME_WASAFU_8000	:WASAFU 8000 عربة شحن سريع مع حجرة فرامل
+STR_NAME_WAKI_10000		:WAKI 10000 عربة شحن سريع
+STR_NAME_WAMU_21000		:WAMU 21000 عربة بضائع مغلقة
+STR_NAME_WAFU_21000		:WAFU 21000 عربة بضائع مغلقة مع حجرة فرامل
+STR_NAME_WAMU_50000		:WAMU 50000 عربة بضائع مغلقة
+STR_NAME_WAMU_80000		:WAMU 80000 عربة بضائع مغلقة
+STR_NAME_WAMU_480000	:WAMU 480000 عربة بضائع سائبة
+STR_NAME_WAMU_580000	:WAMU 580000 عربة مغلقة معزولة حرارياً
+STR_NAME_WAMU_90000		:WAMU 90000 عربة شحن سريع
+
+STR_NAME_KA_1			:KA 1 عربة لنقل الماشية
+
+STR_NAME_RE_1			:RE 1 عربة مبردة
+STR_NAME_RE_2500		:RE 2500 عربة مبردة
+STR_NAME_REKI_1 		:REKI 1 / RESA 900 عربة مبردة
+STR_NAME_REMU_5000		:REMU 5000 عربة مبردة
+STR_NAME_RESA_10000		:RESA 10000 عربة مبردة
+STR_NAME_REMUFU_10000	:REMUFU 10000 عربة مبردة مع حجرة فرامل
+
+
+
+STR_NAME_KU_5000		:KU 5000 عربة نقل السيارات
+STR_NAME_KOKI_71		:KOKI 71 عربة ذات إطار لنقل السيارات
+STR_NAME_KOKI_5500		:KOKI 5500 عربة حاويات
+STR_NAME_KOKI_10000		:KOKI 10000 عربة حاويات
+STR_NAME_KOKIFU_10000	:KOKIFU 10000 عربة حاويات مع حجرة فرامل
+STR_NAME_KOKI_50000		:KOKI 50000 عربة حاويات
+STR_NAME_KOKIFU_50000   :KOKIFU 50000 عربة حاويات مع حجرة فرامل
+STR_NAME_KOKI_250000	:KOKI 250000 عربة حاويات
+STR_NAME_KOKI_350000	:KOKI 350000 عربة حاويات
+STR_NAME_KOKI_100		:KOKI 100 / 101 عربة حاويات
+STR_NAME_KOKI_107		:KOKI 107 عربة حاويات
+STR_NAME_M250_TRAILER   :T260 عربة مقطورة لقطار بضائع كهربائي
+STR_NAME_ROADRAILER		:WA 100 نقل ثنائي النمط
+
+STR_NAME_TO_1			:TO 1 عربة بضائع مفتوحة
+STR_NAME_TOMU_1			:TOMU 1 عربة بضائع مفتوحة
+STR_NAME_TORA_5000		:TORA 5000 عربة بضائع مفتوحة
+STR_NAME_TORA_90000		:TORA 90000 عربة بضائع سائبة
+STR_NAME_TOKI_900		:TOKI 900 عربة بضائع مفتوحة
+STR_NAME_TOKI_15000		:TOKI 15000 عربة بضائع مفتوحة
+STR_NAME_TOKI_25000		:TOKI 25000 عربة بضائع مفتوحة
+
+STR_NAME_SE_1			:SE 1 عربة قادوس
+STR_NAME_SEKI_1			:SEKI 1 / Otese 9500 عربة قادوس
+STR_NAME_SEKI_1000		:SEKI 1000 عربة قادوس مغطاة
+STR_NAME_SEKI_3000		:SEKI 3000 / 6000 عربة قادوس
+STR_NAME_HOKI_650		:HOKI 650 عربة قادوس مغطاة
+STR_NAME_HOKI_800		:HOKI 800 عربة قادوس
+STR_NAME_HOKI_1000		:HOKI 1000 عربة قادوس مغطاة
+STR_NAME_HOKI_2200		:HOKI 2200 عربة قادوس للحبوب
+STR_NAME_HOKI_2500		:HOKI 2500 / 9500 عربة قادوس بأغطية
+STR_NAME_HOKI_5700		:HOKI 5700 / 7500 عربة قادوس مغطاة
+STR_NAME_HOKI_8300		:HOKI 8300 عربة قادوس للحبوب
+STR_NAME_HOKI_9300		:HOKI 9300 عربة قادوس مغطاة
+STR_NAME_HOKI_8500		:HOKI 8500 عربة قادوس
+STR_NAME_HOKI_10000		:HOKI 10000 عربة قادوس
+
+STR_NAME_TA_1			:TA 1 عربة صهريج
+STR_NAME_TASA_500		:TASA 500 / Fua 27000 عربة صهريج
+STR_NAME_TAMU_500		:TAMU 500 عربة صهريج
+STR_NAME_TAKI_100		:TAKI 100 عربة صهريج نفط
+STR_NAME_TAKI_3000		:TAKI 3000 عربة صهريج
+STR_NAME_TASA_5700		:TASA 5700 عربة صهريج غاز
+STR_NAME_TAKI_25000		:TAKI 25000 عربة صهريج غاز
+STR_NAME_TAKI_5450		:TAKI 5450 عربة صهريج للمواد الكيميائية
+STR_NAME_TAKI_9900		:TAKI 9900 عربة صهريج وقود
+STR_NAME_TAKI_50000		:TAKI 50000 عربة صهريج نفط
+STR_NAME_TAKI_64000		:TAKI 64000 عربة صهريج نفط
+STR_NAME_TAKI_35000		:TAKI 35000 عربة صهريج
+STR_NAME_TAKI_43000		:TAKI 43000 عربة صهريج
+STR_NAME_TAKI_1000		:TAKI 1000 عربة صهريج
+
+STR_NAME_CHISA_1		:CHISA 1 عربة مسطحة
+STR_NAME_CHISA_1600		:CHISA 1600 عربة مسطحة
+STR_NAME_CHI_1000		:CHI 1000 عربة مسطحة
+STR_NAME_CHIKI_1500		:CHIKI 1500 عربة مسطحة
+STR_NAME_CHIKI_7000		:CHIKI 7000 عربة مسطحة
+
+STR_NAME_YO_1			:YO 1 عربة فرامل
+STR_NAME_YO_1500		:YO 1500 عربة فرامل
+STR_NAME_YO_5000		:YO 5000 عربة فرامل
+STR_NAME_YO_8000		:YO 8000 عربة فرامل
+STR_NAME_YO_38000		:YO 38000 عربة فرامل
+STR_NAME_YO_9000		:YO 9000 عربة فرامل
+
+##################
+#COMPANY SUFFIXES#
+##################
+
+STR_SUFFIX_JGR			:{WHITE}JGR
+STR_SUFFIX_JNR			:{WHITE}JNR
+STR_SUFFIX_JRF			:{WHITE}JR للشحن
+STR_SUFFIX_JRE			:{WHITE}JR الشرقية
+STR_SUFFIX_JRC			:{WHITE}JR الوسطى
+STR_SUFFIX_JRW			:{WHITE}JR الغربية
+STR_SUFFIX_JRS			:{WHITE}JR Shikoku
+STR_SUFFIX_JRK			:{WHITE}JR Kyushu
+STR_SUFFIX_JRH			:{WHITE}JR Hokkaido
+STR_SUFFIX_JR			:{WHITE}مجموعة JR
+
+STR_SUFFIX_AICHI		:{WHITE}سكة حديد Aichi
+STR_SUFFIX_MEITETSU		:{WHITE}Meitetsu
+STR_SUFFIX_HCC			:{WHITE}سكة حديد Horonai
+STR_SUFFIX_TOBU 		:{WHITE}سكة حديد Tobu
+STR_SUFFIX_OIGAWA		:{WHITE}سكة حديد Ōigawa
+STR_SUFFIX_SEIBU		:{WHITE}سكة حديد Seibu
+STR_SUFFIX_SAKHALIN		:{WHITE}سكة حديد Sakhalin
+STR_SUFFIX_SAGANO		:{WHITE}سكة حديد ساغانو السياحية
+STR_SUFFIX_WATARASE 	:{WHITE}Watarase Keikoku
+STR_SUFFIX_KANSAI		:{WHITE}سكة حديد كانساي للشحن
+STR_SUFFIX_TARUMI       :{WHITE}سكة حديد Tarumi
+STR_SUFFIX_ASAHIKAWA		:{WHITE}Nippon Express Asahikawa
+STR_SUFFIX_AKITA_RINKAI	    :{WHITE}سكة حديد Akita Rinkai
+STR_SUFFIX_TOMAKOMAI		:{WHITE}خط تطوير ميناء توماكوماي
+STR_SUFFIX_NAGOYA_RINKAI	:{WHITE}سكة حديد Nagoya Rinkai
+STR_SUFFIX_KOSAKA		    :{WHITE}سكة حديد Kosaka
+STR_SUFFIX_KAMIOKA		    :{WHITE}سكة حديد Kamioka
+STR_SUFFIX_KASHIMA		    :{WHITE}سكة حديد Kashima
+STR_SUFFIX_NIIGATA_RINKAI	:{WHITE}سكة حديد Niigata Rinkai
+STR_SUFFIX_OHMI         	:{WHITE}سكة حديد Ohmi
+STR_SUFFIX_OKAYAMA_RINKO   	:{WHITE}سكة حديد Okayama Rinko
+STR_SUFFIX_HACHINOHE_RINKAI	:{WHITE}سكة حديد Hachinohe Rinkai
+STR_SUFFIX_KEIYO_RINKAI 	:{WHITE}سكة حديد Keiyo Rinkai
+STR_SUFFIX_SENDAI_RINKAI 	:{WHITE}سكة حديد Sendai Rinkai
+STR_SUFFIX_KANAGAWA_RINKAI 	:{WHITE}سكة حديد Kanagawa Rinkai
+STR_SUFFIX_MITSUBISHI   	:{WHITE}Mitsubishi Yubari
+STR_SUFFIX_FUKUSHIMA_RINKAI :{WHITE}سكة حديد Fukushima Rinkai
+STR_SUFFIX_TAMOURA          :{WHITE}سكة حديد ميناء تامورا
+STR_SUFFIX_SUMITOMO         :{WHITE}مصنع سوميتومو كوكورا
+
+STR_SUFFIX_PRIVATE		:{WHITE}مشغلون خاصون مختلفون
+
+STR_SUFFIX_NIPPON       :{WHITE}Nippon Express
+STR_SUFFIX_TOSHIBA      :{WHITE}Toshiba Logistics
+STR_SUFFIX_YAWATA       :{WHITE}مصنع ياواتا للصلب / Nippon Steel
+
+STR_SUFFIX_GNR          :{WHITE}Great Northern Railway
+STR_SUFFIX_NYC          :{WHITE}New York Central
+STR_SUFFIX_MILW         :{WHITE}Milwaukee Road
+STR_SUFFIX_PRR          :{WHITE}Pennsylvania Railroad
+STR_SUFFIX_MPL          :{WHITE}Missouri Pacific
+STR_SUFFIX_AMTRAK       :{WHITE}Amtrak
+
+STR_SUFFIX_GE999        :{WHITE}Galaxy Express 999
+STR_SUFFIX_NERV         :{WHITE}NERV
+
+#####################
+#NEW MODULAR STRINGS#
+#####################
+
+STR_SUFFIX_YEARDEP	:{GREEN}حسب السنة{BLACK}
+STR_SUFFIX_RANDOM	:{GREEN}عشوائي{BLACK}
+STR_SUFFIX_CC		:{GREEN}لون الشركة{BLACK}
+STR_SUFFIX_AUTOFORM	:{GREEN}تشكيل آلي للقطار{BLACK}
+
+STR_REFIT_YEARDEP	:{BLACK} - {GREEN}حسب السنة{BLACK}
+STR_REFIT_CC		:{BLACK} - {GREEN}لون الشركة{BLACK}
+STR_REFIT_RANDOM	:{BLACK} - {GREEN}عشوائي{BLACK}
+STR_REFIT_AUTOFORM	:{BLACK} - {GREEN}تشكيل آلي للقطار{BLACK}
+
+
+STR_REFIT_AUTOYEAR	:{GREEN}عشوائي {BLACK} - تحديث آلي
+STR_REFIT_RANDYEAR	:{GREEN}عشوائي {BLACK} - حسب السنة
+
+
+STR_REFIT_YEARFORM	:{GREEN}تشكيل آلي للقطار {BLACK} - حسب السنة
+
+
+# Named Trains
+
+STR_SUFFIX_IMPERIAL      :{GOLD}"القطار الإمبراطوري"{BLACK}
+STR_SUFFIX_EXPRESS       :{GOLD}"سريع"{BLACK}
+STR_SUFFIX_PARCELS       :{GOLD}"طرود سريعة"{BLACK}
+STR_SUFFIX_YUYU          :{GOLD}"Yuyu Salon Okayama"{BLACK}
+STR_SUFFIX_EUROLINER     :{GOLD}"Euroliner"{BLACK}
+STR_SUFFIX_TOKKYU        :{GOLD}"Tokkyu"{BLACK}
+STR_SUFFIX_TOKAIDO       :{GOLD}"Tokaido"{BLACK}
+STR_SUFFIX_RAINBOW       :{GOLD}"Super Express Rainbow"{BLACK}
+STR_SUFFIX_TWILIGHT      :{GOLD}"Twilight Express"{BLACK}
+STR_SUFFIX_HOKUTOSEI     :{GOLD}"Hokutosei"{BLACK}
+STR_SUFFIX_CASSIOPEIA    :{GOLD}"Cassiopeia"{BLACK}
+STR_SUFFIX_AKEBONO       :{GOLD}"Akebono Orient Saloon"{BLACK}
+STR_SUFFIX_SOUTHERNCROSS :{GOLD}"Southern Cross"{BLACK}
+STR_SUFFIX_AMERICANTRAIN :{GOLD}"American Train"{BLACK}
+STR_SUFFIX_YASURAGI      :{GOLD}"Yasuragi"{BLACK}
+STR_SUFFIX_7STARS        :{GOLD}"Seven Stars in Kyushu"{BLACK}
+STR_SUFFIX_SALONEXP      :{GOLD}"Salon Express Tokyo"{BLACK}
+STR_SUFFIX_HYPERSALOON   :{GOLD}"Hyper Saloon"{BLACK}
+
+STR_SUFFIX_NOROKKO            :{GOLD}"Norokko"{BLACK}
+STR_SUFFIX_KUSHIRO            :{GOLD}"Kushiro"{BLACK}
+STR_SUFFIX_ROYAL_EXPRESS      :{GOLD}"Royal Express Hokkaido"{BLACK}
+
+STR_SUFFIX_ISLANDEXPRESS      :{GOLD}"Island Express"{BLACK}
+STR_SUFFIX_NOSTALGICVIEW      :{GOLD}"Nostalgic View"{BLACK}
+STR_SUFFIX_OKUIZUMO           :{GOLD}"Okuizumo Orochi"{BLACK}
+STR_SUFFIX_KINOKUNI           :{GOLD}"Kinokuni Seaside"{BLACK}
+
+STR_SUFFIX_TSUBAME           :{GOLD}"Tsubame"{BLACK}
+STR_SUFFIX_HATO              :{GOLD}"Hato"{BLACK}
+STR_SUFFIX_GINGA             :{GOLD}"Ginga"{BLACK}
+
+STR_SUFFIX_THOMAS            :{GOLD}"Thomas"{BLACK}
+STR_SUFFIX_JAMES             :{GOLD}"James"{BLACK}
+STR_SUFFIX_HIRO              :{GOLD}"Hiro"{BLACK}
+
+# Misc Suffixes
+
+STR_SUFFIX_AIRCON	     :{BLACK}(مكيف الهواء)
+STR_SUFFIX_CLERESTORY    :{BLACK}(سقف مرتفع بنوافذ)
+STR_SUFFIX_FLATROOF      :{BLACK}(سقف مسطح)
+STR_SUFFIX_ORIGINAL	:{BLACK}(أصلي)
+STR_SUFFIX_PROTO	:{BLACK}(نموذج أولي)
+STR_SUFFIX_PANTOS	:{BLACK}(ملتقطات تيار جديدة)
+STR_SUFFIX_LIGHTS	:{BLACK}(مصابيح أمامية جديدة)
+STR_SUFFIX_UPGRADE	:{BLACK}(مطوّر)
+STR_SUFFIX_OLDSHAPE	:{BLACK}(الهيكل القديم)
+STR_SUFFIX_NEWSHAPE	:{BLACK}(الهيكل الجديد)
+STR_SUFFIX_REFURB	:{BLACK}(مجدّد)
+STR_SUFFIX_SMALLDEF	:{BLACK}(حواجز دخان صغيرة)
+STR_SUFFIX_SMOKEDEF	:{BLACK}(حواجز دخان)
+STR_SUFFIX_SEMISTREAM	:{BLACK}(شبه انسيابي)
+STR_SUFFIX_STREAMLINED	:{BLACK}(انسيابية)
+STR_SUFFIX_FLIPPED  :{BLACK}(معكوس)
+STR_SUFFIX_NOLOGO   :{BLACK}(بلا شعار)
+STR_SUFFIX_LOGO          :{BLACK}(شعار)
+STR_SUFFIX_LARGELOGO    :{BLACK}(شعار كبير)
+STR_SUFFIX_REDLOGO      :{BLACK}(شعار أحمر)
+STR_SUFFIX_WHITELOGO    :{BLACK}(شعار أبيض)
+STR_SUFFIX_STRIPE       :{BLACK}(شريط)
+STR_SUFFIX_WARNSTRIPE   :{BLACK}(أشرطة تحذير)
+STR_SUFFIX_WHISKERS     :{BLACK}(خطوط شبيهة بالشوارب)
+STR_SUFFIX_2TONE        :{BLACK}(ثنائي اللون)
+STR_SUFFIX_SEMIFIC      :{BLACK}(شبه خيالي)
+STR_SUFFIX_FICTION      :{BLACK}(خيالي)
+STR_SUFFIX_PROPOSAL     :{BLACK}(مقترح، لم يُبنَ)
+STR_SUFFIX_CONCEPT      :{BLACK}(تصميم تصوري، لم يُبنَ)
+STR_SUFFIX_EXPERIMENT   :{BLACK}(تجريبي)
+STR_SUFFIX_BANKER       :{BLACK}(تحويل إلى قاطرة دفع مساعدة)
+STR_SUFFIX_2WINDOW       :{BLACK}(2 نوافذ)
+STR_SUFFIX_3WINDOW       :{BLACK}(3 نوافذ)
+STR_SUFFIX_5WINDOW       :{BLACK}(5 نوافذ)
+
+
+STR_SUFFIX_JNR_RETRO     :{BLACK}(JNR كلاسيكي){BLACK}
+STR_SUFFIX_PANDA         :{BLACK}(باندا){BLACK}
+STR_SUFFIX_MOMOTARO      :{BLACK}(Momotaro){BLACK}
+STR_SUFFIX_KINTARO       :{BLACK}(Kintaro){BLACK}
+STR_SUFFIX_REDTHUNDER    :{BLACK}(Red Thunder){BLACK}
+STR_SUFFIX_BLUETHUNDER   :{BLACK}(Blue Thunder){BLACK}
+STR_SUFFIX_REDBEAR       :{BLACK}(Red Bear){BLACK}
+STR_SUFFIX_INVERTER      :{BLACK}(قاطرة عالية التقنية بعاكس تيار){BLACK}
+STR_SUFFIX_HAMAMATSU     :{BLACK}(مستودع Hamamatsu){BLACK}
+STR_SUFFIX_NAEBO         :{BLACK}(مستودع Naebo){BLACK}
+STR_SUFFIX_CAMO          :{BLACK}(طلاء تمويه){BLACK}
+STR_SUFFIX_AIME          :{BLACK}(Ai-Me){BLACK}
+
+STR_SUFFIX_FOPEN	:(مفتوحة)
+STR_SUFFIX_FCOVER	:(مغطاة)
+
+STR_SUFFIX_LOCAL	:{BLACK}قطار محلي
+STR_SUFFIX_LTDEXP	:{BLACK}قطار سريع محدود التوقف
+STR_SUFFIX_SLEEPER	:{BLACK}قطار ليلي
+
+#################
+#MODULAR COLOUR SUFFIXES#
+#################
+STR_COLOUR_WHITE			:{WHITE}أبيض{BLACK}
+STR_COLOUR_BLACK			:{BLACK}أسود{BLACK}
+STR_COLOUR_GOLD 			:{GOLD}ذهبي{BLACK}
+STR_COLOUR_SILVER			:{SILVER}فضي{BLACK}
+STR_COLOUR_GREY			    :{SILVER}رمادي{BLACK}
+STR_COLOUR_LTGREEN			:{DKGREEN}أخضر فاتح{BLACK}
+STR_COLOUR_GREEN			:{GREEN}أخضر{BLACK}
+STR_COLOUR_BROWN			:{BROWN}بني{BLACK}
+STR_COLOUR_DKRED			:{BROWN}أحمر داكن{BLACK}
+STR_COLOUR_BLUE				:{BLUE}أزرق{BLACK}
+STR_COLOUR_LTBLUE			:{LTBLUE}أزرق فاتح{BLACK}
+STR_COLOUR_RED				:{RED}أحمر{BLACK}
+STR_COLOUR_ORANGE			:{ORANGE}برتقالي{BLACK}
+STR_COLOUR_PINK 			:{CREAM}وردي{BLACK}
+STR_COLOUR_CREAM			:{LTBROWN}كريمي{BLACK}
+STR_COLOUR_YELLOW			:{YELLOW}أصفر{BLACK}
+STR_COLOUR_PURPLE			:{PURPLE}أرجواني{BLACK}
+
+
+# ####################
+# DMT LIVERIES       #
+# ####################
+
+
+STR_REFIT_DMT_PROTO		:DMT نموذج أولي
+STR_REFIT_DMT_SAGAWA	:Sagawa
+STR_REFIT_DMT_JRF		:JR للشحن
+STR_REFIT_DMT_YAMATO	:Yamato
+STR_REFIT_DMT_SEINO		:Seino
+STR_REFIT_DMT_FUKUYAMA	:Fukuyama
+STR_REFIT_DMT_FISH		:مبردة
+STR_REFIT_DMT_NITTSU	:Nittsu
+
+# ####################
+# DESCRIPTION TEXT   #
+# ####################
+
+STR_DESC_POWER_STEAM 	:{BLACK}نوع الدفع: {GOLD}بخارية{}
+STR_DESC_POWER_DE 	    :{BLACK}نوع الدفع: {GOLD}ديزل كهربائية{}
+STR_DESC_POWER_DH    	:{BLACK}نوع الدفع: {GOLD}ديزل هيدروليكية{}
+STR_DESC_POWER_HYBRID 	:{BLACK}نوع الدفع: {GOLD}هجينة ديزل كهربائية{}
+STR_DESC_POWER_BATT		:{BLACK}نوع الدفع: {GOLD}كهربائية بالبطارية{}
+STR_DESC_POWER_AC20		:{BLACK}نوع الدفع: {GOLD}كهربائية - {RED} تيار متردد (20kV){}
+STR_DESC_POWER_DC15		:{BLACK}نوع الدفع: {GOLD}كهربائية - {BLUE} تيار مستمر (1500V){}
+STR_DESC_POWER_MS20		:{BLACK}نوع الدفع: {GOLD}كهربائية متعددة الأنظمة - {RED} تيار متردد (20kV) {WHITE}/ {BLUE}تيار مستمر (1500V){}
+STR_DESC_POWER_MS25 	:{BLACK}نوع الدفع: {GOLD}كهربائية - {RED} تيار متردد (20kV) {WHITE}/ {PURPLE} تيار متردد (25kV){}
+STR_DESC_POWER_NP    	:{BLACK}نوع الدفع: {GOLD}بلا محرك - {RED}تحتاج إلى قاطرة أخرى للدفع{}
+
+STR_DESC_NARROWGAUGE	:{BLACK}عرض السكة:{GOLD} ضيق {SILVER}(1,067mm){}
+STR_DESC_STDGAUGE	    :{BLACK}عرض السكة:{GOLD} قياسي {SILVER}(1,435mm){}
+
+STR_DESC_WHEELS_B        :{BLACK}ترتيب العجلات:{GOLD} B / 0-4-0{}
+STR_DESC_WHEELS_B1       :{BLACK}ترتيب العجلات:{GOLD} B-1 / 0-4-2{}
+STR_DESC_WHEELS_1B       :{BLACK}ترتيب العجلات:{GOLD} 1-B / 2-4-0{}
+STR_DESC_WHEELS_1B1      :{BLACK}ترتيب العجلات:{GOLD} 1-B-1 / 2-4-2{}
+STR_DESC_WHEELS_2B       :{BLACK}ترتيب العجلات:{GOLD} 2-B / 4-4-0{}
+STR_DESC_WHEELS_2B1      :{BLACK}ترتيب العجلات:{GOLD} 2-B-1 / 4-4-2{}
+STR_DESC_WHEELS_C        :{BLACK}ترتيب العجلات:{GOLD} C / 0-6-0{}
+STR_DESC_WHEELS_C1       :{BLACK}ترتيب العجلات:{GOLD} C-1 / 0-6-2{}
+STR_DESC_WHEELS_C2       :{BLACK}ترتيب العجلات:{GOLD} C-2 / 0-6-4{}
+STR_DESC_WHEELS_1C       :{BLACK}ترتيب العجلات:{GOLD} 1-C / 2-6-0{}
+STR_DESC_WHEELS_1C1      :{BLACK}ترتيب العجلات:{GOLD} 1-C-1 / 2-6-2{}
+STR_DESC_WHEELS_1C2      :{BLACK}ترتيب العجلات:{GOLD} 1-C-2 / 2-6-4{}
+STR_DESC_WHEELS_2C       :{BLACK}ترتيب العجلات:{GOLD} 2-C / 4-6-0{}
+STR_DESC_WHEELS_2C1      :{BLACK}ترتيب العجلات:{GOLD} 2-C-1 / 4-6-2{}
+STR_DESC_WHEELS_2C2      :{BLACK}ترتيب العجلات:{GOLD} 2-C-2 / 4-6-4{}
+STR_DESC_WHEELS_1D       :{BLACK}ترتيب العجلات:{GOLD} 1-D / 2-8-0{}
+STR_DESC_WHEELS_1D1      :{BLACK}ترتيب العجلات:{GOLD} 1-D-1 / 2-8-2{}
+STR_DESC_WHEELS_1D2      :{BLACK}ترتيب العجلات:{GOLD} 1-D-2 / 2-8-4{}
+
+STR_DESC_WHEELS_E        :{BLACK}ترتيب العجلات:{GOLD} E / 0-10-0{}
+STR_DESC_WHEELS_1E2      :{BLACK}ترتيب العجلات:{GOLD} 1-E-2 / 2-10-4{}
+
+STR_DESC_WHEELS_1BB1      :{BLACK}ترتيب العجلات:{GOLD} 1-B-B-1{}
+STR_DESC_WHEELS_BB        :{BLACK}ترتيب العجلات:{GOLD} B-B{}
+STR_DESC_WHEELS_BBB       :{BLACK}ترتيب العجلات:{GOLD} B-B-B{}
+STR_DESC_WHEELS_CB        :{BLACK}ترتيب العجلات:{GOLD} C-B{}
+STR_DESC_WHEELS_CC        :{BLACK}ترتيب العجلات:{GOLD} C-C{}
+STR_DESC_WHEELS_1CC1      :{BLACK}ترتيب العجلات:{GOLD} 1-C-C-1{}
+STR_DESC_WHEELS_2CC1      :{BLACK}ترتيب العجلات:{GOLD} 2-C-C-1{}
+STR_DESC_WHEELS_2CC2      :{BLACK}ترتيب العجلات:{GOLD} 2-C-C-2{}
+STR_DESC_WHEELS_B1B       :{BLACK}ترتيب العجلات:{GOLD} B-1-B{}
+STR_DESC_WHEELS_B2B       :{BLACK}ترتيب العجلات:{GOLD} B-2-B{}
+STR_DESC_WHEELS_BBBB      :{BLACK}ترتيب العجلات:{GOLD} B-B+B-B{}
+
+STR_DESC_USAGE_GP		:{BLACK}الاستخدام: {SILVER}متعدد الأغراض{}
+STR_DESC_USAGE_LF		:{BLACK}الاستخدام: {SILVER}شحن خفيف{}
+STR_DESC_USAGE_SHG		:{BLACK}الاستخدام: {SILVER}مناورة / متعدد الأغراض{}
+STR_DESC_USAGE_SH		:{BLACK}الاستخدام: {SILVER}مناورة{}
+STR_DESC_USAGE_HF		:{BLACK}الاستخدام: {SILVER}شحن ثقيل{}
+STR_DESC_USAGE_P		:{BLACK}الاستخدام: {SILVER}ركاب{}
+STR_DESC_USAGE_XP		:{BLACK}الاستخدام: {SILVER}ركاب الرحلات السياحية{}
+STR_DESC_USAGE_EP		:{BLACK}الاستخدام: {SILVER}قطارات ركاب سريعة{}
+STR_DESC_USAGE_EF		:{BLACK}الاستخدام: {SILVER}قطارات ركاب سريعة / شحن ثقيل{}
+STR_DESC_USAGE_FF		:{BLACK}الاستخدام: {SILVER}قطارات ركاب سريعة / شحن سريع{}
+STR_DESC_USAGE_BANK		:{BLACK}الاستخدام: {SILVER}قاطرة مساعدة للدفع{}
+STR_DESC_USAGE_PLOWG	:{BLACK}الاستخدام: {SILVER}إزالة الثلوج / متعدد الأغراض{}
+STR_DESC_USAGE_PLOW		:{BLACK}الاستخدام: {SILVER}إزالة الثلوج{}
+STR_DESC_USAGE_PROTO	:{BLACK}الاستخدام: {SILVER}نموذج أولي{}
+STR_DESC_USAGE_CONCEPT	:{BLACK}الاستخدام: {SILVER}تصميم تصوري، لم يُبنَ{}
+STR_DESC_USAGE_FICTION	:{BLACK}الاستخدام: {SILVER}خيالي، لم يُبنَ{}
+
+STR_DESC_USAGE_PAX_LOC	:{BLACK}الاستخدام: {SILVER}قطارات محلية{}
+STR_DESC_USAGE_PAX_EXP	:{BLACK}الاستخدام: {SILVER}قطارات محلية / قطارات سريعة{}
+STR_DESC_USAGE_PAX_SLP	:{BLACK}الاستخدام: {SILVER}قطارات سريعة / قطارات ليلية{}
+STR_DESC_USAGE_PAX_LEX	:{BLACK}الاستخدام: {SILVER}قطار سريع فاخر{}
+STR_DESC_USAGE_PAX_LUX	:{BLACK}الاستخدام: {SILVER}قطار نوم فاخر{}
+STR_DESC_USAGE_PAX_JOY	:{BLACK}الاستخدام: {SILVER}رحلات خاصة فاخرة ورحلات سياحية{}
+
+STR_DESC_USAGE_PAX_TOKAIDO	:{BLACK}الاستخدام: {SILVER}قطارات سريعة - {GREEN}تُستخدم مع EF58 من الطراز الجديد بطلاء Tokaido{}
+
+STR_DESC_USAGE_MAIL_LUG	:{BLACK}الاستخدام: {SILVER}أمتعة / بريد{}
+STR_DESC_USAGE_MAIL_RPO	:{BLACK}الاستخدام: {SILVER}مكتب بريد متنقل{}
+STR_DESC_USAGE_MAIL_EXP	:{BLACK}الاستخدام: {SILVER}أمتعة / بريد / شحن سريع{}
+STR_DESC_USAGE_MAIL_EXF	:{BLACK}الاستخدام: {SILVER}بريد / شحن سريع{}
+STR_DESC_USAGE_MAIL_VAL	:{BLACK}الاستخدام: {SILVER}مقتنيات ثمينة / شحن سريع{}
+
+STR_DESC_USAGE_FRT_STEL	:{BLACK}الاستخدام: {SILVER}منتجات معدنية - لفائف وقضبان وألواح{}
+STR_DESC_USAGE_FRT_HVY	:{BLACK}الاستخدام: {SILVER}أحمال ثقيلة كبيرة الحجم - محولات كهربائية{}
+STR_DESC_USAGE_FRT_CAR	:{BLACK}الاستخدام: {SILVER}مركبات - نقل السيارات{}
+STR_DESC_USAGE_FRT_CARR	:{BLACK}الاستخدام: {SILVER}مركبات / بضائع عامة - حاويات{}
+STR_DESC_USAGE_FRT_DMT	:{BLACK}الاستخدام: {SILVER}شحن سريع - مقطورات شاحنات{}
+
+STR_DESC_USAGE_FRT_CONT	:{BLACK}الاستخدام: {SILVER}بضائع عامة / شحن سريع - حاويات{}
+STR_DESC_USAGE_FRT_BOX	:{BLACK}الاستخدام: {SILVER}بضائع عامة / شحن سريع{}
+STR_DESC_USAGE_FRT_FLAT	:{BLACK}الاستخدام: {SILVER}بضائع عامة / بضائع طويلة{}
+STR_DESC_USAGE_FRT_EXP	:{BLACK}الاستخدام: {SILVER}شحن سريع{}
+STR_DESC_USAGE_FRT_LVST	:{BLACK}الاستخدام: {SILVER}ماشية - {GREEN}تباطؤ تقادم الحمولة{}
+STR_DESC_USAGE_FRT_REEF	:{BLACK}الاستخدام: {SILVER}بضائع مبردة - {GREEN}تباطؤ تقادم الحمولة{}
+STR_DESC_USAGE_FRT_OPEN	:{BLACK}الاستخدام: {SILVER}بضائع عامة / بضائع سائبة{}
+STR_DESC_USAGE_FRT_BULK	:{BLACK}الاستخدام: {SILVER}بضائع سائبة{}
+STR_DESC_USAGE_FRT_COV	:{BLACK}الاستخدام: {SILVER}بضائع سائبة مسحوقة{}
+
+STR_DESC_USAGE_FRT_COAL	:{BLACK}الاستخدام: {SILVER}بضائع سائبة - فحم{}
+STR_DESC_USAGE_FRT_STON	:{BLACK}الاستخدام: {SILVER}بضائع سائبة - حصى السكك الحديدية{}
+STR_DESC_USAGE_FRT_LMST	:{BLACK}الاستخدام: {SILVER}بضائع سائبة - حجر جيري{}
+STR_DESC_USAGE_FRT_CMNT	:{BLACK}الاستخدام: {SILVER}بضائع سائبة مسحوقة - أسمنت{}
+STR_DESC_USAGE_FRT_QLME	:{BLACK}الاستخدام: {SILVER}بضائع سائبة مسحوقة - جير حي{}
+STR_DESC_USAGE_FRT_GRAI	:{BLACK}الاستخدام: {SILVER}بضائع سائبة مغطاة - حبوب{}
+STR_DESC_USAGE_FRT_COKE	:{BLACK}الاستخدام: {SILVER}بضائع سائبة مغطاة - فحم الكوك{}
+STR_DESC_USAGE_FRT_CHIP	:{BLACK}الاستخدام: {SILVER}بضائع سائبة خفيفة - ألياف ورقائق خشب{}
+
+STR_DESC_USAGE_FRT_TANK	:{BLACK}الاستخدام: {SILVER}بضائع سائلة عامة{}
+STR_DESC_USAGE_FRT_OIL	:{BLACK}الاستخدام: {SILVER}بضائع سائلة عامة - وقود ونفط{}
+STR_DESC_USAGE_FRT_CHEM	:{BLACK}الاستخدام: {SILVER}بضائع سائلة خطرة - حمض وكلور{}
+STR_DESC_USAGE_FRT_GAS	:{BLACK}الاستخدام: {SILVER}بضائع غازية - أمونيا وغاز بترول مسال{}
+
+STR_DESC_USAGE_FRT_T260	:{BLACK}الاستخدام: {SILVER}شحن سريع - {GREEN}تُستخدم مع قطار البضائع الكهربائي M250{}
+
+STR_DESC_BRAKE		:{BLACK}الاستخدام: {SILVER}عربة فرامل - {GREEN}تُربط خلف عربات البضائع الأبطأ لزيادة حد السرعة{}
+
+STR_DESC_BRAKE_NA	:{BLACK}زيادة السرعة بعربة الفرامل: {RED}غير متاح{}
