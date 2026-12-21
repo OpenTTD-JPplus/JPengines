@@ -2,7 +2,7 @@ grf {
  grfid: "\4A\44\A1\E1";
  name: string(STR_GRF_NAME);
  desc: string(STR_GRF_DESCRIPTION);
- version: 202;
+ version: 203;
  min_compatible_version: 200;
  
  //params, thanks tin
@@ -92,6 +92,72 @@ cargotable {
 	NUKF, NUKW, NWST, YETI, YETY
 	}
 	
+// FRAX 1.5.0 cargo class aliases for the legacy NML bit numbers.
+// https://www.grf.farm/polar-fox/1.5.0/frax.html
+const CC_OPEN_BULK = 4;
+const CC_LIQUID_BULK = 6;
+const CC_GAS_BULK = 8;
+const CC_COVERED_BULK = 9;
+const CC_FLATBED = 10;
+const CC_POWDER_BULK = 11;
+const CC_WEIRD = 12;
+
+// Cargo refit profiles. Use one REFIT_*() in the item's property block.
+// The class masks determine general compatibility. Explicit cargo labels are
+// for specialist loads and compatibility with vanilla and pre-FRAX industry GRFs.
+// Keep default_cargo_type on the item, as different wagons can share a profile.
+
+// Ordinary passenger and mail stock
+
+
+
+
+
+// Brake vans use a dummy passenger refit for the existing livery callbacks;
+// their cargo capacity callback returns zero.
+
+// General goods, packaged freight and express vans.
+// Vanilla grain, fruit and some legacy drinks lack the usual piece-goods class.
+// Temporarily allow livestock until more appropriate vehicles are added
+
+
+
+
+// Intermodal wagons accept freight in appropriate containers, including bulk
+// and tanks. Dry containers and truck trailers have a narrower range of loads.
+
+
+// Open wagons also handle covered bulk under tarpaulins and packaged cargo.
+// Keep an option for unusual cargos while reserving known specialist loads.
+
+// Mineral hoppers accept open bulk, including cargos that allow both open and
+// covered transport. The label exclusions cover older cargo classifications.
+
+
+// Covered mineral hoppers handle dry industrial bulk and powders; the grain
+// hoppers are reserved for food-grade bulk.
+
+
+// Lightweight bulk has no dedicated FRAX class (woodchips, fibres, crops).
+
+// Flatbeds use the dedicated FRAX class. Include common pre-FRAX long products
+// and vanilla loads that were historically only marked as piece goods.
+
+// Dedicated cars whose specific loads do not have their own cargo class.
+
+
+
+
+
+
+// General tankers handle food and non-food liquids. The later oil and chemical
+// tankers exclude food-grade cargo. Legacy gases sometimes used the liquid bit.
+
+
+// Chlorine is a specific permitted chemical-tanker load, even when tagged gas.
+
+// Pressurised tankers accept gases. Some older cargo sets used the hazardous
+// bit for non-gaseous cargo, which is why a small set of exclusions is retained.
 //check ottd
 if (ttd_platform != PLATFORM_OPENTTD) {
     error(FATAL, USED_WITH, "OpenTTD");
@@ -147,7 +213,7 @@ sort(FEAT_TRAINS, [
 1005, 1106, 991, 1100, 1101, 
 
 //wagons pax
-1536, 1537, 1305, 1306, 1308, 1538, 1310, 1311, 1539, 1316, 1318, 1319, 1321, 1322, 1320, 1540, 1340, 1341, 1346, 1347, 
+1536, 1537, 1305, 1306, 1308, 1538, 1310, 1311, 1539, 1316, 1318, 1319, 1321, 1322, 1320, 1540, 1328, 1340, 1341, 1346, 1347,
 //wagons luggage/mail
 1664, 1665, 1666, 1667, 1359, 1668, 1360, 1395, 1396, 1370, 1390, 
 //wagons armoured
@@ -815,6 +881,7 @@ switch(FEAT_TRAINS, SELF, switch_piece_recolour, cargo_type_in_veh) {
 	TYRE: return recolour_piece +2;
 	STCB: return recolour_piece +2;
 	CSTI: return recolour_piece +7;
+    RBAR: return recolour_piece +7;
 	
 	TWOD: return recolour_piece +8;
 	SESP: return recolour_piece +5;
@@ -941,24 +1008,11 @@ switch(FEAT_TRAINS, SELF, switch_bulk_recolour, cargo_type_in_veh) {
     recolour_bulk; //blue
 }
 
-//new recolour switch thanks to garlic_bread
-switch(FEAT_TRAINS, SELF, switch_generic_recolour2, hasbit(cargo_classes, CC_COVERED)) {
+// Cargo class fallback for generic load recolouring.
+switch(FEAT_TRAINS, SELF, switch_generic_recolour, cargo_classes & bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_POWDER_BULK)) {
 	0: switch_piece_recolour;
-        switch_bulk_recolour;}
-
-switch(FEAT_TRAINS, SELF, switch_generic_recolour, hasbit(cargo_classes, CC_BULK)) {
-	0: switch_generic_recolour2;
-        switch_bulk_recolour;}
-
-/*
-switch(FEAT_TRAINS, SELF, switch_generic_recolour, cargo_classes) {
-	bitmask(CC_BULK): switch_bulk_recolour;
-	bitmask(CC_BULK, CC_COVERED): switch_bulk_recolour;
-
-	switch_piece_recolour;
-	
+	switch_bulk_recolour;
 }
-*/
 
 //5000
 	
@@ -2267,7 +2321,7 @@ item (FEAT_TRAINS, jgr_8700, 941) {
 	}
 
 
-item (FEAT_TRAINS, jgr_8700_rear, 839) {
+item (FEAT_TRAINS, jgr_8700_rear, 841) {
 	property {
 		sprite_id: SPRITE_ID_NEW_TRAIN;
 		track_type: TR_1067_NE;
@@ -13603,11 +13657,11 @@ spriteset(spriteset_ef70_new_purchase, "gfx/electric/ef70.png") {
 
 switch(FEAT_TRAINS, SELF, switch_ef70_new_livery, cargo_subtype) {
 	1: spriteset_ef70_new_express;
-	2: spriteset_ef70_new_rainbow;
-  3: spriteset_ef70_new_nyc;
-  4: spriteset_ef70_new_gnr;
-  5: spriteset_ef70_new_prr;
-	6: spriteset_ef70_new_cc;
+    2: spriteset_ef70_new_rainbow;
+    3: spriteset_ef70_new_nyc;
+    4: spriteset_ef70_new_gnr;
+    5: spriteset_ef70_new_prr;
+    6: spriteset_ef70_new_cc;
 	spriteset_ef70_new_red;
 }
 
@@ -13630,7 +13684,7 @@ switch(FEAT_TRAINS, SELF, switch_ef70_new_subtype_text, cargo_subtype) {
 									                  string(STR_COLOUR_WHITE)
                                     ), string(STR_SUFFIX_RAINBOW), string(STR_SUFFIX_FICTION)
                                  );
-  3: return string(STR_CONCAT_3, string(STR_SUFFIX_NYC), 
+	3: return string(STR_CONCAT_3, string(STR_SUFFIX_NYC),
                                    string(STR_CONCAT_1F, 
                                     string(STR_COLOUR_BLACK)
                                     ), string(STR_SUFFIX_FICTION)
@@ -13646,7 +13700,7 @@ switch(FEAT_TRAINS, SELF, switch_ef70_new_subtype_text, cargo_subtype) {
                                     string(STR_COLOUR_GREEN)
                                     ), string(STR_SUFFIX_FICTION)
                                  );
-  4: return string(STR_REFIT_CC);
+    6: return string(STR_REFIT_CC);
 	   return CB_RESULT_NO_TEXT;
 	}
 
@@ -18930,8 +18984,7 @@ switch(FEAT_TRAINS, SELF, switch_speedboost_1, hasbit(bitmask_consist_info, 1)) 
 	switch_speedboost_2;
 	}
 
-// "7" stands for bitmask(CC_REFRIGERATED); only in this way it worked
-switch(FEAT_TRAINS, SELF, switch_container_cargo_decay, hasbit(cargo_classes, 7)) {
+switch(FEAT_TRAINS, SELF, switch_container_cargo_decay, hasbit(cargo_classes, CC_REFRIGERATED)) {
 	1: return 1000;
 	return 185;
 	}
@@ -19004,7 +19057,10 @@ item (FEAT_TRAINS, yo_1, 1601) {
 		dual_headed: 0;
 		cargo_capacity: 1; 
 		refit_cost: 0;
-		cargo_allow_refit: [PASS];
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [PASS]; 
+    cargo_disallow_refit: [];
 		loading_speed: 1;
 		weight: 20;
 		cost_factor: 14;
@@ -19110,7 +19166,10 @@ item (FEAT_TRAINS, yo_5000, 1600) {
 		dual_headed: 0;
 		cargo_capacity: 1; 
 		refit_cost: 0;
-		cargo_allow_refit: [PASS];
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [PASS]; 
+    cargo_disallow_refit: [];
 		loading_speed: 1;
 		weight: 20;
 		cost_factor: 22;
@@ -19252,7 +19311,10 @@ item (FEAT_TRAINS, yo_8000, 1935) {
 		dual_headed: 0;
 		cargo_capacity: 1; 
 		refit_cost: 0;
-		cargo_allow_refit: [PASS];
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [PASS]; 
+    cargo_disallow_refit: [];
 //		loading_speed: 1;
 		weight: 11;
 		cost_factor: 40;
@@ -19326,7 +19388,10 @@ item (FEAT_TRAINS, yo_38000, 1603) {
 		dual_headed: 0;
 		cargo_capacity: 1; 
 		refit_cost: 0;
-		cargo_allow_refit: [PASS];
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [PASS]; 
+    cargo_disallow_refit: [];
 //		loading_speed: 1;
 		weight: 11;
 		cost_factor: 40;
@@ -19464,7 +19529,10 @@ item (FEAT_TRAINS, yo_9000, 1604) {
 		dual_headed: 0;
 		cargo_capacity: 1; 
 		refit_cost: 0;
-		cargo_allow_refit: [PASS];
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [PASS]; 
+    cargo_disallow_refit: [];
 		loading_speed: 1;
 		weight: 10;
 		cost_factor: 40;
@@ -19684,7 +19752,9 @@ item (FEAT_TRAINS, pax_1870, 1536) {
 		default_cargo_type: PASS;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 11;
 		cost_factor: 50;
 		running_cost_factor: 5;
@@ -19771,10 +19841,12 @@ item (FEAT_TRAINS, mail_1870, 1664) {
 		cargo_capacity: 36; 
 		refit_cost: 0;
 		cargo_age_period: 185;
-		default_cargo_type: PASS;
+		default_cargo_type: MAIL;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_ARMOURED); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 10;
 		cost_factor: 25;
 		running_cost_factor: 4;
@@ -20104,7 +20176,9 @@ item (FEAT_TRAINS, pax_1880, 1537) {
 		default_cargo_type: PASS;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 16;
 		cost_factor: 55;
 		running_cost_factor: 6;
@@ -20215,10 +20289,12 @@ item (FEAT_TRAINS, mail_1880, 1665) {
 		dual_headed: 0;
 		cargo_capacity: 50; 
 		refit_cost: 0;
-		default_cargo_type: PASS;
+		default_cargo_type: MAIL;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_ARMOURED); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 15;
 		cost_factor: 30;
 		running_cost_factor: 5;
@@ -20560,7 +20636,9 @@ item (FEAT_TRAINS, pax_1910_17m, 1538) {
 		default_cargo_type: PASS;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 21;
 		cost_factor: 65;
 		running_cost_factor: 8;
@@ -20668,10 +20746,12 @@ item (FEAT_TRAINS, mail_1910_17m, 1666) {
 		cargo_capacity: 75; 
 		refit_cost: 0;
 		cargo_age_period: 185;
-		default_cargo_type: PASS;
+		default_cargo_type: MAIL;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 21;
 		cost_factor: 35;
 		running_cost_factor: 6;
@@ -21074,7 +21154,9 @@ item (FEAT_TRAINS, pax_suha_32, 1539) {
 		default_cargo_type: PASS;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 28;
 		cost_factor: 76;
 		running_cost_factor: 10;
@@ -21173,10 +21255,12 @@ item (FEAT_TRAINS, mani_31, 1667) {
 		dual_headed: 0;
 		cargo_capacity: 90; 
 		refit_cost: 0;
-		default_cargo_type: PASS;
+		default_cargo_type: MAIL;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 28;
 		cost_factor: 45;
 		running_cost_factor: 8;
@@ -21922,7 +22006,9 @@ item (FEAT_TRAINS, pax_suha43, 1318) {
 		cargo_age_period: 400;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 28;
 		cost_factor: 75;
 		running_cost_factor: 9;
@@ -22259,7 +22345,9 @@ item (FEAT_TRAINS, pax_oha35, 1316) {
 		cargo_age_period: 400;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 23;
 		cost_factor: 70;
 		running_cost_factor: 8;
@@ -22504,7 +22592,9 @@ item (FEAT_TRAINS, pax_suha44, 1319) {
 		cargo_age_period: 600;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 28;
 		cost_factor: 75;
 		running_cost_factor: 9;
@@ -22714,7 +22804,9 @@ item (FEAT_TRAINS, joyful_12_series, 1321) {
 		default_cargo_type: PASS;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 26;
 		cost_factor: 77;
 		running_cost_factor: 9;
@@ -22888,7 +22980,9 @@ item (FEAT_TRAINS, pax_12_series, 1320) {
 		loading_speed: 50;
 		cargo_age_period: 240;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 26;
 		cost_factor: 76;
 		running_cost_factor: 9;
@@ -23181,7 +23275,9 @@ item (FEAT_TRAINS, pax_24_series, 1540) {
 		default_cargo_type: PASS;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		cost_factor: 82;
 		running_cost_factor: 10;
 		running_cost_base: RUNNING_COST_STEAM;
@@ -23380,7 +23476,9 @@ item (FEAT_TRAINS, pax_50_series, 1340) {
 		loading_speed: 50;
 		cargo_age_period: 160;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 24;
 		cost_factor: 72;
 		running_cost_factor: 8;
@@ -23593,7 +23691,9 @@ item (FEAT_TRAINS, pax_50_5000_series, 1341) {
 		loading_speed: 50;
 		cargo_age_period: 200;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 24;
 		cost_factor: 74;
 		running_cost_factor: 9;
@@ -23721,15 +23821,15 @@ spriteset(spriteset_pax_24twilight_cc_6, "gfx/paxmail/24series-twilight.png") { 
 }
 
 spriteset(spriteset_pax_24twilight_cc_7, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_std(1, 192)
+	template_2cc_std(180, 192)
 }
 
 spriteset(spriteset_pax_24twilight_cc_8, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_std(1, 224)
+	template_2cc_std(180, 224)
 }
 
 spriteset(spriteset_pax_24twilight_cc_gen, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_std(1, 256)
+	template_2cc_std(180, 256)
 }
 
 
@@ -23759,15 +23859,15 @@ spriteset(spriteset_pax_24twilight_cc_flip_6, "gfx/paxmail/24series-twilight.png
 }
 
 spriteset(spriteset_pax_24twilight_cc_flip_7, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_flip(1, 192)
+	template_2cc_flip(180, 192)
 }
 
 spriteset(spriteset_pax_24twilight_cc_flip_8, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_flip(1, 224)
+	template_2cc_flip(180, 224)
 }
 
 spriteset(spriteset_pax_24twilight_cc_flip_gen, "gfx/paxmail/24series-twilight.png") {
-	template_2cc_flip(1, 256)
+	template_2cc_flip(180, 256)
 }
 
 //purch
@@ -23932,22 +24032,22 @@ switch(FEAT_TRAINS, SELF, switch_pax_24twilight_subtype_text, cargo_subtype) {
 																string(STR_COLOUR_YELLOW)
                                     							), string(STR_SUFFIX_FLIPPED)
 															);
-	4: return string(STR_CONCAT_3, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_LOUNGE),
+	4: return string(STR_CONCAT_3, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_GENERATOR),
                                      						   string(STR_CONCAT_1F, 
 																string(STR_SUFFIX_CC)
                                     							)
 															);
-	5: return string(STR_CONCAT_3, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_GENERATOR),
+	5: return string(STR_CONCAT_3, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_LOUNGE),
                                      						   string(STR_CONCAT_1F, 
 																string(STR_SUFFIX_CC)
                                     							)
 															);
-	6: return string(STR_CONCAT_4, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_LOUNGE),
+	6: return string(STR_CONCAT_4, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_GENERATOR),
                                      						   string(STR_CONCAT_1F, 
 																string(STR_SUFFIX_CC)
                                     							), string(STR_SUFFIX_FLIPPED)
 															);
-	7: return string(STR_CONCAT_4, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_GENERATOR),
+	7: return string(STR_CONCAT_4, string(STR_REFIT_AUTOFORM), string(STR_SUFFIX_LOUNGE),
                                      						   string(STR_CONCAT_1F, 
 																string(STR_SUFFIX_CC)
                                     							), string(STR_SUFFIX_FLIPPED)
@@ -23973,7 +24073,9 @@ item (FEAT_TRAINS, pax_24twilight, 1328) {
 		default_cargo_type: PASS;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 29;
 		cost_factor: 83;
 		running_cost_factor: 11;
@@ -24332,7 +24434,9 @@ item (FEAT_TRAINS, pax_26series, 1346) {
 		default_cargo_type: PASS;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 29;
 		cost_factor: 83;
 		running_cost_factor: 11;
@@ -24645,7 +24749,9 @@ item (FEAT_TRAINS, pax_77series, 1347) {
 		default_cargo_type: PASS;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 29;
 		cost_factor: 83;
 		running_cost_factor: 11;
@@ -25414,7 +25520,9 @@ item (FEAT_TRAINS, pax_10series, 1322) {
 		cargo_age_period: 500;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_PASSENGERS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 28;
 		cost_factor: 80;
 		running_cost_factor: 9;
@@ -25470,7 +25578,9 @@ item (FEAT_TRAINS, mail_mani_30, 1380) {
 		default_cargo_type: MAIL;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_ARMOURED); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 29;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -25618,7 +25728,9 @@ item (FEAT_TRAINS, mail_mani34, 1357) {
 		default_cargo_type: VALU;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_ARMOURED); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 29;
 		cost_factor: 45;
 		running_cost_factor: 8;
@@ -25733,7 +25845,9 @@ item (FEAT_TRAINS, mail_mani_44, 1390) {
 		default_cargo_type: MAIL;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [TOUR];
 		weight: 24;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -25789,7 +25903,9 @@ item (FEAT_TRAINS, mail_mani_50, 1370) {
 		default_cargo_type: MAIL;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 20;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -25907,7 +26023,9 @@ item (FEAT_TRAINS, mail_oyu10, 1668) {
 		default_cargo_type: MAIL;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 20;
 		cost_factor: 45;
 		running_cost_factor: 8;
@@ -25962,7 +26080,9 @@ item (FEAT_TRAINS, mail_suyu_15, 1360) {
 		default_cargo_type: MAIL;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 20;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -26180,7 +26300,9 @@ item (FEAT_TRAINS, mail_suyu42, 1359) {
 		default_cargo_type: MAIL;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 29;
 		cost_factor: 45;
 		running_cost_factor: 8;
@@ -26284,7 +26406,9 @@ item (FEAT_TRAINS, suyu_44, 1395) {
 		default_cargo_type: MAIL;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 21;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -26357,7 +26481,9 @@ item (FEAT_TRAINS, suni_41, 1396) {
 		default_cargo_type: MAIL;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [];
 		weight: 21;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -26467,7 +26593,10 @@ property {
 	refit_cost: 0;
 	cargo_age_period: 1000;
 	speed: 65 km/h;
-	non_refittable_cargo_classes: 0;
+	refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [LVST]; 
+    cargo_disallow_refit: [];
 	cost_factor: 14;
 	running_cost_factor: 2;
 	running_cost_base: RUNNING_COST_STEAM;
@@ -26489,7 +26618,7 @@ graphics {
 
 	speed: switch_speedboost_1;
 	purchase_speed: return 60;
-	cargo_capacity: return 20;
+	cargo_capacity: return 40;
 	default: random_ka_1_livery;
 //	cargo_subtype_text: switch_ka_1_subtype_text;
 	purchase: spriteset_ka_1_jgr_purchase;
@@ -26610,9 +26739,10 @@ property {
 	cargo_capacity: 20;
 	refit_cost: 0;
 	speed: 65 km/h;
-	refittable_cargo_classes: bitmask(CC_COVERED, CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED, CC_ARMOURED); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [PASS, COAL, WOOD, IORE, CORE, AORE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SGBT, SGCN, TOUR, VEHI, KAOL];
+	refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER]; 
+    cargo_disallow_refit: [LVST, VEHI, WOOD, TOUR];
 	cost_factor: 14;
 	running_cost_factor: 2;
 	running_cost_base: RUNNING_COST_STEAM;
@@ -26717,9 +26847,10 @@ item (FEAT_TRAINS, wamu_21000, 1435) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 20;
-		refittable_cargo_classes: bitmask(CC_COVERED, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED, CC_ARMOURED); 
-		cargo_allow_refit: [GRAI, MAIZ, BEAN];
-		cargo_disallow_refit: [PASS, COAL, WOOD, IORE, CORE, AORE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SGBT, SGCN, TOUR, VEHI, KAOL];
+		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER, LVST]; 
+    cargo_disallow_refit: [VEHI, WOOD, TOUR];
 		weight: 10;
 		cost_factor: 18;
 		running_cost_factor: 3;
@@ -26771,9 +26902,10 @@ item (FEAT_TRAINS, wafu_21000, 1436) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 20;
-		refittable_cargo_classes: bitmask(CC_COVERED, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED, CC_ARMOURED); 
-		cargo_allow_refit: [GRAI, MAIZ, BEAN];
-		cargo_disallow_refit: [PASS, COAL, WOOD, IORE, CORE, AORE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SGBT, SGCN, TOUR, VEHI, KAOL];
+		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER, LVST]; 
+    cargo_disallow_refit: [VEHI, WOOD, TOUR];
 		weight: 10;
 		cost_factor: 18;
 		running_cost_factor: 8;
@@ -26909,9 +27041,10 @@ item (FEAT_TRAINS, wamu_90000, 1437) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 20;
-		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS);
-		cargo_allow_refit: [BEER, POWR, PAPR, VPTS, PPAR];
-		cargo_disallow_refit: [WOOL];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GOOD, BEER, POWR, PAPR, VPTS, PPAR]; 
+    cargo_disallow_refit: [LVST, WOOL, TOUR];
 		weight: 10;
 		cost_factor: 18;
 		running_cost_factor: 3;
@@ -27176,11 +27309,11 @@ property {
 	cargo_capacity: 50; 
 	refit_cost: 0;
 	default_cargo_type: GOOD;
-	refittable_cargo_classes: bitmask(CC_COVERED, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); 
+	refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER, LVST]; 
+    cargo_disallow_refit: [VEHI, WOOD, TOUR];
 	loading_speed: 20;
-	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-	cargo_disallow_refit: [PASS, COAL, WOOD, IORE, CORE, AORE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SGBT, SGCN, TOUR, VEHI, KAOL];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -27264,11 +27397,11 @@ property {
 	cargo_capacity: 50; 
 	refit_cost: 0;
 //	default_cargo_type: COAL;
-//	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
+	refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GRAI, WHEA, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO]; 
+    cargo_disallow_refit: [];
 	loading_speed: 20;
-	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-	cargo_disallow_refit: [COAL, IORE, CORE, PORE, CMNT];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -27321,11 +27454,11 @@ property {
 	refit_cost: 0;
 	default_cargo_type: FOOD;
 	refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [FOOD, FRUT]; 
+    cargo_disallow_refit: [];
 	loading_speed: 20;
 	cargo_age_period: 1200;
-//	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-//	cargo_disallow_refit: [COAL, IORE, CORE, PORE, CMNT];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -27461,8 +27594,10 @@ item (FEAT_TRAINS, waki_1, 1445) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 20;
-		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED, CC_ARMOURED); 
-		cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR, VEHI];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER]; 
+    cargo_disallow_refit: [LVST, VEHI, WOOD, TOUR];
 		weight: 20;
 		cost_factor: 40;
 	running_cost_factor: 5;
@@ -27541,8 +27676,10 @@ item (FEAT_TRAINS, wamufu_1, 1438) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 20;
-		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED, CC_ARMOURED); 
-		cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR, VEHI];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER]; 
+    cargo_disallow_refit: [LVST, VEHI, WOOD, TOUR];
 		weight: 20;
 		cost_factor: 40;
 		running_cost_factor: 12;
@@ -27693,7 +27830,9 @@ item (FEAT_TRAINS, waki_1000, 1450) {
 		default_cargo_type: GOOD;
 		loading_speed: 20;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS, CC_ARMOURED); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [TOUR];
 		weight: 18;
 		cost_factor: 40;
 		running_cost_factor: 5;
@@ -27771,7 +27910,9 @@ item (FEAT_TRAINS, wamufu_100, 1451) {
 		default_cargo_type: GOOD;
 		loading_speed: 20;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS, CC_ARMOURED); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [TOUR];
 		weight: 20;
 		cost_factor: 40;
 		running_cost_factor: 10;
@@ -27889,11 +28030,11 @@ property {
 	cargo_capacity: 50; 
 	refit_cost: 0;
 	default_cargo_type: GOOD;
-	refittable_cargo_classes: bitmask(CC_COVERED, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); 
+	refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER, LVST]; 
+    cargo_disallow_refit: [VEHI, WOOD, TOUR];
 	loading_speed: 20;
-	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-	cargo_disallow_refit: [PASS, COAL, WOOD, IORE, CORE, AORE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SGBT, SGCN, TOUR, KAOL];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 40;
 	running_cost_factor: 6;
@@ -27997,7 +28138,9 @@ item (FEAT_TRAINS, waki_8000, 1452) {
 		default_cargo_type: GOOD;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GOOD, BEER, POWR, PAPR, VPTS, PPAR]; 
+    cargo_disallow_refit: [LVST, WOOL, TOUR];
 		weight: 21;
 		cost_factor: 52;
 		running_cost_factor: 8;
@@ -28074,7 +28217,9 @@ item (FEAT_TRAINS, wasafu_8000, 1453) {
 		default_cargo_type: GOOD;
 		loading_speed: 50;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_EXPRESS); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GOOD, BEER, POWR, PAPR, VPTS, PPAR]; 
+    cargo_disallow_refit: [LVST, WOOL, TOUR];
 		weight: 21;
 		cost_factor: 52;
 		running_cost_factor: 12;
@@ -28173,11 +28318,11 @@ property {
 	cargo_capacity: 60; 
 	refit_cost: 0;
 	default_cargo_type: GOOD;
-	refittable_cargo_classes: bitmask(CC_COVERED, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); 
+	refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS); 
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, FRUT, BEER]; 
+    cargo_disallow_refit: [LVST, VEHI, WOOD, TOUR];
 	loading_speed: 20;
-	cargo_allow_refit: [BEER];
-	cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR];
-	non_refittable_cargo_classes: 0;
 	weight: 15;
 	cost_factor: 50;
 	running_cost_factor: 8;
@@ -28314,6 +28459,9 @@ property {
 		cargo_age_period: 720;
 		loading_speed: 20;
 		refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [FOOD, FRUT]; 
+    cargo_disallow_refit: [];
 		weight: 8;
 		cost_factor: 14;
 		running_cost_factor: 2;
@@ -28388,6 +28536,9 @@ item (FEAT_TRAINS, re_2500, 1455) {
 		cargo_age_period: 840;
 		loading_speed: 20;
 		refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [FOOD, FRUT]; 
+    cargo_disallow_refit: [];
 		weight: 10;
 		cost_factor: 18;
 		running_cost_factor: 3;
@@ -28473,6 +28624,9 @@ item (FEAT_TRAINS, reki_1, 1456) {
 		cargo_age_period: 1000;
 		loading_speed: 20;
 		refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [FOOD, FRUT]; 
+    cargo_disallow_refit: [];
 		weight: 20;
 		cost_factor: 30;
 	running_cost_factor: 5;
@@ -28538,6 +28692,9 @@ property {
 		cargo_age_period: 1200;
 		loading_speed: 20;
 		refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [FOOD, FRUT]; 
+    cargo_disallow_refit: [];
 		weight: 10;
 		cost_factor: 22;
 		running_cost_factor: 4;
@@ -28597,7 +28754,9 @@ item (FEAT_TRAINS, resa_10000, 1460) {
 		cargo_age_period: 1200;
 		loading_speed: 20;
 		refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [FOOD, FRUT]; 
+    cargo_disallow_refit: [];
 		weight: 25;
 		cost_factor: 50;
 	running_cost_factor: 8;
@@ -28650,7 +28809,9 @@ item (FEAT_TRAINS, remufu_10000, 1461) {
 		cargo_age_period: 1200;
 		loading_speed: 20;
 		refittable_cargo_classes: bitmask(CC_REFRIGERATED); 
-		non_refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [FOOD, FRUT]; 
+    cargo_disallow_refit: [];
 		weight: 25;
 		cost_factor: 50;
 		running_cost_factor: 12;
@@ -28730,10 +28891,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 40;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, GRVL, LIME, RCYC, SCMT, SLAG, SULP, SGCN, TBCO];
-	cargo_allow_refit: [GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, POTA, LYE_];
+	refittable_cargo_classes: bitmask(CC_COVERED_BULK, CC_POWDER_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: [CMNT, QLME, KAOL, ALO_, CBLK]; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SUGR, FOOD, BAKE, SGBT, SGCN, TBCO, RFPR, WOOL, WDPR, FICR, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, RUBR];
 	weight: 15;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -28804,10 +28965,10 @@ item (FEAT_TRAINS, hoki_1000, 1410) {
 		cargo_capacity: 72; 
 		refit_cost: 0;
 		loading_speed: 40;
-		refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-		non_refittable_cargo_classes: 0;
-		cargo_disallow_refit: [SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, GRVL, LIME, RCYC, SCMT, SLAG, SULP, SGCN, TBCO];
-		cargo_allow_refit: [GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, POTA, LYE_];
+		refittable_cargo_classes: bitmask(CC_COVERED_BULK, CC_POWDER_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: [CMNT, QLME, KAOL, ALO_, CBLK]; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SUGR, FOOD, BAKE, SGBT, SGCN, TBCO, RFPR, WOOL, WDPR, FICR, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, RUBR];
 		weight: 15;
 		cost_factor: 50;
 	running_cost_factor: 8;
@@ -28913,10 +29074,10 @@ property {
 	refit_cost: 0;
 	default_cargo_type: COAL;
 	loading_speed: 35;
-	refittable_cargo_classes: bitmask(CC_BULK); 
-	non_refittable_cargo_classes: bitmask(CC_COVERED); 
-//	cargo_allow_refit: [COAL, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, SULP, FRUT]; 
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, WDPR, SGCN, TBCO];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, SGCN, TBCO, FRUT, SUGR, CMNT, QLME];
 	weight: 18;
 	cost_factor: 30;
 	running_cost_factor: 5;
@@ -28993,11 +29154,11 @@ property {
 		cargo_capacity: 50; 
 		refit_cost: 0;
 		loading_speed: 40;
-//	refittable_cargo_classes: bitmask(CC_COVERED); 
+		refittable_cargo_classes: bitmask(CC_COVERED_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_NON_POTABLE); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, BEAN, OLSD, SEED, SUGR, FOOD]; 
+    cargo_disallow_refit: [CMNT, QLME, KAOL, RFPR, WOOL, SASH];
 	default_cargo_type: FOOD;
-	non_refittable_cargo_classes: 0;
-	cargo_allow_refit: [FOOD, GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, SUGR, SALT, SASH, POTA];
-	cargo_disallow_refit: [WOOL, WOOD, SGCN, TBCO];
 	weight: 17;
 	cost_factor: 40;
 	running_cost_factor: 6;
@@ -29070,8 +29231,8 @@ random_switch(FEAT_TRAINS, SELF, random_hoki_2500_cover) {
 	}
 
 
-switch(FEAT_TRAINS, SELF, switch_hoki_2500_lid_cargoclass, cargo_classes) {
-	bitmask(CC_BULK): spritegroup_hoki_2500_red_bulk;
+switch(FEAT_TRAINS, SELF, switch_hoki_2500_lid_cargoclass, hasbit(cargo_classes, CC_OPEN_BULK)) {
+	1: spritegroup_hoki_2500_red_bulk;
 	spritegroup_hoki_2500_red_cover;
 }
 
@@ -29126,9 +29287,10 @@ property {
 	loading_speed: 40;
 	cargo_capacity: 65;
 	weight: 15;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, SGBT, WDPR, FICR, WOOL, POWR, BAKE, FURN, GLAS, MPTS, PAPR, TEXT, SGCN, TBCO, SUGR];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, SUGR, BAKE, FRUT, SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, SGCN, TBCO, RFPR, RUBR];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT);
 	cost_factor: 40;
 	running_cost_factor: 6;
@@ -29191,10 +29353,10 @@ item (FEAT_TRAINS, hoki_5700, 1448) {
 		cargo_capacity: 50; 
 		refit_cost: 0;
 		loading_speed: 40;
-		refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-		non_refittable_cargo_classes: 0;
-		cargo_disallow_refit: [SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, GRVL, LIME, RCYC, SCMT, SLAG, SULP, SGCN, TBCO];
-		cargo_allow_refit: [GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, POTA, LYE_];
+		refittable_cargo_classes: bitmask(CC_COVERED_BULK, CC_POWDER_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: [CMNT, QLME, KAOL, ALO_, CBLK]; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SUGR, FOOD, BAKE, SGBT, SGCN, TBCO, RFPR, WOOL, WDPR, FICR, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, RUBR];
 		weight: 13;
 		cost_factor: 30;
 	running_cost_factor: 5;
@@ -29265,11 +29427,11 @@ property {
 	cargo_capacity: 65;
 	weight: 17;
 	length: 7;
-//	refittable_cargo_classes: bitmask(CC_COVERED); 
+	refittable_cargo_classes: bitmask(CC_COVERED_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_NON_POTABLE); 
+    cargo_allow_refit: [GRAI, WHEA, MAIZ, BEAN, OLSD, SEED, SUGR, FOOD]; 
+    cargo_disallow_refit: [CMNT, QLME, KAOL, RFPR, WOOL, SASH];
 	default_cargo_type: FOOD;
-	non_refittable_cargo_classes: 0;
-	cargo_allow_refit: [FOOD, GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, SUGR, SALT, SASH, POTA];
-	cargo_disallow_refit: [WOOL, WOOD, SGCN, TBCO];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT);
 	cost_factor: 50;
 	running_cost_factor: 8;
@@ -29330,11 +29492,11 @@ property {
 	cargo_capacity: 65;
 	weight: 17;
 	length: 7;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-	default_cargo_type: FOOD;
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, GRVL, LIME, RCYC, SCMT, SLAG, SULP, SGCN, TBCO];
-	cargo_allow_refit: [GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, POTA, LYE_];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, SUGR, BAKE, FRUT, SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, SGCN, TBCO, RFPR, RUBR];
+	default_cargo_type: COKE;
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT);
 	cost_factor: 50;
 	running_cost_factor: 8;
@@ -29436,13 +29598,14 @@ property {
 	air_drag_coefficient: 0;
 	power: 0;
 	dual_headed: 0;
-	speed: 100 km/h;
+	speed: 85 km/h;
 	loading_speed: 40;
 	cargo_capacity: 65;
 	weight: 15;
-	refittable_cargo_classes: bitmask(CC_BULK); 
-	non_refittable_cargo_classes: bitmask(CC_COVERED); 
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, WDPR, SGCN, TBCO];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, SGCN, TBCO, FRUT, SUGR, CMNT, QLME];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT);
 	cost_factor: 40;
 	running_cost_factor: 6;
@@ -29552,9 +29715,10 @@ property {
 	cargo_capacity: 65;
 	weight: 17;
 	length: 7;
-	refittable_cargo_classes: bitmask(CC_BULK); 
-	non_refittable_cargo_classes: bitmask(CC_COVERED); 
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, WDPR, SGCN, TBCO];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, SGCN, TBCO, FRUT, SUGR, CMNT, QLME];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_2CC);
 	cost_factor: 50;
 	running_cost_factor: 8;
@@ -29564,9 +29728,6 @@ property {
 	introduction_date: date(1980,1,1);
 	name: string(STR_NAME_HOKI_10000);
 	speed: 100 km/h;
-	refittable_cargo_classes: bitmask(CC_BULK); 
-	non_refittable_cargo_classes: bitmask(CC_COVERED); 
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, WDPR, SGCN, TBCO];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_2CC);
 	cost_factor: 50;
 	running_cost_factor: 8;
@@ -29698,10 +29859,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 40;
-	refittable_cargo_classes: bitmask(CC_BULK); 
-	non_refittable_cargo_classes: bitmask(CC_COVERED); 
-//	cargo_allow_refit: [COAL, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, SULP, FRUT]; 
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, WDPR, SGCN, TBCO];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, SGCN, TBCO, FRUT, SUGR, CMNT, QLME];
 	weight: 9;
 	cost_factor: 14;
 	running_cost_factor: 2;
@@ -29817,10 +29978,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 40;
-	refittable_cargo_classes: bitmask(CC_BULK); 
-	non_refittable_cargo_classes: bitmask(CC_COVERED); 
-//	cargo_allow_refit: [COAL, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, SULP, FRUT]; 
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, WDPR, SGCN, TBCO];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, SGCN, TBCO, FRUT, SUGR, CMNT, QLME];
 	weight: 13;
 	cost_factor: 18;
 		running_cost_factor: 3;
@@ -29908,10 +30069,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 40;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [SGBT, WDPR, FICR, WOOL, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, GRVL, LIME, RCYC, SCMT, SLAG, SULP, SGCN, TBCO];
-	cargo_allow_refit: [GRAI, WHEA, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, BAKE, POTA, LYE_];
+	refittable_cargo_classes: bitmask(CC_COVERED_BULK, CC_POWDER_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: [CMNT, QLME, KAOL, ALO_, CBLK]; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SUGR, FOOD, BAKE, SGBT, SGCN, TBCO, RFPR, WOOL, WDPR, FICR, POWR, FURN, GLAS, MPTS, PAPR, TEXT, COAL, IORE, CORE, RUBR];
 	weight: 15;
 	cost_factor: 18;
 		running_cost_factor: 3;
@@ -30027,10 +30188,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 40;
-	refittable_cargo_classes: bitmask(CC_BULK); 
-	non_refittable_cargo_classes: bitmask(CC_COVERED); 
-//	cargo_allow_refit: [COAL, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, SULP, FRUT]; 
-	cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, WDPR, SGCN, TBCO];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [GRAI, WHEA, BEAN, MAIZ, SEED, WDPR, WOOL, FICR, BAKE, GLAS, SGCN, TBCO, FRUT, SUGR, CMNT, QLME];
 	weight: 14;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -30200,9 +30361,9 @@ property {
 		default_cargo_type: VEHI;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, VALU, GOLD, DIAM, PAPR, FOOD, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, CTCD, BUBL, PLST, BEER, COPR, FICR, BDMT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PLAS, RCYC, WDPR, WOOL, VEHI, EOIL, JAVA]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR];
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 		running_cost_factor: 8;
@@ -31033,9 +31194,9 @@ property {
 		default_cargo_type: VEHI;
 		loading_speed: 20;
 		refittable_cargo_classes: 0; 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [VEHI, GOOD]; 
-//		cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR];
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [VEHI, GOOD]; 
+    cargo_disallow_refit: [];
 		weight: 12;
 		cost_factor: 30;
 		running_cost_factor: 5;
@@ -38912,14 +39073,32 @@ switch(FEAT_TRAINS, SELF, switch_conts_mixed_vented_flip, vehicle_is_flipped) {
 
 //final cargo select
 
-switch(FEAT_TRAINS, SELF, switch_conts_cargo_class, cargo_classes) {
-	bitmask(CC_LIQUID): switch_conts_liquid_flip;
-	bitmask(CC_REFRIGERATED): switch_conts_food_flip;
-	bitmask(CC_EXPRESS): switch_conts_general_flip;
-	bitmask(CC_BULK): switch_conts_bulk_flip;
-	bitmask(CC_POWDERIZED): switch_conts_bulk_flip;
-	bitmask(CC_PIECE_GOODS): switch_conts_mixed_open_flip;
-	switch_conts_mixed_flip;
+// Class-based fallback for cargos without a dedicated label switch.
+// Test individual class groups so that multi-class FRAX cargos use the
+// appropriate container type, with tanks and refrigeration taking priority.
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class_piece, cargo_classes & bitmask(CC_PIECE_GOODS, CC_FLATBED)) {
+	0: switch_conts_mixed_flip;
+	switch_conts_mixed_open_flip;
+}
+
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class_bulk, cargo_classes & bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_POWDER_BULK)) {
+	0: switch_conts_cargo_class_piece;
+	switch_conts_bulk_flip;
+}
+
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class_express, hasbit(cargo_classes, CC_EXPRESS)) {
+	0: switch_conts_cargo_class_bulk;
+	switch_conts_general_flip;
+}
+
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class_reefer, hasbit(cargo_classes, CC_REFRIGERATED)) {
+	0: switch_conts_cargo_class_express;
+	switch_conts_food_flip;
+}
+
+switch(FEAT_TRAINS, SELF, switch_conts_cargo_class, cargo_classes & bitmask(CC_LIQUID_BULK, CC_GAS_BULK)) {
+	0: switch_conts_cargo_class_reefer;
+	switch_conts_liquid_flip;
 }
 
 switch(FEAT_TRAINS, SELF, switch_conts_cargo_selection, cargo_type_in_veh) {
@@ -39348,9 +39527,9 @@ item (FEAT_TRAINS, dmt_middle, 1408) {
 		default_cargo_type: MAIL;
 		loading_speed: 60;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, VALU, GOLD, DIAM, PAPR, FOOD, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, CTCD, BUBL, PLST, BEER, COPR, FICR, BDMT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PLAS, RCYC, WDPR, WOOL, VEHI, EOIL, JAVA]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR, VEHI];
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 15;
 		cost_factor: 11;
 		introduction_date: date(1992,1,1);
@@ -39399,9 +39578,9 @@ item (FEAT_TRAINS, dmt, 1407) {
 		default_cargo_type: MAIL;
 		loading_speed: 40;
 		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_EXPRESS, CC_REFRIGERATED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, VALU, GOLD, DIAM, PAPR, FOOD, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, CTCD, BUBL, PLST, BEER, COPR, FICR, BDMT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PLAS, RCYC, WDPR, WOOL, VEHI, EOIL, JAVA]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, WOOD, IORE, CORE, AORE, BRCK, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, RFPR, VEHI];
+    non_refittable_cargo_classes: bitmask(CC_WEIRD); 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 15;
 		cost_factor: 100;
 	running_cost_factor: 15;
@@ -39486,10 +39665,10 @@ item (FEAT_TRAINS, koki_5500, 1412) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 30;
 	running_cost_factor: 5;
@@ -39634,10 +39813,10 @@ item (FEAT_TRAINS, koki_10000, 1413) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 	running_cost_factor: 8;
@@ -39680,10 +39859,10 @@ item (FEAT_TRAINS, kokifu_10000, 1433) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 	running_cost_factor: 12;
@@ -39841,10 +40020,10 @@ item (FEAT_TRAINS, koki_50000, 1414) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 	running_cost_factor: 8;
@@ -39887,10 +40066,10 @@ item (FEAT_TRAINS, kokifu_50000, 1434) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 	running_cost_factor: 15;
@@ -40006,10 +40185,10 @@ item (FEAT_TRAINS, koki_250000, 1415) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 	running_cost_factor: 8;
@@ -40109,10 +40288,10 @@ item (FEAT_TRAINS, koki_350000, 1416) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 	running_cost_factor: 8;
@@ -40264,10 +40443,10 @@ item (FEAT_TRAINS, koki_100, 1400) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, ALO_, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, GRVL, LIME, OLSD, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 	running_cost_factor: 8;
@@ -40364,10 +40543,10 @@ item (FEAT_TRAINS, koki_107, 1417) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 35;
-		refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_LIQUID, CC_POWDERIZED); 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [MAIL, GOOD, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, STEL, METL, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, COPR, FICR, BDMT, CERA, CMNT, DYES, ENSP, FERT, FISH, FMSP, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, VEHI, EOIL, ACID, CHLO, SLAG]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA];
+		refittable_cargo_classes: bitmask(CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_REFRIGERATED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, VEHI]; 
+    cargo_disallow_refit: [LVST, TOUR, WOOD];
 		weight: 20;
 		cost_factor: 50;
 	running_cost_factor: 8;
@@ -40573,9 +40752,9 @@ item (FEAT_TRAINS, coil_carrier, 1402) {
 		default_cargo_type: STEL;
 		loading_speed: 20;
 		refittable_cargo_classes: 0; 
-		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [STEL, METL, COPR, ALUM, ZINC, IRON, NICK, STAL, STCB, STSE, STSH, STST, STWR, COBL]; 
-		cargo_disallow_refit: [PASS, COAL, LVST, GRAI, WOOD, IORE, VALU, WHEA, GOLD, MAIZ, CORE, DIAM, AORE, BRCK, CERE, CLAY, GRVL, LIME, OLSD, POTA, SAND, SCMT, SGBT, SGCN, TOUR, JAVA, MAIL, OIL_, PAPR, FOOD, RUBR, FRUT, WATR, SUGR, TOYS, BATT, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, BEER, FICR, BDMT, CERA, CMNT, DYES, FERT, FISH, FRVG, GLAS, MILK, MNSP, PETR, PLAS, RCYC, RFPR, SULP, WDPR, WOOL, EOIL, ACID, CHLO];
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [STEL, METL, COPR, ALUM, ZINC, IRON, NICK, STAL, STCB, STSE, STSH, STST, STWR, COBL]; 
+    cargo_disallow_refit: [];
 		weight: 10;
 		cost_factor: 22;
 	running_cost_factor: 4;
@@ -41072,9 +41251,10 @@ property {
 		running_cost_factor: 3;
 		running_cost_base: RUNNING_COST_STEAM;
 	length: 5;
-	refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_NON_POURABLE, CC_OVERSIZED);
-	non_refittable_cargo_classes: 0; 
-	cargo_disallow_refit: [LVST, BEER, BOOM, FRUT, EOIL, RCYC, FERT, SCMT, CBLK, SOAP, COAT, PLAS, WSTE, SCPR, CIGR, TBCO, JAVA];
+	refittable_cargo_classes: bitmask(CC_FLATBED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [WOOD, STEL, GOOD, PAPR, METL, COPR, ALUM, ZINC, WDPR, PIPE, VEHI]; 
+    cargo_disallow_refit: [LVST, BOOM, TOUR];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {
@@ -41152,9 +41332,10 @@ property {
 	cost_factor: 6;
 	running_cost_factor: 5;
 	length: 5;
-	refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_NON_POURABLE, CC_OVERSIZED);
-	non_refittable_cargo_classes: bitmask(CC_LIQUID, CC_POWDERIZED, CC_BULK); 
-	cargo_disallow_refit: [LVST, BEER, BOOM, FRUT, EOIL, RCYC, FERT, SCMT, CBLK, SOAP, COAT, PLAS, WSTE, SCPR];
+	refittable_cargo_classes: bitmask(CC_FLATBED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [WOOD, STEL, GOOD, PAPR, METL, COPR, ALUM, ZINC, WDPR, PIPE, VEHI]; 
+    cargo_disallow_refit: [LVST, BOOM, TOUR];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {
@@ -41644,10 +41825,11 @@ property {
 	dual_headed: 0;
 	cargo_capacity: 50; 
 	refit_cost: 0;
-	refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_NON_POURABLE, CC_OVERSIZED);
-	non_refittable_cargo_classes: bitmask(CC_LIQUID, CC_POWDERIZED, CC_BULK); 
+	refittable_cargo_classes: bitmask(CC_FLATBED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [WOOD, STEL, GOOD, PAPR, METL, COPR, ALUM, ZINC, WDPR, PIPE, VEHI]; 
+    cargo_disallow_refit: [LVST, BOOM, TOUR];
 	default_cargo_type: WOOD;
-	cargo_disallow_refit: [LVST, BEER, BOOM, FRUT, EOIL, RCYC, FERT, SCMT, CBLK, SOAP, COAT, PLAS, WSTE, SCPR, CIGR, TBCO, JAVA];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	cost_factor: 30;
 	running_cost_factor: 10;
@@ -41730,9 +41912,10 @@ property {
 	running_cost_factor: 8;
 	running_cost_base: RUNNING_COST_STEAM;
 	length: 7;
-	refittable_cargo_classes: bitmask(CC_PIECE_GOODS, CC_NON_POURABLE, CC_OVERSIZED);
-	non_refittable_cargo_classes: bitmask(CC_LIQUID, CC_POWDERIZED, CC_BULK); 
-	cargo_disallow_refit: [LVST, BEER, BOOM, FRUT, EOIL, RCYC, FERT, SCMT, CBLK, SOAP, COAT, PLAS, WSTE, SCPR, CIGR, TBCO, JAVA];
+	refittable_cargo_classes: bitmask(CC_FLATBED); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [WOOD, STEL, GOOD, PAPR, METL, COPR, ALUM, ZINC, WDPR, PIPE, VEHI]; 
+    cargo_disallow_refit: [LVST, BOOM, TOUR];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {
@@ -41829,7 +42012,10 @@ item (FEAT_TRAINS, slag_ladle, 1420) {
 		default_cargo_type: SLAG;
 		loading_speed: 20;
 		cargo_age_period: 320;
-		cargo_allow_refit: [SLAG, IRON, METL]; 
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [SLAG, IRON, METL]; 
+    cargo_disallow_refit: [];
 		weight: 30;
 		cost_factor: 22;
 	running_cost_factor: 4;
@@ -41939,9 +42125,10 @@ item (FEAT_TRAINS, torpedo_car_middle, 1422) {
 		default_cargo_type: IRON;
 		loading_speed: 40;
 		cargo_age_period: 320;
-//		refittable_cargo_classes: bitmask(CC_COVERED, CC_BULK); 
-//		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [IRON, METL, CSTI]; 
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [IRON, METL, CSTI]; 
+    cargo_disallow_refit: [];
 		introduction_date: date(1920,1,1);
 		length: 6;
 		visual_effect_and_powered: (VISUAL_EFFECT_DISABLE);
@@ -41984,10 +42171,10 @@ item (FEAT_TRAINS, torpedo_car, 1421) {
 		refit_cost: 0;
 		default_cargo_type: IRON;
 		loading_speed: 20;
-//		refittable_cargo_classes: bitmask(CC_COVERED, CC_BULK); 
-//		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [IRON, METL]; 
-//		cargo_disallow_refit: [WDPR, WOOL];
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [IRON, METL, CSTI]; 
+    cargo_disallow_refit: [];
 		weight: 90;
 		cost_factor: 100;
 	running_cost_factor: 10;
@@ -42183,7 +42370,10 @@ item (FEAT_TRAINS, shiki_800_rear, 1651) {
 		introduction_date: date(1920,1,1);
 		cargo_capacity: 1; 
 		default_cargo_type: GOOD;
-		cargo_allow_refit: [GOOD, POWR, ENSP, VPTS, MPTS, SESP, URAN, NUKF, NUKW, NWST];
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, POWR, ENSP, VPTS, MPTS, SESP, URAN, NUKF, NUKW, NWST]; 
+    cargo_disallow_refit: [];
 		length: 4;
 		visual_effect_and_powered: (VISUAL_EFFECT_DISABLE);
 	}
@@ -42210,10 +42400,10 @@ item (FEAT_TRAINS, shiki_800, 1950) {
 		refit_cost: 0;
 		default_cargo_type: GOOD;
 		loading_speed: 10;
-//		refittable_cargo_classes: bitmask(CC_COVERED, CC_BULK); 
-//		non_refittable_cargo_classes: 0; 
-		cargo_allow_refit: [GOOD, POWR, ENSP, VPTS, MPTS, SESP, URAN, NUKF, NUKW, NWST]; 
-//		cargo_disallow_refit: [WDPR, WOOL];
+		refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, POWR, ENSP, VPTS, MPTS, SESP, URAN, NUKF, NUKW, NWST]; 
+    cargo_disallow_refit: [];
 		weight: 100;
 		cost_factor: 100;
 	running_cost_factor: 15;
@@ -42378,11 +42568,9 @@ random_switch (FEAT_TRAINS, SELF, random_to_1_covered) {
 
 
 
-switch(FEAT_TRAINS, SELF, switch_to_1_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): spritegroup_to_1_a_bulk;
-	bitmask(CC_BULK, CC_COVERED): random_to_1_covered;
-	bitmask(CC_COVERED): random_to_1_covered;
-	bitmask(CC_PIECE_GOODS): random_to_1_piece;
+switch(FEAT_TRAINS, SELF, switch_to_1_cargo_class, cargo_classes & bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_POWDER_BULK)) {
+	bitmask(CC_OPEN_BULK): spritegroup_to_1_a_bulk;
+	0: random_to_1_piece;
 	random_to_1_covered;
 }
 
@@ -42461,9 +42649,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 10;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_PIECE_GOODS, CC_FLATBED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, STEL, WOOD]; 
+    cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI, TOUR, NUKF, NUKW, NWST];
 	weight: 9;
 	cost_factor: 14;
 	running_cost_factor: 2;
@@ -42758,11 +42947,9 @@ random_switch (FEAT_TRAINS, SELF, random_toki_900_covered) {
 
 
 
-switch(FEAT_TRAINS, SELF, switch_toki_900_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): random_toki_900_bulk;
-	bitmask(CC_BULK, CC_COVERED): random_toki_900_covered;
-	bitmask(CC_COVERED): random_toki_900_covered;
-	bitmask(CC_PIECE_GOODS): random_toki_900_piece;
+switch(FEAT_TRAINS, SELF, switch_toki_900_cargo_class, cargo_classes & bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_POWDER_BULK)) {
+	bitmask(CC_OPEN_BULK): random_toki_900_bulk;
+	0: random_toki_900_piece;
 	random_toki_900_covered;
 }
 
@@ -42844,9 +43031,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 10;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_PIECE_GOODS, CC_FLATBED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, STEL, WOOD]; 
+    cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI, TOUR, NUKF, NUKW, NWST];
 	weight: 11;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -43151,11 +43339,9 @@ random_switch (FEAT_TRAINS, SELF, random_tomu_1_covered) {
 }
 
 
-switch(FEAT_TRAINS, SELF, switch_tomu_1_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): random_tomu_1_bulk;
-	bitmask(CC_BULK, CC_COVERED): random_tomu_1_covered;
-	bitmask(CC_COVERED): random_tomu_1_covered;
-	bitmask(CC_PIECE_GOODS): random_tomu_1_piece;
+switch(FEAT_TRAINS, SELF, switch_tomu_1_cargo_class, cargo_classes & bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_POWDER_BULK)) {
+	bitmask(CC_OPEN_BULK): random_tomu_1_bulk;
+	0: random_tomu_1_piece;
 	random_tomu_1_covered;
 }
 
@@ -43235,9 +43421,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 10;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_PIECE_GOODS, CC_FLATBED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, STEL, WOOD]; 
+    cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI, TOUR, NUKF, NUKW, NWST];
 	weight: 10;
 	cost_factor: 18;
 	running_cost_factor: 3;
@@ -43544,11 +43731,9 @@ random_switch (FEAT_TRAINS, SELF, random_tora_5000_covered) {
 
 
 
-switch(FEAT_TRAINS, SELF, switch_tora_5000_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): random_tora_5000_bulk;
-	bitmask(CC_BULK, CC_COVERED): random_tora_5000_covered;
-	bitmask(CC_COVERED): random_tora_5000_covered;
-	bitmask(CC_PIECE_GOODS): random_tora_5000_piece;
+switch(FEAT_TRAINS, SELF, switch_tora_5000_cargo_class, cargo_classes & bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_POWDER_BULK)) {
+	bitmask(CC_OPEN_BULK): random_tora_5000_bulk;
+	0: random_tora_5000_piece;
 	random_tora_5000_covered;
 }
 
@@ -43630,9 +43815,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 10;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: 0;
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_PIECE_GOODS, CC_FLATBED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, STEL, WOOD]; 
+    cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI, TOUR, NUKF, NUKW, NWST];
 	weight: 10;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -43693,9 +43879,8 @@ spritegroup spritegroup_tora_90000_covered {
 
 
 
-switch(FEAT_TRAINS, SELF, switch_tora_90000_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): spritegroup_tora_90000_bulk;
-	bitmask(CC_COVERED): spritegroup_tora_90000_covered;
+switch(FEAT_TRAINS, SELF, switch_tora_90000_cargo_class, hasbit(cargo_classes, CC_OPEN_BULK)) {
+	1: spritegroup_tora_90000_bulk;
 	spritegroup_tora_90000_covered;
 }
 
@@ -43716,10 +43901,10 @@ property {
 	refit_cost: 0;
 //	default_cargo_type: COAL;
 	loading_speed: 10;
-//	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: 0;
-	cargo_allow_refit: [GRAI, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO];
-	cargo_disallow_refit: [COAL, IORE, CORE, PORE, CMNT];
+	refittable_cargo_classes: 0; 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GRAI, WHEA, FICR, WOOD, WOOL, BEAN, SGCN, SGBT, OLSD, MAIZ, PEAT, SEED, FRUT, FRVG, TATO, WDCH, TBCO]; 
+    cargo_disallow_refit: [];
 	weight: 11;
 	cost_factor: 22;
 	running_cost_factor: 4;
@@ -43985,20 +44170,20 @@ switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_piecegoods, hasbit(cargo_classes,
 	0: switch_toki_25000_tarp_yeardep;
         random_toki_25000_supplies;}
 
-switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_covered, hasbit(cargo_classes, CC_COVERED)) {
+switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_covered, cargo_classes & bitmask(CC_COVERED_BULK, CC_POWDER_BULK)) {
 	0: switch_toki_25000_cc_piecegoods;
         random_toki_25000_bulk_tarp;}
 
-switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_bulk, hasbit(cargo_classes, CC_BULK)) {
+switch(FEAT_TRAINS, SELF, switch_toki_25000_cc_bulk, hasbit(cargo_classes, CC_OPEN_BULK)) {
 	0: switch_toki_25000_cc_covered;
         spritegroup_toki_25000_bulk;}
 
 /*
 
 switch(FEAT_TRAINS, SELF, switch_toki_25000_cargo_class, cargo_classes) {
-	bitmask(CC_BULK): spritegroup_toki_25000_bulk;
-	bitmask(CC_BULK, CC_COVERED): switch_toki_25000_tarp_yeardep;
-	bitmask(CC_COVERED): switch_toki_25000_tarp_yeardep;
+	bitmask(CC_OPEN_BULK): spritegroup_toki_25000_bulk;
+	bitmask(CC_OPEN_BULK, CC_COVERED_BULK): switch_toki_25000_tarp_yeardep;
+	bitmask(CC_COVERED_BULK): switch_toki_25000_tarp_yeardep;
 	bitmask(CC_PIECE_GOODS): random_toki_25000_conts;
 	random_toki_25000_rods_covered;
 }
@@ -44020,6 +44205,10 @@ switch(FEAT_TRAINS, SELF, switch_toki_25000_cargo_type, cargo_type_in_veh) {
 	STBR: random_toki_25000_metalmixed;
 	IRON: random_toki_25000_metalmixed;
 	CSTI: random_toki_25000_metalmixed;
+	RBAR: spritegroup_toki_25000_rods;
+	PIPE: spritegroup_toki_25000_rods;
+	STPP: spritegroup_toki_25000_rods;
+	STTB: spritegroup_toki_25000_rods;
 	
 	ENSP: random_toki_25000_supplies;
 	FMSP: random_toki_25000_supplies;
@@ -44163,9 +44352,10 @@ property {
 	cost_factor: 40;
 	running_cost_factor: 6;
 	running_cost_base: RUNNING_COST_STEAM;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: bitmask(CC_LIQUID);
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_PIECE_GOODS, CC_FLATBED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, STEL, WOOD]; 
+    cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI, TOUR, NUKF, NUKW, NWST];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {
@@ -44223,9 +44413,10 @@ property {
 	cost_factor: 30;
 	running_cost_factor: 5;
 	running_cost_base: RUNNING_COST_STEAM;
-	refittable_cargo_classes: bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS); 
-	non_refittable_cargo_classes: bitmask(CC_LIQUID);
-	cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI];
+	refittable_cargo_classes: bitmask(CC_OPEN_BULK, CC_COVERED_BULK, CC_PIECE_GOODS, CC_FLATBED, CC_WEIRD); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: [GOOD, STEL, WOOD]; 
+    cargo_disallow_refit: [BAKE, PCL_, BEER, CHSE, MEAT, OYST, EOIL, LVST, BOOM, VBOD, VEHI, TOUR, NUKF, NUKW, NWST];
 	misc_flags: bitmask(TRAIN_FLAG_AUTOREFIT, TRAIN_FLAG_SPRITE_STACK);
 	}
 graphics {
@@ -44327,7 +44518,10 @@ item (FEAT_TRAINS, ta_1, 1480) {
 		dual_headed: 0;
 		cargo_capacity: 15; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID);
+		refittable_cargo_classes: bitmask(CC_LIQUID_BULK); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [CHLO, NH3_, N7__, O2__, H2__, C2H4, C3H6];
 		loading_speed: 30;
 		weight: 8;
 		cost_factor: 14;
@@ -44487,7 +44681,10 @@ item (FEAT_TRAINS, tasa_500, 1481) {
 		dual_headed: 0;
 		cargo_capacity: 25; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID);
+		refittable_cargo_classes: bitmask(CC_LIQUID_BULK); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [CHLO, NH3_, N7__, O2__, H2__, C2H4, C3H6];
 		loading_speed: 30;
 		weight: 11;
 		cost_factor: 18;
@@ -44661,9 +44858,10 @@ property {
 		dual_headed: 0;
 		cargo_capacity: 25; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID, CC_HAZARDOUS);
-		non_refittable_cargo_classes: bitmask (CC_POTABLE);
-		cargo_disallow_refit: [OIL_, PETR, FUEL, EOIL, CHLO, SULP, KAOL, RUBR];
+		refittable_cargo_classes: bitmask(CC_GAS_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: [NH3_, CHLO, N7__, O2__, H2__, C2H4, C3H6]; 
+    cargo_disallow_refit: [ACID, BOOM, CTAR, LYE_, NUKF, NUKW, URAN, OIL_, PETR, FUEL, EOIL, SULP, KAOL, RUBR];
 		loading_speed: 30;
 		weight: 11;
 		cost_factor: 40;
@@ -44845,7 +45043,10 @@ property {
 	dual_headed: 0;
 	cargo_capacity: 30; 
 	refit_cost: 0;
-	refittable_cargo_classes: bitmask (CC_LIQUID);
+	refittable_cargo_classes: bitmask(CC_LIQUID_BULK); 
+    non_refittable_cargo_classes: 0; 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [CHLO, NH3_, N7__, O2__, H2__, C2H4, C3H6];
 	loading_speed: 30;
 	weight: 10;
 	cost_factor: 22;
@@ -45051,7 +45252,10 @@ item (FEAT_TRAINS, taki_1000, 1490) {
 		dual_headed: 0;
 		cargo_capacity: 55; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID);
+		refittable_cargo_classes: bitmask(CC_LIQUID_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [BEER, EOIL, FOOD, MILK, WATR, COLA, CHLO, NH3_, N7__, O2__, H2__, C2H4, C3H6];
 		loading_speed: 50;
 		weight: 20;
 		cost_factor: 50;
@@ -45138,7 +45342,10 @@ item (FEAT_TRAINS, taki_43000, 1496) {
 		dual_headed: 0;
 		cargo_capacity: 50; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID);
+		refittable_cargo_classes: bitmask(CC_LIQUID_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [BEER, EOIL, FOOD, MILK, WATR, COLA, CHLO, NH3_, N7__, O2__, H2__, C2H4, C3H6];
 		loading_speed: 30;
 		weight: 20;
 		cost_factor: 40;
@@ -45295,7 +45502,10 @@ item (FEAT_TRAINS, taki_3000, 1489) {
 		dual_headed: 0;
 		cargo_capacity: 48; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID);
+		refittable_cargo_classes: bitmask(CC_LIQUID_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: []; 
+    cargo_disallow_refit: [BEER, EOIL, FOOD, MILK, WATR, COLA, CHLO, NH3_, N7__, O2__, H2__, C2H4, C3H6];
 		loading_speed: 30;
 		weight: 20;
 		cost_factor: 30;
@@ -45462,9 +45672,10 @@ item (FEAT_TRAINS, taki_5450, 1491) {
 		dual_headed: 0;
 		cargo_capacity: 40; 
 		refit_cost: 0;
-		refittable_cargo_classes: bitmask (CC_LIQUID, CC_HAZARDOUS);
-		non_refittable_cargo_classes: bitmask (CC_POTABLE);
-		cargo_disallow_refit: [OIL_, PETR, FUEL];
+		refittable_cargo_classes: bitmask(CC_LIQUID_BULK); 
+    non_refittable_cargo_classes: bitmask(CC_POTABLE); 
+    cargo_allow_refit: [CHLO]; 
+    cargo_disallow_refit: [OIL_, PETR, FUEL, BEER, EOIL, FOOD, MILK, WATR, COLA, NH3_, N7__, O2__, H2__, C2H4, C3H6];
 		loading_speed: 30;
 		weight: 17;
 		cost_factor: 22;
